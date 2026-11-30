@@ -35,7 +35,7 @@ const Work = () => {
       <div className="work-head">
         <h2 id="work-title" className="head" data-reveal>Case studies</h2>
         <p className="lead muted work-intro" data-reveal style={{ '--i': 1 }}>
-          Events, tournament systems, a live web product, product design concepts, research and a game, most relevant first.
+          Events, tournament systems, a live web product, a product design project, research and a game, most relevant first.
         </p>
       </div>
 

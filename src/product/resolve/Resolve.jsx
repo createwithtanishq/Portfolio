@@ -12,7 +12,7 @@ import './resolve.css';
   Both share one case model (./model.js), so every action on one side shows up on the other.
 */
 
-const NOTE = 'Concept for a fictional bank. People, cards and money are made up, and nothing is sent or stored.';
+const NOTE = 'A fictional bank. People, cards and money are made up, and nothing is sent or stored.';
 const DEMO_FILES = [
   { name: 'receipt-metro.pdf', kb: 212, size: '212 KB' },
   { name: 'IMG_2231.heic', kb: 3100, size: '3.1 MB' },

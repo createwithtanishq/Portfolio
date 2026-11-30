@@ -947,14 +947,14 @@
       id: 11,
       displayOrder: 2.6,
       title: "Resolve: Card Dispute Reporting",
-      description: "A product design concept for a fictional Indian bank. Customers report a problem with a card payment from the payment itself, and agents work each case on a desk built for decisions, not dashboards.",
+      description: "A product design project for a fictional Indian bank. Customers report a problem with a card payment from the payment itself, and agents work each case on a desk built for decisions, not dashboards.",
       impact: "A working prototype of the whole loop, from report to decision, with 13 failure and edge cases handled and the case rules covered by 11 automated tests. Not yet tested with real users.",
       category: "Product Design",
       fullContent: `
         <div class="space-y-14">
           <section class="space-y-5">
             <h3 class="project-heading">Overview</h3>
-            <p>Resolve is an independent concept, not client work. It follows one critical workflow end to end: a customer spots a wrong card payment, reports it and follows it to a decision, while an agent reviews the case on the other side. The bank, people, cards and money are fictional.</p>
+            <p>Resolve is my own project, not client work. It follows one critical workflow end to end: a customer spots a wrong card payment, reports it and follows it to a decision, while an agent reviews the case on the other side. The bank, people, cards and money are fictional.</p>
             <dl class="cs-facts">
               <div><dt>Context</dt><dd>Retail banking, India</dd></div>
               <div><dt>Platforms</dt><dd>Customer mobile app and agent desk</dd></div>
@@ -1060,8 +1060,8 @@
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">About this concept</h3>
-            <p>An independent concept made for this portfolio, not client work. The research sources above are real; the bank, people, cards and payments are fictional.</p>
+            <h3 class="project-heading">About this project</h3>
+            <p>This is my own project, not client work. I used AI tools to build the working prototype and the Figma file. The research sources above are real; the bank, people, cards and payments are fictional.</p>
           </section>
         </div>
       `
