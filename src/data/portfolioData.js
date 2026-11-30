@@ -944,6 +944,107 @@
       `
     },
     {
+      id: 12,
+      displayOrder: 2.7,
+      title: "CarePath: Booking an Outpatient Appointment",
+      description: "A product design project for a fictional clinic network. Patients book, change or cancel an appointment after a referral, without losing their place, and staff see the same slots on a scheduling desk.",
+      impact: "A working prototype of booking, changing and cancelling, with a phone route for people who can't or won't book online. 8 automated tests cover the booking rules. Not yet tested with real users.",
+      category: "Product Design",
+      contribution: "I chose the problem, wrote the brief and set the standards: the patient and staff journeys, the scope, the visual direction and the rule that no clinical advice appears anywhere. I built it with AI tools.",
+      hero: { src: "/work/carepath-hero.webp", alt: "CarePath on a phone showing a booked appointment, beside the scheduling desk with the slot board", width: 1600, height: 1060 },
+      fullContent: `
+        <div class="space-y-14">
+          <section class="cs-glance" aria-label="At a glance">
+            <div><h4>Problem</h4><p>After a referral, people don't know what happens next, struggle to find a time that works, and lose their slot when plans change.</p></div>
+            <div><h4>What I made</h4><p>A patient app to book, change or cancel, and a scheduling desk that shows the same slots, so nothing is ever double-booked.</p></div>
+            <div><h4>Key decisions</h4><p>List and calendar views of the same times. Keep the old time until a new one is confirmed. Always offer a phone route.</p></div>
+            <div><h4>Result</h4><p>A working prototype with 8 automated tests on the booking rules. Not yet tested with users.</p></div>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">Overview</h3>
+            <p>CarePath is my own project, not client work. It covers the non-clinical part of care: understanding a referral, picking a time, preparing for the visit and changing plans. It never gives medical advice, makes clinical decisions or stores health records. The clinic, people and appointments are fictional.</p>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">The problem</h3>
+            <p>Appointments are scarce, and the people booking them are often unwell, older, anxious or helping someone else. Booking tools tend to assume confidence: a single calendar view, tiny time buttons, and no way back if a time disappears while you decide. When plans change, rebooking can mean losing your slot entirely.</p>
+            <p>The root cause this design targets: the patient carries all the risk of a change, and the system offers only one way in.</p>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">The patient flow</h3>
+            <figure class="cs-figure cs-wide"><img src="/work/carepath-screens.webp" alt="Four phone screens: the referral, choosing a time, confirming with optional access needs, and the booked appointment" width="1876" height="900" loading="lazy" decoding="async"><figcaption>Real screens from the working prototype: referral, times, confirm, booked.</figcaption></figure>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">Decisions and trade-offs</h3>
+            <div class="cs-cards">
+              <div class="cs-card"><h4>List and calendar, same times</h4><p>A list suits screen readers and quick scanning; a calendar suits people who plan by day. Both show the same free times.</p><p class="cs-trade">Trade-off: two views to keep consistent.</p></div>
+              <div class="cs-card"><h4>Keep the old time until the new one is confirmed</h4><p>Changing a time never leaves a patient with nothing.</p><p class="cs-trade">Trade-off: a slot is briefly held twice while someone decides.</p></div>
+              <div class="cs-card"><h4>Check at confirm, not hold on view</h4><p>Times aren't locked while someone browses, so scarce slots stay available. If a time goes, the patient keeps their choices and sees the nearest free times.</p><p class="cs-trade">Trade-off: an occasional "just taken" message instead of a guaranteed hold.</p></div>
+              <div class="cs-card"><h4>A phone route everywhere</h4><p>"Book by phone instead" and "Ask the clinic to call me" sit beside online booking, for people who can't or won't use an app.</p><p class="cs-trade">Trade-off: more calls for the clinic.</p></div>
+              <div class="cs-card"><h4>Access needs, asked once and optional</h4><p>Step-free access, an interpreter or someone coming along go straight to the scheduling desk, so the clinic can prepare.</p><p class="cs-trade">Trade-off: staff must act on them, or asking is pointless.</p></div>
+            </div>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">The scheduling desk</h3>
+            <figure class="cs-figure cs-wide"><img src="/work/carepath-desk.webp" alt="The scheduling desk: referrals on the left with statuses, and a board of days and times showing free and booked slots" width="1600" height="760" loading="lazy" decoding="async"><figcaption>Staff see the same slots as patients. A booked time can't be given to anyone else, and access needs travel with the referral.</figcaption></figure>
+            <ul>
+              <li><strong>Statuses:</strong> ready to book, call back requested, booked, cancelled. Rebooking after a cancellation is allowed until the book-by date.</li>
+              <li><strong>One rule for everyone:</strong> patients and coordinators book through the same check, so a time is never double-booked.</li>
+            </ul>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">Failure and edge cases handled</h3>
+            <ul class="cs-cols">
+              <li>A time taken by someone else while choosing</li>
+              <li>No free times left this week</li>
+              <li>The confirmation message failing to send</li>
+              <li>Changing a time without losing the old one</li>
+              <li>Cancelling, with a confirmation, and booking again</li>
+              <li>Preferring the phone, or asking for a call back</li>
+              <li>Staff booking on a patient's behalf</li>
+              <li>Trying to book a time that's already booked</li>
+            </ul>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">Research</h3>
+            <p>The brief pointed to public appointment patterns such as the NHS service manual and the GOV.UK Design System for inclusive forms. CarePath doesn't imply any link to the NHS or any real provider. No patients or staff have been interviewed yet, so the needs above are assumptions to test.</p>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">How I'd measure it</h3>
+            <p>Proposed for a pilot; none of these have been measured.</p>
+            <ul>
+              <li>Booking completion and time to find a slot</li>
+              <li>Changes completed without a phone call</li>
+              <li>Missed appointments, against the clinic's baseline</li>
+              <li>Calls to the clinic per booking, and coordinator handling time</li>
+            </ul>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">Evaluation so far</h3>
+            <ul>
+              <li>8 automated tests on the booking rules: no double booking, changes that free the old time, cancellation and rebooking, call backs and the nearest-time suggestions. All pass.</li>
+              <li>7 scripted browser checks at desktop and phone widths: booking, the "time gets taken" recovery, changing, cancelling, the phone route, staff booking and the phone layout. All pass, with no console errors.</li>
+              <li>Not done yet: usability testing with patients and staff, including people who use screen readers or need large text.</li>
+            </ul>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">About this project</h3>
+            <p>This is my own project, not client work. I chose the problem and wrote the brief behind it: the patient and staff journeys, what was in and out of scope, the visual direction, and the standard it had to meet. Every failure case had to be handled, a phone route had to exist, and no clinical advice could appear.</p>
+            <p>I used AI tools to build the working prototype and the Figma file from my brief. The clinic, people and appointments are fictional.</p>
+          </section>
+        </div>
+      `
+    },
+    {
       id: 11,
       displayOrder: 2.6,
       title: "Resolve: Card Dispute Reporting",

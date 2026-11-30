@@ -3,6 +3,7 @@ import React, { Suspense, lazy } from 'react';
 /* Each product prototype loads on its own, only on the pages that show it. */
 const PRODUCTS = {
   resolve: lazy(() => import('./resolve/Resolve.jsx')),
+  carepath: lazy(() => import('./carepath/CarePath.jsx')),
 };
 
 export default function ProductPrototype({ product, full = false }) {

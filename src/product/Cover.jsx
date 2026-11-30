@@ -4,6 +4,7 @@ import './cover.css';
 /* A flat cover for product concepts in the case-study index, shown over the 3D window. */
 const COVERS = {
   resolve: { line: 'Card disputes · Financial services', pill: 'R-1042 · Under review', bg: '#0b1f3a', ink: '#ffffff', chip: '#eaf1ff', chipInk: '#1e40af' },
+  carepath: { line: 'Appointments · Healthcare', pill: 'Tue 12 Jan, 10:30 · Booked', bg: '#0c3f3a', ink: '#ffffff', chip: '#e1f0ec', chipInk: '#0a524c' },
 };
 
 export default function ProductCover({ product, name }) {
