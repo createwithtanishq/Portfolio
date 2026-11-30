@@ -891,3 +891,23 @@
 
 /* Case-study fact labels: nothing under 13px. */
 .project-content [class*="text-[10px]"], .project-content [class*="text-[11px]"], .project-content [class*="text-[12px]"] { font-size: 0.8125rem !important; }
+
+/* ---------- product concepts ---------- */
+.case-links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 28px; }
+.demo { padding-top: calc(var(--nav-h) + 28px); }
+.demo-head { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; margin-bottom: 20px; }
+.demo-title { font-family: var(--serif); font-size: var(--step-lead); line-height: 1.1; }
+.pd-loading { min-height: 60vh; display: grid; place-items: center; color: var(--muted); }
+.project-content .cs-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px 32px; }
+.project-content .cs-facts dt { font-size: var(--step-small); color: var(--accent); }
+.project-content .cs-facts dd { margin: 4px 0 0; }
+.project-content .cs-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.project-content .cs-card { background: var(--surface); padding: 22px; }
+.project-content .cs-card h4 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-height: 1.15; }
+.project-content .cs-card p { margin-top: 10px; }
+.project-content .cs-trade { color: var(--muted); }
+.project-content .cs-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.project-content .cs-chips span { border: 1px solid var(--line); padding: 6px 14px; border-radius: 999px; font-size: var(--step-small); }
+.project-content .cs-chips span + span::before { content: '→ '; color: var(--accent); }
+.project-content .cs-cols { columns: 2 260px; column-gap: 32px; }
+.project-content .cs-cols li { break-inside: avoid; }

@@ -1,0 +1,46 @@
+/* The portfolio-side frame around each prototype. Uses the site's tokens; the apps inside use their own. */
+.pd { margin-top: 56px; background: var(--surface); padding: clamp(14px, 2.4vw, 32px); }
+.pd-full { margin-top: 0; min-height: calc(100svh - var(--nav-h)); }
+.pd-bar { display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+.pd-bar-name { font-family: var(--serif); font-size: var(--step-lead); line-height: 1.1; }
+.pd-bar-name span { color: var(--muted); }
+.pd-bar-note { margin-top: 6px; font-size: var(--step-small); color: var(--muted); max-width: 60ch; }
+.pd-bar-tools { display: flex; gap: 10px; align-items: center; }
+.pd-tool, .pd-edge > summary {
+  min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink);
+  font-size: var(--step-small); display: inline-flex; align-items: center; cursor: pointer; list-style: none;
+  transition: background-color var(--t-hover) ease;
+}
+.pd-edge > summary::-webkit-details-marker { display: none; }
+.pd-edge > summary::after { content: '▾'; margin-left: 8px; font-size: 0.8em; }
+.pd-edge[open] > summary { background: var(--surface-2); }
+.pd-edge { position: relative; }
+.pd-edge-list {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; width: min(340px, 86vw);
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 14px;
+  box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.7);
+}
+.pd-scn { display: grid; grid-template-columns: 20px 1fr; gap: 10px; align-items: start; font-size: var(--step-small); color: var(--ink); cursor: pointer; }
+.pd-scn input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); }
+.pd-scn small { display: block; color: var(--muted); margin-top: 2px; }
+.pd-switch { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.pd-switch button {
+  min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink);
+  font-size: var(--step-small); display: inline-flex; gap: 8px; align-items: center;
+}
+.pd-switch button[aria-pressed='true'] { background: var(--accent); color: var(--onyx); border-color: var(--accent); }
+.pd-alert { background: var(--ivory); color: var(--onyx); border-radius: 999px; padding: 1px 8px; font-size: 0.75rem; font-weight: 600; }
+.pd-panes { display: grid; gap: 24px; }
+.pd-pane[data-active='false'] { display: none; }
+@media (hover: hover) and (pointer: fine) { .pd-tool:hover, .pd-edge > summary:hover { background: var(--surface-2); } }
+@media (min-width: 1100px) {
+  .pd-switch { display: none; }
+  .pd-panes { grid-template-columns: 400px minmax(0, 1fr); align-items: start; }
+  .pd-pane[data-active='false'] { display: block; }
+}
+
+/* Shared device frames */
+.pd-phone { width: 100%; max-width: 400px; margin-inline: auto; height: min(780px, 88svh); border-radius: 40px; background: #050608; padding: 9px; box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.8); }
+.pd-phone-screen { height: 100%; border-radius: 32px; overflow: hidden; display: flex; flex-direction: column; position: relative; isolation: isolate; }
+.pd-statusbar { display: flex; justify-content: space-between; padding: 12px 26px 6px; font-size: 13px; font-weight: 600; }
+.pd-desk { border-radius: 18px; overflow: hidden; min-height: 680px; display: flex; flex-direction: column; box-shadow: 0 40px 80px -48px rgb(0 0 0 / 0.8); }

@@ -942,6 +942,129 @@
           </section>
         </div>
       `
+    },
+    {
+      id: 11,
+      displayOrder: 2.6,
+      title: "Resolve: Card Dispute Reporting",
+      description: "A product design concept for a fictional Indian bank. Customers report a problem with a card payment from the payment itself, and agents work each case on a desk built for decisions, not dashboards.",
+      impact: "A working prototype of the whole loop, from report to decision, with 13 failure and edge cases handled and the case rules covered by 11 automated tests. Not yet tested with real users.",
+      category: "Product Design",
+      fullContent: `
+        <div class="space-y-14">
+          <section class="space-y-5">
+            <h3 class="project-heading">Overview</h3>
+            <p>Resolve is an independent concept, not client work. It follows one critical workflow end to end: a customer spots a wrong card payment, reports it and follows it to a decision, while an agent reviews the case on the other side. The bank, people, cards and money are fictional.</p>
+            <dl class="cs-facts">
+              <div><dt>Context</dt><dd>Retail banking, India</dd></div>
+              <div><dt>Platforms</dt><dd>Customer mobile app and agent desk</dd></div>
+              <div><dt>Scope</dt><dd>One complete workflow, not a whole banking app</dd></div>
+              <div><dt>Deliverables</dt><dd>Working prototype, Figma file, tested case model, this write-up</dd></div>
+            </dl>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">The problem</h3>
+            <p>When a card payment looks wrong, people don't know what kind of problem it is (a double charge, a wrong amount, a shop that never delivered, or fraud), where to report it, or what happens next. Generic help forms make them find the payment again and retype it, and urgent fraud sits in the same queue as a late parcel. Agents then get free-text reports in the wrong category with no evidence, and have to chase customers for it.</p>
+            <p>The root cause this design targets: the report is cut off from the payment it is about, and the customer can't see where their case stands.</p>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">Research</h3>
+            <ul>
+              <li><a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11040&amp;Mode=0" target="_blank" rel="noopener noreferrer">RBI's 2017 circular on customer liability for unauthorised electronic banking transactions</a>. How quickly a customer tells the bank affects how much they can lose, and banks must offer round-the-clock ways to report. That is why unauthorised use gets its own route before any questions, and why every report shows when it was sent.</li>
+              <li><a href="https://www.rbi.org.in/Scripts/FAQView.aspx?Id=153" target="_blank" rel="noopener noreferrer">The RBI Integrated Ombudsman Scheme, 2026</a>, in force from 1 July 2026. Customers complain to the bank first and can then escalate, so the decision screen explains that next step without promising an outcome.</li>
+              <li><a href="https://design-system.service.gov.uk/components/error-summary/" target="_blank" rel="noopener noreferrer">The GOV.UK Design System error summary</a>, adapted for form errors a screen reader announces and a keyboard can reach.</li>
+            </ul>
+            <p>Limits: this is desk research only. No customers or agents have been interviewed yet, so the pain points above are assumptions to test, and no screen claims regulatory compliance.</p>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">Decisions and trade-offs</h3>
+            <p>The alternatives were sketched at low fidelity before any final screens. They are in the Figma file.</p>
+            <div class="cs-cards">
+              <div class="cs-card"><h4>Start from the payment</h4><p>Chosen over a help-centre form and a chat-first assistant. The payment is already identified, so nobody retypes an amount or picks the wrong one.</p><p class="cs-trade">Trade-off: people who can't find the payment need another way in, so a "Can't see the payment?" link hands over to support.</p></div>
+              <div class="cs-card"><h4>One question per step, then review</h4><p>Chosen over one long form or free text. Each reason asks only what it needs: the matching charge, the expected amount, or whether the shop was contacted.</p><p class="cs-trade">Trade-off: more screens to build and test.</p></div>
+              <div class="cs-card"><h4>Protect first when it's fraud</h4><p>"I didn't make this payment" skips the questions and puts freezing the card and calling the bank first.</p><p class="cs-trade">Trade-off: a second route to maintain, and the prototype has to say plainly that it can't freeze a real card.</p></div>
+              <div class="cs-card"><h4>No promised dates</h4><p>Timelines depend on card networks and the regulator, so customers see what happens next and get updates, not a deadline the bank might miss. Sending is never presented as a decision, and no money moves.</p><p class="cs-trade">Trade-off: less reassuring than a date, but honest.</p></div>
+              <div class="cs-card"><h4>A desk built for decisions</h4><p>Agents see the payment, the customer's answers, the evidence and the full history beside one action panel. Internal notes are kept apart from messages the customer sees. There are no KPI tiles.</p><p class="cs-trade">Trade-off: less at-a-glance reporting for managers, left for a later view.</p></div>
+            </div>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">The case model</h3>
+            <p class="cs-chips"><span>Received</span><span>Under review</span><span>Waiting for the customer</span><span>Resolved or closed</span></p>
+            <ul>
+              <li><strong>Customer:</strong> sends a report, and replies with a file or an explanation when asked.</li>
+              <li><strong>Agent who owns the case:</strong> starts the review, asks for information, records a refund or closes the case.</li>
+              <li><strong>Any other agent:</strong> can read the case but can't act until it is reassigned.</li>
+              <li><strong>One report per payment:</strong> reporting either half of a double charge opens the same case.</li>
+            </ul>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">Failure and edge cases handled</h3>
+            <ul class="cs-cols">
+              <li>Reporting the same payment twice</li>
+              <li>A merchant name the customer doesn't recognise</li>
+              <li>Suspected fraud, routed before any questions</li>
+              <li>The wrong reason picked, changed at review with answers kept</li>
+              <li>No receipt, so the customer explains instead</li>
+              <li>An unsupported file type</li>
+              <li>A file over 5 MB</li>
+              <li>Session expiring while sending, with the draft kept</li>
+              <li>The service failing to send, with a safe retry</li>
+              <li>Another agent acting on the case first</li>
+              <li>An agent acting on a case they don't own</li>
+              <li>A payment missing from the list</li>
+              <li>Cancelling a report, with a confirmation</li>
+            </ul>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">Design system</h3>
+            <p>Code and Figma share the same tokens under the same names: 16 primitive colours, 21 semantic colours, spacing and radius scales, and Barlow type styles. Navy and blue keep it calm. Status always comes with words, never colour alone.</p>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">How I'd measure it</h3>
+            <p>These are proposed measures for a pilot. None of them have been measured.</p>
+            <ul>
+              <li>Share of reports sent after starting from a payment</li>
+              <li>Time from opening a payment to sending a report</li>
+              <li>Reports agents have to move to a different reason</li>
+              <li>Evidence complete at the first request</li>
+              <li>Duplicate cases per thousand reports</li>
+              <li>Repeat contacts about the same case</li>
+            </ul>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">Evaluation so far</h3>
+            <ul>
+              <li>11 automated tests on the case rules: status changes, permissions, duplicate prevention, file checks and refund amounts. All pass.</li>
+              <li>13 scripted browser checks in Chrome at desktop and phone widths: report a double charge, pick it up as an agent, ask for a receipt, reject two wrong files, upload the right one and record a decision, plus the edge cases. All pass, with no console errors.</li>
+              <li>The main reporting flow completed with the keyboard alone. Focus moves to each screen's title, with a visible focus ring.</li>
+              <li>14 text colour pairs measured for contrast. The lowest is 5.4:1, above the 4.5:1 that WCAG AA asks for.</li>
+              <li>Not done yet: usability testing with customers and agents, and screen-reader testing on real phones.</li>
+            </ul>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">What's next</h3>
+            <ul>
+              <li>Five short usability sessions on the reporting flow, watching whether people pick the right reason first time.</li>
+              <li>A five-second test of the case screen: can people say what happens next?</li>
+              <li>A bank-side step for contacting the merchant and raising a chargeback.</li>
+            </ul>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">About this concept</h3>
+            <p>An independent concept made for this portfolio, not client work. The research sources above are real; the bank, people, cards and payments are fictional.</p>
+          </section>
+        </div>
+      `
     }
   ],
   about: {

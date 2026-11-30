@@ -7,6 +7,7 @@ import ProjectDetails from './components/ProjectDetails';
 import Resume from './components/Resume';
 import ServicesPage from './components/ServicesPage';
 import SamplePage from './components/SamplePage';
+import Demo from './components/Demo';
 import Footer from './components/Footer';
 
 /*
@@ -60,6 +61,7 @@ function Shell() {
           <Route path="/resume" element={<Resume />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/services/samples/:id" element={<SamplePage />} />
+          <Route path="/demo/:product" element={<Demo />} />
           <Route path="*" element={<ProjectDetails />} />
         </Routes>
       </div>

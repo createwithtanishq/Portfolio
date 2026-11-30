@@ -1,0 +1,9 @@
+.work-held-stack { position: relative; }
+.pc { position: absolute; inset: 0; z-index: 2; display: grid; align-content: space-between; padding: clamp(20px, 2.4vw, 36px); background: var(--pc-bg); color: var(--pc-ink); animation: pc-in var(--t-ui) var(--ease-out); }
+.pc-line { font-size: var(--step-small); opacity: 0.8; }
+.pc-name { font-family: var(--serif); font-size: clamp(3rem, 6.4vw, 6rem); line-height: 0.9; letter-spacing: -0.02em; }
+.pc-foot { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.pc-pill { background: var(--pc-chip); color: var(--pc-chip-ink); border-radius: 999px; padding: 6px 14px; font-size: var(--step-small); font-weight: 600; }
+.pc-note { font-size: var(--step-small); opacity: 0.8; }
+@keyframes pc-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .pc { animation: none; } }

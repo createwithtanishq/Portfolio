@@ -2,6 +2,7 @@ import React, { useLayoutEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { WORK as ordered } from '../data/work';
 import SpatialFrame from './SpatialFrame';
+import ProductPrototype from '../product/Prototype';
 import TLink from './TLink';
 
 /* One case study: what it is and Tanishq's part in it first, then the full write-up. */
@@ -36,6 +37,12 @@ const ProjectDetails = () => {
           <TLink to="/#work" className="link small muted">All case studies</TLink>
           <h1 className="case-title mt-8" style={{ viewTransitionName: 'case-title' }}>{project.title}</h1>
           <p className="lead mt-6 max-w-[44ch]">{project.description}</p>
+          {meta.product && (
+            <p className="case-links">
+              <TLink to={`/demo/${meta.product}`} className="link">Open the prototype full screen</TLink>
+              {meta.figma && <a className="link" href={meta.figma} target="_blank" rel="noopener noreferrer">Figma file</a>}
+            </p>
+          )}
           <dl className="case-facts">
             <div><dt>Kind of work</dt><dd>{meta.kind}</dd></div>
             <div><dt>Format</dt><dd>{meta.format}</dd></div>
@@ -44,7 +51,7 @@ const ProjectDetails = () => {
           </dl>
         </header>
 
-        <SpatialFrame station={meta.station} className="case-world" />
+        {meta.product ? <ProductPrototype product={meta.product} /> : <SpatialFrame station={meta.station} className="case-world" />}
 
         <div className="page-x">
           {project.fullContent ? (

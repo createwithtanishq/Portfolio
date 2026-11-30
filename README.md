@@ -5,7 +5,8 @@ The site recruiters and clients see: esports and creator operations, case studie
 ## What's in it
 
 - **Home**: who I am, a hand-built 3D tournament bracket, proof numbers, services, case studies, experience and contact.
-- **Case studies** (`/project/:id`): Hackabury 2026, a Tekken 8 tournament system, T-MCU Nexus, an MA dissertation on esports pathways, and research and game work.
+- **Case studies** (`/project/:id`): Hackabury 2026, a Tekken 8 tournament system, T-MCU Nexus, an MA dissertation on esports pathways, research and game work, and product design concepts.
+- **Product design concepts**: Resolve (card disputes) has a working prototype embedded in its case study and full screen at `/demo/resolve`. Code lives in `src/product/`; each concept keeps its case rules in a plain `model.js` with tests next to it.
 - **Services** (`/services`): ten services, each with samples you can open.
 - **Résumé** (`/resume`): one page, print-ready.
 
@@ -21,6 +22,7 @@ Case-study content lives in `src/data/portfolioData.js`; the short labels, filte
 npm install
 npm run dev      # local dev server
 npm run build    # production build into dist/
+npx vitest run   # unit tests for the product concepts' case rules
 ```
 
 ## Security

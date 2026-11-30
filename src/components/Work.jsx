@@ -4,6 +4,7 @@ import { WORK } from '../data/work';
 import { fits, usePrefs } from '../lib/prefs-context';
 import SpatialFrame from './SpatialFrame';
 import TLink from './TLink';
+import ProductCover from '../product/Cover';
 
 /*
   An index of case studies beside a held square. Each row says what the work was and what it
@@ -34,7 +35,7 @@ const Work = () => {
       <div className="work-head">
         <h2 id="work-title" className="head" data-reveal>Case studies</h2>
         <p className="lead muted work-intro" data-reveal style={{ '--i': 1 }}>
-          Events, tournament systems, a live web product, research and a game, most relevant first.
+          Events, tournament systems, a live web product, product design concepts, research and a game, most relevant first.
         </p>
       </div>
 
@@ -52,14 +53,17 @@ const Work = () => {
 
       <div className="work-grid">
         <div className="work-held" aria-hidden="true">
-          <SpatialFrame station={cur.meta.station} className="work-held-frame" />
+          <div className="work-held-stack">
+            <SpatialFrame station={cur.meta.station} className="work-held-frame" />
+            {cur.meta.product && <ProductCover key={cur.id} product={cur.meta.product} name={cur.meta.short} />}
+          </div>
           <p className="work-held-cap small">
             <span key={cur.id} className="swap-in inline-block">{cur.meta.short} <span className="muted">· {cur.meta.format}</span></span>
           </p>
         </div>
 
         <ol ref={listRef} className="work-list">
-          {items.map((it, i) => (
+          {items.map((it) => (
             <li
               key={it.id}
               data-id={it.id}
