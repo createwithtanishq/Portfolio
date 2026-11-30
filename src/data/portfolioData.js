@@ -1061,7 +1061,9 @@
 
           <section class="space-y-5">
             <h3 class="project-heading">About this project</h3>
-            <p>This is my own project, not client work. I used AI tools to build the working prototype and the Figma file. The research sources above are real; the bank, people, cards and payments are fictional.</p>
+            <p>This is my own project, not client work. I chose the problem and wrote the brief behind it: the customer-to-agent workflow, what was in and out of scope, the visual direction, and the standard it had to meet. Every failure case had to be handled, accessibility had to be checked, and nothing about users or results could be invented.</p>
+            <p>My four years in operations at IFESM shaped the agent desk's focus on clear ownership and a full record of who did what.</p>
+            <p>I used AI tools to build the working prototype and the Figma file from my brief. The research sources above are real; the bank, people, cards and payments are fictional.</p>
           </section>
         </div>
       `
