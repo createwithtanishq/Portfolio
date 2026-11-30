@@ -34,15 +34,25 @@ const ProjectDetails = () => {
     <main className="case">
       <article>
         <header className="page-x">
+          <div className={project.hero ? 'case-head' : undefined}>
+          <div>
           <TLink to="/#work" className="link small muted">All case studies</TLink>
           <h1 className="case-title mt-8" style={{ viewTransitionName: 'case-title' }}>{project.title}</h1>
           <p className="lead mt-6 max-w-[44ch]">{project.description}</p>
+          {project.contribution && <p className="case-mine"><span>My part</span> {project.contribution}</p>}
           {meta.product && (
             <p className="case-links">
               <TLink to={`/demo/${meta.product}`} className="link">Open the prototype full screen</TLink>
               {meta.figma && <a className="link" href={meta.figma} target="_blank" rel="noopener noreferrer">Figma file</a>}
             </p>
           )}
+          </div>
+          {project.hero && (
+            <figure className="case-hero">
+              <img src={project.hero.src} alt={project.hero.alt} width={project.hero.width} height={project.hero.height} fetchPriority="high" decoding="async" />
+            </figure>
+          )}
+          </div>
           <dl className="case-facts">
             <div><dt>Kind of work</dt><dd>{meta.kind}</dd></div>
             <div><dt>Format</dt><dd>{meta.format}</dd></div>

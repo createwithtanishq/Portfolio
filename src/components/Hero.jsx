@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { heroReel, profile } from '../data/profile';
+import { heroReel, lenses, profile } from '../data/profile';
 import { usePrefs } from '../lib/prefs-context';
 import SpatialFrame from './SpatialFrame';
 import TLink from './TLink';
@@ -10,7 +10,7 @@ import TLink from './TLink';
   the chapter buttons jump straight to one. With motion off, the buttons switch stations in place.
 */
 const Hero = () => {
-  const { reduced } = usePrefs();
+  const { reduced, setLens } = usePrefs();
   const wrap = useRef(null);
   const [step, setStep] = useState(0);
   const pinned = !reduced;
@@ -68,6 +68,23 @@ const Hero = () => {
               <a className="btn" href={profile.mailto}>Email me <span className="arrow" aria-hidden="true">→</span></a>
               <TLink to="/services" className="link">See services</TLink>
               <TLink to="/resume" className="link">Read the résumé</TLink>
+            </div>
+            <div className="hero-lens" data-load style={{ '--d': '520ms' }} role="group" aria-label="What are you hiring for?">
+              <span className="small muted">Hiring for</span>
+              {lenses.filter((l) => l.id !== 'all').map((l) => (
+                <a
+                  key={l.id}
+                  className="chip"
+                  href={`/?for=${l.id}#work`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setLens(l.id);
+                    document.getElementById('work')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+                  }}
+                >
+                  {l.label}
+                </a>
+              ))}
             </div>
           </div>
 

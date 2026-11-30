@@ -950,8 +950,17 @@
       description: "A product design project for a fictional Indian bank. Customers report a problem with a card payment from the payment itself, and agents work each case on a desk built for decisions, not dashboards.",
       impact: "A working prototype of the whole loop, from report to decision, with 13 failure and edge cases handled and the case rules covered by 11 automated tests. Not yet tested with real users.",
       category: "Product Design",
+      contribution: "I chose the problem, wrote the brief and set the standards: the workflow, the scope, the visual direction and the honesty rules. I built it with AI tools.",
+      hero: { src: "/work/resolve-hero.webp", alt: "Resolve on a phone asking the customer for a receipt, beside the agent desk where the request was written", width: 1600, height: 1060 },
       fullContent: `
         <div class="space-y-14">
+          <section class="cs-glance" aria-label="At a glance">
+            <div><h4>Problem</h4><p>People can't tell what kind of problem a wrong card payment is, where to report it, or what happens next.</p></div>
+            <div><h4>What I made</h4><p>A phone app to report it from the payment, and an agent desk to review it, ask for evidence and decide, sharing one set of rules.</p></div>
+            <div><h4>Key decisions</h4><p>Start from the payment. Protect the card first when it's fraud. Show the next step, never a promised date.</p></div>
+            <div><h4>Result</h4><p>A working prototype with 13 failure cases handled and 11 automated tests. Not yet tested with users.</p></div>
+          </section>
+
           <section class="space-y-5">
             <h3 class="project-heading">Overview</h3>
             <p>Resolve is my own project, not client work. It follows one critical workflow end to end: a customer spots a wrong card payment, reports it and follows it to a decision, while an agent reviews the case on the other side. The bank, people, cards and money are fictional.</p>
@@ -970,6 +979,12 @@
           </section>
 
           <section class="space-y-5">
+            <h3 class="project-heading">The customer flow</h3>
+            <p>Pick the payment, say what's wrong, send it, then follow it. If the bank needs a receipt, the request arrives on the same screen.</p>
+            <figure class="cs-figure cs-wide"><img src="/work/resolve-screens.webp" alt="Four phone screens: the payments list, choosing what is wrong, the report reference, and a request for a receipt" width="1876" height="900" loading="lazy" decoding="async"><figcaption>Real screens from the working prototype: payments, reason, reference, and the request for a receipt.</figcaption></figure>
+          </section>
+
+          <section class="space-y-5">
             <h3 class="project-heading">Research</h3>
             <ul>
               <li><a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11040&amp;Mode=0" target="_blank" rel="noopener noreferrer">RBI's 2017 circular on customer liability for unauthorised electronic banking transactions</a>. How quickly a customer tells the bank affects how much they can lose, and banks must offer round-the-clock ways to report. That is why unauthorised use gets its own route before any questions, and why every report shows when it was sent.</li>
@@ -981,7 +996,8 @@
 
           <section class="space-y-5">
             <h3 class="project-heading">Decisions and trade-offs</h3>
-            <p>The alternatives were sketched at low fidelity before any final screens. They are in the Figma file.</p>
+            <p>The alternatives were sketched at low fidelity before any final screens.</p>
+            <figure class="cs-figure cs-wide"><img src="/work/resolve-lofi.webp" alt="Three low-fidelity phone sketches: report from the payment (chosen), a help-centre form, and a chat-first assistant" width="1600" height="1058" loading="lazy" decoding="async"><figcaption>Where should reporting start? A, from the payment, was chosen over a help-centre form and a chat assistant.</figcaption></figure>
             <div class="cs-cards">
               <div class="cs-card"><h4>Start from the payment</h4><p>Chosen over a help-centre form and a chat-first assistant. The payment is already identified, so nobody retypes an amount or picks the wrong one.</p><p class="cs-trade">Trade-off: people who can't find the payment need another way in, so a "Can't see the payment?" link hands over to support.</p></div>
               <div class="cs-card"><h4>One question per step, then review</h4><p>Chosen over one long form or free text. Each reason asks only what it needs: the matching charge, the expected amount, or whether the shop was contacted.</p><p class="cs-trade">Trade-off: more screens to build and test.</p></div>
@@ -1000,6 +1016,7 @@
               <li><strong>Any other agent:</strong> can read the case but can't act until it is reassigned.</li>
               <li><strong>One report per payment:</strong> reporting either half of a double charge opens the same case.</li>
             </ul>
+            <figure class="cs-figure cs-wide"><img src="/work/resolve-desk.webp" alt="The agent desk: the case queue on the left, then the payment, the customer answers, the evidence, and an action panel asking the customer for a receipt" width="1600" height="868" loading="lazy" decoding="async"><figcaption>The agent desk: context and evidence beside one action panel, with internal notes kept apart from messages the customer sees.</figcaption></figure>
           </section>
 
           <section class="space-y-5">
@@ -1023,7 +1040,8 @@
 
           <section class="space-y-5">
             <h3 class="project-heading">Design system</h3>
-            <p>Code and Figma share the same tokens under the same names: 16 primitive colours, 21 semantic colours, spacing and radius scales, and Barlow type styles. Navy and blue keep it calm. Status always comes with words, never colour alone.</p>
+            <p>Code and Figma share the same tokens under the same names: primitive and semantic colours, spacing and radius scales, and Barlow type styles. Navy and blue keep it calm. Status always comes with words, never colour alone.</p>
+            <figure class="cs-figure cs-wide"><img src="/work/resolve-system.webp" alt="Resolve components: primary, secondary and danger buttons, status badges, filter chips, option cards, an error summary, an amount field and guidance notices" width="1600" height="656" loading="lazy" decoding="async"><figcaption>Real components from the prototype, one per Figma component.</figcaption></figure>
           </section>
 
           <section class="space-y-5">

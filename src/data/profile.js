@@ -10,8 +10,8 @@ export const LINKEDIN = 'https://www.linkedin.com/in/tanishq-aryan-463009399';
 export const profile = {
   name: 'Tanishq Aryan',
   headline: ['Tanishq Aryan', 'runs game day.'],
-  role: 'Esports and creator operations',
-  lead: 'Esports and creator operations: I plan and run tournaments, live events and brand campaigns.',
+  role: 'Operations, events, creator campaigns and digital products',
+  lead: 'I run operations and live events, coordinate creator and brand campaigns, and build digital products, from esports tournaments to a working banking prototype.',
   availability: 'Seven years in esports · MA Games Design, Merit · Open to roles and projects, in Gurugram or remote',
   open: 'Open to roles in Gurugram or remote, and to freelance projects.',
   status: 'Available now',
@@ -30,14 +30,14 @@ export const profile = {
     { label: 'Education', value: 'MA Games Design, Merit (2026)' },
   ],
   bio:
-    "I started out making comedy sketches on YouTube, then moved into esports in 2019, running scrims and lobbies for Quiditch Scrims. Since then I've coached esports teams, streamed on Rooter, managed a gaming creator's brand work and spent four years in operations at IFESM. In 2025–26 I studied for an MA in Games Design at Canterbury Christ Church University and helped run Hackabury, a 24-hour game jam. I'm at my best where a plan meets real people: schedules, brackets, creators and crowds.",
+    "I started out making comedy sketches on YouTube, then moved into esports in 2019, running scrims and lobbies for Quiditch Scrims. Since then I've coached esports teams, streamed on Rooter, managed a gaming creator's brand work and spent four years in operations at IFESM. In 2025–26 I studied for an MA in Games Design at Canterbury Christ Church University and helped run Hackabury, a 24-hour game jam. Lately I've been building digital products: T-MCU Nexus, a live fan archive I run, and Resolve, a banking prototype I briefed and built with AI tools. I'm at my best where a plan meets real people: schedules, brackets, creators and crowds.",
   capabilities: [
-    'Esports event and tournament operations',
-    'Tournament formats, rulesets and brackets',
+    'Event and tournament operations',
+    'Operations: workflows, schedules and admin',
     'Creator and brand campaign coordination',
-    'Team coaching and competitive strategy',
-    'Community engagement and moderation',
-    'Applied esports research',
+    'Community engagement and team coaching',
+    'Product ownership and AI-assisted prototyping',
+    'Applied research and writing',
   ],
   recognition: [
     { name: 'Top 10 of 60,000+, iQOO Chief Gaming Officer Hunt', year: '2023' },
@@ -127,7 +127,7 @@ export const career = [
   {
     group: 'Operations and campus',
     rows: [
-      { role: 'Operations associate', org: 'IFESM, Visakhapatnam', detail: 'Workflows, schedules, admin', when: '2020–24', lenses: ['operations'] },
+      { role: 'Operations associate', org: 'IFESM, Visakhapatnam', detail: 'Workflows, schedules, admin', when: '2020–24', lenses: ['operations', 'product'] },
       { role: 'Amber student ambassador', org: 'Amber', detail: 'Student community', when: 'Now', lenses: ['community'], link: 'https://amberstudent.com/flex/tanishq-aryan-1768205165' },
       { role: 'Student ambassador', org: 'Canterbury Christ Church University', detail: 'Open days and events', when: '2025–26', lenses: ['community', 'events'] },
       { role: 'Top 10 finalist of 60,000+', org: 'iQOO Chief Gaming Officer Hunt', detail: 'National selection', when: '2023', lenses: ['creators', 'community'] },
@@ -136,8 +136,8 @@ export const career = [
   {
     group: 'Education',
     rows: [
-      { role: 'MA Games Design, Merit', org: 'Canterbury Christ Church University, UK', detail: 'UK Level 7, 180 credits', when: '2025–26', lenses: ['research'] },
-      { role: 'Certificate in Data Science', org: 'Board Infinity', detail: 'Online certificate', when: '2023', lenses: ['research'], home: false },
+      { role: 'MA Games Design, Merit', org: 'Canterbury Christ Church University, UK', detail: 'UK Level 7, 180 credits', when: '2025–26', lenses: ['research', 'product'] },
+      { role: 'Certificate in Data Science', org: 'Board Infinity', detail: 'Online certificate', when: '2023', lenses: ['research', 'product'], home: false },
       { role: 'BBA', org: 'Vikram Deb Autonomous College, Odisha', detail: 'Undergraduate degree', when: '2017–20', lenses: ['operations'] },
     ],
   },
@@ -149,3 +149,41 @@ export const socials = [
   { platform: 'YouTube', url: 'https://youtube.com/@thetanishqaryan?si=EEdYkbTCiVYDNFbv', text: 'YouTube' },
   { platform: 'Instagram', url: 'https://www.instagram.com/thetanishqaryan?igsh=dHVkeTZzZ3pqYjQx&utm_source=qr', text: 'Instagram' },
 ];
+
+/*
+  What the résumé leads with for each "Hiring for" choice. Every line comes from the work above;
+  nothing here is claimed that the case studies and line-up don't show.
+*/
+export const lensProfiles = {
+  all: { role: 'Operations, events, creator campaigns and digital products' },
+  events: {
+    role: 'Event and tournament operations',
+    summary: 'I plan and run live events and tournaments: formats, rulesets, schedules, logistics and the people on the day. Most recently I was vice-president for operations and planning at Hackabury 2026, a 24-hour game jam with 107 students.',
+    capabilities: ['Event planning and operations', 'Tournament formats, rulesets and brackets', 'Hosting and running online tournaments', 'Logistics, schedules and participant communication', 'Brand collaborations at events'],
+  },
+  creators: {
+    role: 'Creator and brand partnerships',
+    summary: "From 2022 I managed a gaming creator's brand work and content collaborations (200K+ audience on Rooter). I've streamed on Rooter myself and worked on campaigns with Samsung Galaxy, Intel Gamer Days and Amazon miniTV.",
+    capabilities: ['Creator brand partnerships and content collaborations', 'Campaign coordination with brands', 'Live streaming and audience engagement', 'Writing and directing video content'],
+  },
+  community: {
+    role: 'Community and coaching',
+    summary: "I've looked after gaming communities since 2019: running scrims and lobbies, coaching esports teams, and supporting students as an ambassador.",
+    capabilities: ['Community engagement and moderation', 'Esports team coaching and mentoring', 'Student ambassador and peer support', 'Running online scrims and leagues'],
+  },
+  operations: {
+    role: 'Operations and coordination',
+    summary: 'Four years running day-to-day operations at IFESM in Visakhapatnam (workflows, schedules and admin), plus the operations side of tournaments and a 24-hour game jam.',
+    capabilities: ['Daily operations: workflows, schedules and admin', 'Process and tracker design', 'Event operations and logistics', 'Coordinating people across teams', 'Clear records and handovers'],
+  },
+  research: {
+    role: 'Games research and design',
+    summary: 'MA Games Design (Merit) from Canterbury Christ Church University, with a dissertation on 22 UK esports degrees, plus applied research on Indian esports organisations and a co-op game concept.',
+    capabilities: ['Applied research and academic writing', 'Game design documentation', 'Comparative analysis', 'MA-level research methods'],
+  },
+  product: {
+    role: 'Product and UX design, junior',
+    summary: 'I shape digital products from the problem up: T-MCU Nexus, a live fan archive I own and run, and Resolve, a banking prototype I briefed and built with AI tools. I bring an operations eye for workflows, ownership and edge cases.',
+    capabilities: ['Problem framing, briefs and requirements', 'Product ownership: scope and priorities', 'AI-assisted prototyping and building', 'Research-led decisions with documented trade-offs', 'Accessibility and edge-case thinking'],
+  },
+};

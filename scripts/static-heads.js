@@ -66,8 +66,9 @@ export default function staticHeads() {
           });
         }
         for (const w of WORK) {
-          pages.push({ route: `/project/${w.id}`, title: `${w.title} · Tanishq Aryan`, description: `Case study: ${w.meta?.kind ? `${w.meta.kind}. ` : ''}${w.title}.` });
-          if (w.meta?.product) pages.push({ route: `/demo/${w.meta.product}`, title: `${w.meta.short} prototype · Tanishq Aryan`, description: `A clickable prototype: ${w.description}` });
+          const og = fs.existsSync(path.join(outDir, 'og', `project-${w.id}.jpg`)) ? `${SITE}/og/project-${w.id}.jpg` : undefined;
+          pages.push({ route: `/project/${w.id}`, title: `${w.title} · Tanishq Aryan`, description: w.description ?? `Case study: ${w.title}.`, image: og, imageAlt: w.hero?.alt });
+          if (w.meta?.product) pages.push({ route: `/demo/${w.meta.product}`, title: `${w.meta.short} prototype · Tanishq Aryan`, description: `A clickable prototype: ${w.description}`, image: og, imageAlt: w.hero?.alt });
         }
         pages.push({ route: '/resume', title: 'Résumé · Tanishq Aryan', description: 'Esports and creator operations: tournaments, live events and brand campaigns. MA Games Design, Merit.' });
 
