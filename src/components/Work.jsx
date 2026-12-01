@@ -9,11 +9,12 @@ import ProductCover from '../product/Cover';
 /*
   An index of case studies beside a held square. Each row says what the work was and what it
   achieved; on wide screens a window into the 3D world stays in view and shows the row crossing
-  the middle of the screen. "Hiring for" dims the rows that don't fit the role a recruiter is filling.
+  the middle of the screen. "Hiring for" moves the rows that fit the role a recruiter is filling to
+  the top and dims the rest.
 */
 const Work = () => {
   const { lens, setLens } = usePrefs();
-  const items = WORK;
+  const items = lens === 'all' ? WORK : [...WORK.filter((i) => fits(lens, i.meta.lenses)), ...WORK.filter((i) => !fits(lens, i.meta.lenses))];
   const [current, setCurrent] = useState(items[0].id);
   const listRef = useRef(null);
 
@@ -35,7 +36,7 @@ const Work = () => {
       <div className="work-head">
         <h2 id="work-title" className="head" data-reveal>Case studies</h2>
         <p className="lead muted work-intro" data-reveal style={{ '--i': 1 }}>
-          Events, tournament systems, a live web product, a product design project, research and a game, most relevant first.
+          Events, tournament systems, a live web product, three product design projects, research and a game, most relevant first.
         </p>
       </div>
 

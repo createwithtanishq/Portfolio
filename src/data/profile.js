@@ -11,7 +11,7 @@ export const profile = {
   name: 'Tanishq Aryan',
   headline: ['Tanishq Aryan', 'runs game day.'],
   role: 'Operations, events, creator campaigns and digital products',
-  lead: 'I run operations and live events, coordinate creator and brand campaigns, and build digital products, from esports tournaments to a working banking prototype.',
+  lead: 'I run operations and live events, coordinate creator and brand campaigns, and build digital products, from esports tournaments to working prototypes for banking, healthcare and logistics.',
   availability: 'Seven years in esports · MA Games Design, Merit · Open to roles and projects, in Gurugram or remote',
   open: 'Open to roles in Gurugram or remote, and to freelance projects.',
   status: 'Available now',
@@ -84,6 +84,7 @@ export const workMeta = {
   7: { short: 'Indian ecosystems', kind: 'Comparative study', format: 'Four principles for a new org', station: 'principles', lenses: ['research', 'operations'] },
   3: { short: 'Mental performance', kind: 'Performance framework', format: 'Three core conditions', station: 'conditions', lenses: ['research', 'operations'] },
   10: { short: 'T-MCU Nexus', kind: 'Web product', format: 'Live site, 15 pages', station: 'creators', lenses: ['community', 'creators', 'operations', 'product'], role: 'Product owner and builder' },
+  13: { short: 'Relay', kind: 'Product design · Logistics', format: 'Dispatcher desk and customer tracking, working prototype', station: 'creators', product: 'relay', lenses: ['product', 'operations'], role: 'Product owner, built using AI tools' },
   12: { short: 'CarePath', kind: 'Product design · Healthcare', format: 'Patient app and scheduling desk, working prototype', station: 'creators', product: 'carepath', lenses: ['product', 'operations'], role: 'Product owner, built using AI tools' },
   11: { short: 'Resolve', kind: 'Product design · Fintech', format: 'Mobile app and agent desk, working prototype', station: 'creators', product: 'resolve', lenses: ['product', 'operations'], role: 'Product owner, built using AI tools' },
   6: { short: 'FLANT', kind: 'Game concept', format: 'Co-op sci-fi survival', station: 'flant', lenses: ['research'], role: 'Planning and collaborative documentation' },
@@ -184,7 +185,7 @@ export const lensProfiles = {
   },
   product: {
     role: 'Product and UX design, junior',
-    summary: 'I shape digital products from the problem up: T-MCU Nexus, a live fan archive I own and run, and Resolve, a banking prototype I briefed and built with AI tools. I bring an operations eye for workflows, ownership and edge cases.',
+    summary: 'I shape digital products from the problem up: T-MCU Nexus, a live fan archive I own and run, and three working prototypes I briefed and built with AI tools: Resolve (banking), CarePath (healthcare) and Relay (logistics). I bring an operations eye for workflows, ownership and edge cases.',
     capabilities: ['Problem framing, briefs and requirements', 'Product ownership: scope and priorities', 'AI-assisted prototyping and building', 'Research-led decisions with documented trade-offs', 'Accessibility and edge-case thinking'],
   },
 };

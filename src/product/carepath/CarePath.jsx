@@ -307,7 +307,7 @@ function Desk({ state, dispatch }) {
                       {who ? (
                         <span className={`cp-slot cp-taken${who === 'CP-201' ? ' cp-mine' : ''}`}>{who}</span>
                       ) : (
-                        <button type="button" className="cp-slot cp-free" disabled={!canBook} aria-label={`Book ${sel.id} for ${slotLabel(id)}`} onClick={() => dispatch({ type: 'book', refId: sel.id, slot: id, by: 'coordinator' })}>Free</button>
+                        <button type="button" className="cp-slot cp-free" disabled={!canBook} aria-label={`Free, book ${sel.id} for ${slotLabel(id)}`} onClick={() => dispatch({ type: 'book', refId: sel.id, slot: id, by: 'coordinator' })}>Free</button>
                       )}
                     </span>
                   );

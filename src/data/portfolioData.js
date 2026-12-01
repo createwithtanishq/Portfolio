@@ -944,6 +944,115 @@
       `
     },
     {
+      id: 13,
+      displayOrder: 2.8,
+      title: "Relay: Handling Delivery Exceptions",
+      description: "A product design project for a fictional regional courier. Dispatchers work a queue of failed, late and damaged deliveries on a dense desktop workspace, and customers see only what helps them on the tracking page.",
+      impact: "A working prototype of the exception queue, from triage to closing, with ownership, required reasons, undo and late-arriving events handled. 9 automated tests cover the rules. Not yet tested with real dispatchers.",
+      category: "Product Design",
+      contribution: "I chose the problem, wrote the brief and set the standards: the dispatcher and customer journeys, the scope, the visual direction and the rule that customers never see internal notes. I built it with AI tools.",
+      hero: { src: "/work/relay-hero.webp", alt: "Relay's customer tracking page on a phone, beside the dispatcher desk with the exception queue and the detail panel", width: 1600, height: 1060 },
+      fullContent: `
+        <div class="space-y-14">
+          <section class="cs-glance" aria-label="At a glance">
+            <div><h4>Problem</h4><p>Exceptions pile up in one undifferentiated list, nobody is sure who owns which, and customers get either silence or internal jargon.</p></div>
+            <div><h4>What I made</h4><p>A dispatcher desk to triage, own and act on each exception, and a customer tracking page that reads from the same records.</p></div>
+            <div><h4>Key decisions</h4><p>Severity is a visible rule, not a score. One owner at a time. Show the customer's message before it is sent. Undo instead of "are you sure?"</p></div>
+            <div><h4>Result</h4><p>A working prototype with 9 automated tests on the exception rules. Not yet tested with dispatchers.</p></div>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">Overview</h3>
+            <p>Relay is my own project, not client work. It follows one operational workflow: a delivery goes wrong (a failed attempt, a delay, a missing scan, damage or a bad address), a dispatcher triages it, takes ownership and records the next action, and the customer sees a plain update. The courier, shipments, people and places are fictional.</p>
+            <dl class="cs-facts">
+              <div><dt>Context</dt><dd>Last-mile delivery operations</dd></div>
+              <div><dt>Platforms</dt><dd>Desktop dispatcher workspace and customer tracking page</dd></div>
+              <div><dt>Scope</dt><dd>One workflow, exceptions only, not a whole logistics system</dd></div>
+              <div><dt>Deliverables</dt><dd>Working prototype, Figma file, tested exception model, this write-up</dd></div>
+            </dl>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">The problem</h3>
+            <p>A dispatcher can face dozens of exceptions a shift. When they sit in one list sorted by arrival, an overdue failed delivery looks the same as a damaged parcel due tomorrow. Two people pick up the same case, or nobody does, and scan events that arrive late make the history hard to read. The customer, meanwhile, either hears nothing or sees an internal reason code.</p>
+            <p>The root cause this design targets: no visible priority and no single owner, with customer messages written separately from the record.</p>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">The dispatcher desk</h3>
+            <figure class="cs-figure cs-wide"><img src="/work/relay-desk.webp" alt="The dispatcher desk: summary counts, filters, a sortable table of exceptions with due times, owners, severity and status, and a detail panel with the severity rule, events and next action" width="1600" height="935" loading="lazy" decoding="async"><figcaption>Real screen from the working prototype. The counts filter the table, and the detail panel explains every severity.</figcaption></figure>
+            <ul>
+              <li><strong>Triage:</strong> open, overdue and unassigned counts come from the same records as the table, and filter it in one click.</li>
+              <li><strong>Act:</strong> request a carrier update, reschedule, escalate with a reason, or close with a reason. Every action is logged with who and when.</li>
+            </ul>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">Decisions and trade-offs</h3>
+            <div class="cs-cards">
+              <div class="cs-card"><h4>Severity is a visible rule</h4><p>Overdue or due within 2 hours is high; within 8 hours, or damaged, is medium. The reason sits next to every result, so nobody has to trust a black box.</p><p class="cs-trade">Trade-off: a simple rule misses nuance a person would catch.</p></div>
+              <div class="cs-card"><h4>One owner at a time</h4><p>Only the owner can act, so two people never work the same exception. Anyone can see it and reassign it.</p><p class="cs-trade">Trade-off: taking over needs an extra step.</p></div>
+              <div class="cs-card"><h4>Reasons where they matter</h4><p>Escalating and closing need a reason; a carrier update doesn't. The record explains itself later.</p><p class="cs-trade">Trade-off: closing takes a few seconds longer.</p></div>
+              <div class="cs-card"><h4>Preview the customer's message</h4><p>Before recording, the dispatcher sees exactly what the customer will read. Internal reasons and notes never reach the tracking page.</p><p class="cs-trade">Trade-off: more on screen in a dense layout.</p></div>
+              <div class="cs-card"><h4>Undo, not "are you sure?"</h4><p>Actions apply at once with an undo, so routine work stays fast and mistakes are cheap to reverse.</p><p class="cs-trade">Trade-off: only the last action can be undone.</p></div>
+            </div>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">The customer tracking page</h3>
+            <figure class="cs-figure cs-wide"><img src="/work/relay-screens.webp" alt="Three phone screens of the tracking page: a missed delivery, a new delivery window, and delivered" width="1457" height="900" loading="lazy" decoding="async"><figcaption>The same exception, as the customer sees it after each dispatcher action.</figcaption></figure>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">Failure and edge cases handled</h3>
+            <ul class="cs-cols">
+              <li>A scan that arrives late and out of order</li>
+              <li>An action that fails to save, with inputs kept</li>
+              <li>Trying to act on someone else's exception</li>
+              <li>Escalating or closing without a reason</li>
+              <li>Undoing the last action</li>
+              <li>Resolved exceptions are read-only</li>
+              <li>Filters or a search with no results</li>
+              <li>Internal notes kept off the tracking page</li>
+            </ul>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">Research</h3>
+            <p>Desk research only. The table follows common enterprise data-table patterns: sortable columns, a sticky header, filters above the table and a detail panel beside it. No dispatchers or customers have been interviewed yet, so the problems above are assumptions to test with people who do this work.</p>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">How I'd measure it</h3>
+            <p>Proposed for a pilot; none of these have been measured.</p>
+            <ul>
+              <li>Time from an exception opening to its first action</li>
+              <li>Exceptions that go overdue per shift</li>
+              <li>Exceptions worked by two people, or by nobody</li>
+              <li>"Where is my parcel?" contacts per exception</li>
+            </ul>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">Evaluation so far</h3>
+            <ul>
+              <li>9 automated tests on the exception rules: severity, counts, ownership, required reasons, undo, read-only resolved exceptions, event ordering and the customer view. All pass.</li>
+              <li>12 scripted browser checks at desktop and phone widths: triage counts and filters, sorting, search, ownership, required reasons, undo, rescheduling, closing, a failed save, keyboard-only use and a late scan. All pass, with no console errors.</li>
+              <li>An automated accessibility scan (axe-core, WCAG 2.2 A and AA rules) of the prototype and this page at desktop and phone widths found no issues. Automated checks catch only part of what matters, so this is not a full audit.</li>
+              <li>Not done yet: usability testing with dispatchers and customers, including keyboard-only and screen reader users.</li>
+            </ul>
+          </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">About this project</h3>
+            <p>This is my own project, not client work. I chose the problem and wrote the brief behind it: the dispatcher and customer journeys, what was in and out of scope, the visual direction, and the standard it had to meet. Every exception needed one owner, every escalation and closure needed a reason, and customers could never see internal notes.</p>
+            <p>My four years in operations at IFESM shaped the focus on clear ownership and a record of who did what.</p>
+            <p>I used AI tools to build the working prototype and the Figma file from my brief. The courier, shipments, people and places are fictional.</p>
+          </section>
+        </div>
+      `
+    },
+    {
       id: 12,
       displayOrder: 2.7,
       title: "CarePath: Booking an Outpatient Appointment",
@@ -1032,6 +1141,7 @@
             <ul>
               <li>8 automated tests on the booking rules: no double booking, changes that free the old time, cancellation and rebooking, call backs and the nearest-time suggestions. All pass.</li>
               <li>7 scripted browser checks at desktop and phone widths: booking, the "time gets taken" recovery, changing, cancelling, the phone route, staff booking and the phone layout. All pass, with no console errors.</li>
+              <li>An automated accessibility scan (axe-core, WCAG 2.2 A and AA rules) of the prototype and this page at desktop and phone widths found no issues. Automated checks catch only part of what matters, so this is not a full audit.</li>
               <li>Not done yet: usability testing with patients and staff, including people who use screen readers or need large text.</li>
             </ul>
           </section>
@@ -1163,6 +1273,7 @@
             <ul>
               <li>11 automated tests on the case rules: status changes, permissions, duplicate prevention, file checks and refund amounts. All pass.</li>
               <li>13 scripted browser checks in Chrome at desktop and phone widths: report a double charge, pick it up as an agent, ask for a receipt, reject two wrong files, upload the right one and record a decision, plus the edge cases. All pass, with no console errors.</li>
+              <li>An automated accessibility scan (axe-core, WCAG 2.2 A and AA rules) of the prototype and this page at desktop and phone widths found no issues. Automated checks catch only part of what matters, so this is not a full audit.</li>
               <li>The main reporting flow completed with the keyboard alone. Focus moves to each screen's title, with a visible focus ring.</li>
               <li>14 text colour pairs measured for contrast. The lowest is 5.4:1, above the 4.5:1 that WCAG AA asks for.</li>
               <li>Not done yet: usability testing with customers and agents, and screen-reader testing on real phones.</li>
