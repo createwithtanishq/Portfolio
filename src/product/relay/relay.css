@@ -85,6 +85,7 @@
 .rl-table tr.is-sel { background: var(--rl-selected); box-shadow: inset 3px 0 0 var(--rl-primary); }
 .rl-open { color: var(--rl-primary); font-weight: 600; min-height: 24px; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; font-variant-numeric: tabular-nums; }
 .rl-over { color: var(--rl-danger); font-weight: 600; }
+.rl-open, .rl-table td.rl-num { white-space: nowrap; }
 .rl-empty { padding: var(--rl-space-5); color: var(--rl-muted); }
 .rl-detail { background: var(--rl-surface); border-top: 1px solid var(--rl-line); padding: var(--rl-space-4) var(--rl-space-5) var(--rl-space-5); display: grid; gap: var(--rl-space-4); align-content: start; }
 .rl-d-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--rl-space-2); align-items: center; }
