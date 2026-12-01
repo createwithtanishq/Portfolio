@@ -954,3 +954,20 @@
   .hero-lens::-webkit-scrollbar { display: none; }
   .hero-lens > * { flex: none; white-space: nowrap; }
 }
+
+/* Proof: each claim beside the screenshot that backs it */
+.evidence { position: relative; z-index: 2; background: var(--bg); padding-top: var(--section); }
+.evidence-intro { max-width: 44ch; margin-top: 20px; }
+.evidence-list { list-style: none; margin: 56px 0 0; padding: 0; display: grid; gap: 16px; }
+.evidence-item { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding: clamp(20px, 3vw, 40px); background: var(--surface); scroll-margin-top: calc(var(--nav-h) + 24px); }
+.evidence-figure { font-family: var(--serif); font-size: clamp(2.6rem, 1.7rem + 3vw, 4.5rem); line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.evidence-figure span { display: block; margin-top: 10px; font-family: var(--sans); font-size: var(--step-body); line-height: 1.35; color: var(--ink); }
+.evidence-name { margin-top: 24px; font-family: var(--sans); font-size: var(--step-lead); font-weight: 500; line-height: 1.25; }
+.evidence-note { margin-top: 10px; color: var(--muted); max-width: 52ch; }
+.evidence-source { margin-top: 16px; }
+.evidence-shot { display: block; justify-self: start; width: 100%; max-width: 420px; border: 1px solid var(--line); background: #0d0f13; }
+.evidence-shot img { display: block; width: 100%; height: auto; max-height: 560px; object-fit: contain; object-position: top center; }
+@media (min-width: 900px) {
+  .evidence-item { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); align-items: start; }
+  .evidence-shot { justify-self: end; }
+}

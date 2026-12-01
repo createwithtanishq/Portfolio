@@ -1,4 +1,3 @@
-import { career } from './profile';
 
 /*
   The ten services Tanishq offers, for clients in any industry; gaming is one niche among many.
@@ -6,7 +5,6 @@ import { career } from './profile';
   brand posts). Each service also has five hand-built samples (src/data/samples.js); samples
   for fictional brands are labelled as samples wherever they appear.
 */
-const post = (org) => career.flatMap((g) => g.rows).find((r) => r.org === org)?.link;
 
 export const services = [
   {
@@ -24,7 +22,7 @@ export const services = [
     includes: ['Hooks and short-form scripts', 'Storyboards for shoots and edits', 'Posting plans across platforms', 'Captions and subtitles'],
     proof: [
       { label: 'Co-founder, writer and director, Comedy Day and Night (YouTube, 10K+ subscribers)' },
-      { label: 'Campaign content for Intel Gamer Days', href: post('Intel Gamer Days') },
+      { label: 'Campaign content for Intel Gamer Days', to: '/#proof-intel' },
     ],
     for: 'Brands, creators, cafés, shops and start-ups.',
   },
@@ -33,7 +31,7 @@ export const services = [
     title: 'Marketing and growth',
     line: 'Campaign plans, audits and reports that turn effort into enquiries and sales.',
     includes: ['Campaign concepts and plans', 'Social media and marketing audits', 'Customer journeys and lead magnets', 'Monthly reports in plain English'],
-    proof: [{ label: 'Brand and audience work for creator Zainab Sultana on Rooter (200K+), since 2022', href: 'https://www.rooter.gg/profile/1999163055' }],
+    proof: [{ label: 'Brand and audience work for creator Zainab Sultana on Rooter (200K+), since 2022', to: '/#proof-zainab' }],
     for: 'Small brands, D2C shops, cafés and creators.',
   },
   {
@@ -42,10 +40,8 @@ export const services = [
     line: 'I match creators with brands across niches and run each campaign from the pitch to the payment.',
     includes: ['Media kits and pitches', 'Briefs, deliverables and dates in writing', 'Coordinating content and approvals', 'Following up until it’s live and paid'],
     proof: [
-      { label: 'Brand manager for creator Zainab Sultana (Rooter, 200K+), since 2022', href: 'https://www.rooter.gg/profile/1999163055' },
-      { label: 'Samsung Galaxy', href: post('Samsung Galaxy') },
-      { label: 'StreamO × Amazon miniTV', href: post('StreamO × Amazon miniTV') },
-      { label: 'TVS Raider × DreamHack Hyderabad', href: post('TVS Raider × DreamHack Hyderabad') },
+      { label: 'Brand manager for creator Zainab Sultana (Rooter, 200K+), since 2022', to: '/#proof-zainab' },
+      { label: 'Reel for Samsung Galaxy F36 5G (341K views)', to: '/#proof-samsung' },
     ],
     for: 'Creators who want brand deals, and brands looking for creators.',
   },

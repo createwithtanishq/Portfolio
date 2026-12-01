@@ -26,7 +26,7 @@ const LineUp = () => {
               <li key={`${r.role}-${r.org}`} className={`lineup-row ${fits(lens, r.lenses) ? '' : 'is-out'}`} data-reveal style={{ '--i': i % 6 }}>
                 <span className="lineup-role">{r.role}</span>
                 <span className="lineup-org">
-                  {r.link ? <a className="link" href={r.link} target="_blank" rel="noopener noreferrer">{r.org}</a> : r.org}
+                  {r.link?.startsWith('#') ? <a className="link" href={r.link}>{r.org}</a> : r.link ? <a className="link" href={r.link} target="_blank" rel="noopener noreferrer">{r.org}</a> : r.org}
                 </span>
                 <span className="lineup-detail muted">{r.detail}</span>
                 <span className="lineup-when">{r.when}</span>

@@ -6,6 +6,7 @@ import ProofBand from './ProofBand';
 import Services from './Services';
 import Work from './Work';
 import LineUp from './LineUp';
+import Evidence from './Evidence';
 import About from './About';
 import Contact from './Contact';
 
@@ -43,6 +44,7 @@ const Home = () => {
       <ProofBand />
       <Work />
       <LineUp />
+      <Evidence />
       <Services />
       <About />
       <Contact />

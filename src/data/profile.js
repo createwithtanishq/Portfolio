@@ -47,8 +47,6 @@ export const profile = {
   proof: [
     'Samsung Galaxy',
     'Intel Gamer Days',
-    'Amazon miniTV × StreamO',
-    'TVS Raider × DreamHack',
     'iQOO Chief Gaming Officer Hunt',
     'Rooter',
     'Hackabury 2026',
@@ -61,7 +59,7 @@ export const profile = {
 export const heroReel = [
   { station: 'bracket', title: 'Tournaments', caption: 'Tournaments and scrims, run since 2019' },
   { station: 'jam', title: 'Live events', caption: 'Hackabury 2026: 107 students, 32 projects, 24 hours' },
-  { station: 'creators', title: 'Creators and brands', caption: 'Campaigns with Samsung Galaxy, Intel and Amazon miniTV' },
+  { station: 'creators', title: 'Creators and brands', caption: 'Campaigns with Samsung Galaxy and Intel' },
   { station: 'pathways', title: 'Research', caption: 'MA dissertation: 22 esports degrees, studied in full' },
 ];
 
@@ -101,17 +99,15 @@ export const career = [
       { role: 'Vice-president, operations and planning', org: 'Hackabury Society, CCCU', detail: '24-hour game jam', when: '2025–26', lenses: ['events', 'operations', 'community'], link: 'https://ccsu.co.uk/groups/YPGCV/hackabury' },
       { role: 'Tournament system design (MA project)', org: 'Tekken 8 collegiate prototype', detail: 'Format, ruleset, venue', when: '2025', lenses: ['events', 'operations'], home: false },
       { role: 'Co-owner, manager and host', org: 'Zainishq TDM Tournament', detail: 'Logistics and hosting', when: '2023', lenses: ['events', 'community'] },
-      { role: 'Collaborator', org: 'TVS Raider × DreamHack Hyderabad', detail: 'Brand collaboration', when: '2023', lenses: ['events', 'creators'], link: 'https://www.instagram.com/reel/DMS18wrzQ5h/?igsh=MXJxZWRpeHVtdXFlZQ==' },
       { role: 'Manager and host', org: 'Quiditch Scrims and Lockdown League', detail: 'Online tournaments', when: '2019–22', lenses: ['events', 'community', 'operations'] },
     ],
   },
   {
     group: 'Creators and brands',
     rows: [
-      { role: 'Brand manager and content collaborator', org: 'Zainab Sultana (Rooter, 200K+)', detail: 'Content and brand collaborations', when: 'Since 2022', lenses: ['creators', 'community'], link: 'https://www.rooter.gg/profile/1999163055' },
-      { role: 'Collaborator', org: 'StreamO × Amazon miniTV', detail: 'miniTV Playground', when: '2024', lenses: ['creators'], link: 'https://www.instagram.com/p/CzLLg8DviWi/?igsh=YXJjcjIzMjE5anFr' },
-      { role: 'Content creator', org: 'Intel Gamer Days', detail: 'Campaign content', when: '2023', lenses: ['creators'], link: 'https://www.instagram.com/p/C48iKkJITJc/?igsh=M253NzVhc3o5M2ky' },
-      { role: 'Brand collaboration', org: 'Samsung Galaxy', detail: 'Brand partnership', when: '', lenses: ['creators'], link: 'https://www.instagram.com/p/Cw0fFkGxpdV/?igsh=MTJkZDhqMmw1NnowNw==' },
+      { role: 'Brand manager and content collaborator', org: 'Zainab Sultana (Rooter, 200K+)', detail: 'Content and brand collaborations', when: 'Since 2022', lenses: ['creators', 'community'], link: '#proof-zainab' },
+      { role: 'Content creator', org: 'Intel Gamer Days', detail: 'Campaign content', when: '2023', lenses: ['creators'], link: '#proof-intel' },
+      { role: 'Brand collaboration', org: 'Samsung Galaxy', detail: 'Brand partnership', when: '2025', lenses: ['creators'], link: '#proof-samsung' },
       { role: 'Professional streamer', org: 'Rooter', detail: 'Live gaming streams', when: '', lenses: ['creators', 'community'] },
       { role: 'Co-founder, writer and director', org: 'Comedy Day and Night (YouTube)', detail: '10K+ subscribers', when: '2016–17', lenses: ['creators'], home: false },
     ],
@@ -165,7 +161,7 @@ export const lensProfiles = {
   },
   creators: {
     role: 'Creator and brand partnerships',
-    summary: "Since 2022 I've managed brand work and content collaborations for the gaming creator Zainab Sultana (200K+ followers on Rooter). I've streamed on Rooter myself and worked on campaigns with Samsung Galaxy, Intel Gamer Days and Amazon miniTV.",
+    summary: "Since 2022 I've managed brand work and content collaborations for the gaming creator Zainab Sultana (200K+ followers on Rooter). I've streamed on Rooter myself and worked on campaigns with Samsung Galaxy and Intel Gamer Days.",
     capabilities: ['Creator brand partnerships and content collaborations', 'Campaign coordination with brands', 'Live streaming and audience engagement', 'Writing and directing video content'],
   },
   community: {
@@ -189,3 +185,40 @@ export const lensProfiles = {
     capabilities: ['Problem framing, briefs and requirements', 'Product ownership: scope and priorities', 'AI-assisted prototyping and building', 'Research-led decisions with documented trade-offs', 'Accessibility and edge-case thinking'],
   },
 };
+
+/*
+  Screenshots behind the claims, shown on the home page beside what they prove. Each keeps its
+  source so it can be checked. Taken on 1 December 2026; personal details and other people cropped out.
+*/
+export const evidence = [
+  {
+    id: 'zainab',
+    figure: '213.5K',
+    unit: 'followers on Rooter',
+    title: 'Zainab Sultana, the creator I manage',
+    note: 'Her verified Rooter profile. I have managed her brand work and content collaborations since 2022.',
+    img: '/evidence/zainab-rooter.webp', w: 900, h: 375,
+    alt: "Screenshot of Zainab's verified Rooter profile: 213.5K followers, 4 following and 403 posts.",
+    source: { label: 'rooter.gg', href: 'https://www.rooter.gg/profile/1999163055' },
+  },
+  {
+    id: 'samsung',
+    figure: '341,106',
+    unit: 'views on one Reel',
+    title: 'My Reel for the Samsung Galaxy F36 5G',
+    note: "Posted on my Instagram on 19 July 2025 for the phone's launch on Flipkart, with 1.3K likes. Instagram's figures include the Reel's paid promotion.",
+    img: '/evidence/samsung-reel-insights.webp', w: 900, h: 1585,
+    alt: 'Screenshot of Instagram insights for the Samsung Galaxy F36 5G Reel: 341,106 views, 1.3K likes and 288 profile visits, posted 19 July 2025.',
+    source: { label: 'Instagram', href: 'https://www.instagram.com/reel/DMS18wrzQ5h/' },
+  },
+  {
+    id: 'intel',
+    figure: 'Intel',
+    unit: 'Gamer Days campaign, with StreamO',
+    title: 'Intel Gamer Days, September 2023',
+    note: 'Campaign post on my Instagram for Intel Gamer Days (2 to 10 September), featuring me as Ravan JoD, my gaming name.',
+    img: '/evidence/intel-gamer-days.webp', w: 900, h: 1180,
+    alt: 'Screenshot of the Intel × StreamO Intel Gamer Days post on my Instagram, featuring me as Ravan JoD.',
+    source: { label: 'Instagram', href: 'https://www.instagram.com/p/Cw0fFkGxpdV/' },
+  },
+];
