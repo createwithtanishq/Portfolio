@@ -33,7 +33,7 @@ export const services = [
     title: 'Marketing and growth',
     line: 'Campaign plans, audits and reports that turn effort into enquiries and sales.',
     includes: ['Campaign concepts and plans', 'Social media and marketing audits', 'Customer journeys and lead magnets', 'Monthly reports in plain English'],
-    proof: [{ label: 'Brand and audience work for a creator on Rooter (200K+) since 2022' }],
+    proof: [{ label: 'Brand and audience work for creator Zainab Sultana on Rooter (200K+), 2022–25', href: 'https://www.rooter.gg/profile/1999163055' }],
     for: 'Small brands, D2C shops, cafés and creators.',
   },
   {
@@ -42,7 +42,7 @@ export const services = [
     line: 'I match creators with brands across niches and run each campaign from the pitch to the payment.',
     includes: ['Media kits and pitches', 'Briefs, deliverables and dates in writing', 'Coordinating content and approvals', 'Following up until it’s live and paid'],
     proof: [
-      { label: 'Brand manager for a creator (Rooter, 200K+) since 2022' },
+      { label: 'Brand manager for creator Zainab Sultana (Rooter, 200K+), 2022–25', href: 'https://www.rooter.gg/profile/1999163055' },
       { label: 'Samsung Galaxy', href: post('Samsung Galaxy') },
       { label: 'StreamO × Amazon miniTV', href: post('StreamO × Amazon miniTV') },
       { label: 'TVS Raider × DreamHack Hyderabad', href: post('TVS Raider × DreamHack Hyderabad') },

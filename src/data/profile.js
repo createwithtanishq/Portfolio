@@ -18,7 +18,7 @@ export const profile = {
   statusWhere: 'Remote in any time zone · Gurugram from December',
   /* Four numbers for the first screen, each one from his CV. */
   stats: [
-    { value: '200K+', label: 'Rooter audience grown for the creator I manage' },
+    { value: '200K+', label: 'Rooter followers of the creator I managed, 2022–25' },
     { value: '107', label: 'students at Hackabury 2026' },
     { value: 'Top 10', label: 'of 60,000+ in iQOO’s national hunt' },
     { value: '4 yrs', label: 'running daily operations at IFESM' },
@@ -98,7 +98,7 @@ export const career = [
   {
     group: 'Events and tournaments',
     rows: [
-      { role: 'Vice-president, operations and planning', org: 'Hackabury Society, CCCU', detail: '24-hour game jam', when: '2025–26', lenses: ['events', 'operations', 'community'] },
+      { role: 'Vice-president, operations and planning', org: 'Hackabury Society, CCCU', detail: '24-hour game jam', when: '2025–26', lenses: ['events', 'operations', 'community'], link: 'https://ccsu.co.uk/groups/YPGCV/hackabury' },
       { role: 'Tournament system design (MA project)', org: 'Tekken 8 collegiate prototype', detail: 'Format, ruleset, venue', when: '2025', lenses: ['events', 'operations'], home: false },
       { role: 'Co-owner, manager and host', org: 'Zainishq TDM Tournament', detail: 'Logistics and hosting', when: '2023', lenses: ['events', 'community'] },
       { role: 'Collaborator', org: 'TVS Raider × DreamHack Hyderabad', detail: 'Brand collaboration', when: '2023', lenses: ['events', 'creators'], link: 'https://www.instagram.com/reel/DMS18wrzQ5h/?igsh=MXJxZWRpeHVtdXFlZQ==' },
@@ -108,7 +108,7 @@ export const career = [
   {
     group: 'Creators and brands',
     rows: [
-      { role: 'Brand manager and content collaborator', org: 'A gaming creator (Rooter, 200K+)', detail: 'Content and brand collaborations', when: 'Since 2022', lenses: ['creators', 'community'] },
+      { role: 'Brand manager and content collaborator', org: 'Zainab Sultana (Rooter, 200K+)', detail: 'Content and brand collaborations', when: '2022–25', lenses: ['creators', 'community'], link: 'https://www.rooter.gg/profile/1999163055' },
       { role: 'Collaborator', org: 'StreamO × Amazon miniTV', detail: 'miniTV Playground', when: '2024', lenses: ['creators'], link: 'https://www.instagram.com/p/CzLLg8DviWi/?igsh=YXJjcjIzMjE5anFr' },
       { role: 'Content creator', org: 'Intel Gamer Days', detail: 'Campaign content', when: '2023', lenses: ['creators'], link: 'https://www.instagram.com/p/C48iKkJITJc/?igsh=M253NzVhc3o5M2ky' },
       { role: 'Brand collaboration', org: 'Samsung Galaxy', detail: 'Brand partnership', when: '', lenses: ['creators'], link: 'https://www.instagram.com/p/Cw0fFkGxpdV/?igsh=MTJkZDhqMmw1NnowNw==' },
@@ -120,7 +120,7 @@ export const career = [
     group: 'Coaching',
     homeNote: 'Earlier: Tanzex eSports, The Soul Reapers and OPS Regen, 2022–23.',
     rows: [
-      { role: 'Coach and mentor', org: 'Raze eSports', detail: 'Strategy and preparation', when: 'From 2023', lenses: ['community', 'operations'] },
+      { role: 'Coach and mentor', org: 'Raze eSports', detail: 'Strategy and preparation', when: '2023–25', lenses: ['community', 'operations'] },
       { role: 'Coach', org: 'Tanzex eSports', detail: 'Team coaching', when: '2023', lenses: ['community'], home: false },
       { role: 'Coach', org: 'The Soul Reapers', detail: 'Team coaching', when: '2022–23', lenses: ['community'], home: false },
       { role: 'Coach', org: 'OPS Regen', detail: 'BGMI / PUBG Mobile', when: '2022', lenses: ['community'], home: false },
@@ -130,7 +130,7 @@ export const career = [
     group: 'Operations and campus',
     rows: [
       { role: 'Operations associate', org: 'IFESM, Visakhapatnam', detail: 'Workflows, schedules, admin', when: '2020–24', lenses: ['operations', 'product'] },
-      { role: 'Amber student ambassador', org: 'Amber', detail: 'Student community', when: 'Now', lenses: ['community'], link: 'https://amberstudent.com/flex/tanishq-aryan-1768205165' },
+      { role: 'Amber student ambassador', org: 'Amber', detail: 'Student community', when: '2025–26', lenses: ['community'], link: 'https://amberstudent.com/flex/tanishq-aryan-1768205165' },
       { role: 'Student ambassador', org: 'Canterbury Christ Church University', detail: 'Open days and events', when: '2025–26', lenses: ['community', 'events'] },
       { role: 'Top 10 finalist of 60,000+', org: 'iQOO Chief Gaming Officer Hunt', detail: 'National selection', when: '2023', lenses: ['creators', 'community'], link: 'https://community.iqoo.com/in/thread/25167' },
     ],
@@ -165,7 +165,7 @@ export const lensProfiles = {
   },
   creators: {
     role: 'Creator and brand partnerships',
-    summary: "From 2022 I managed a gaming creator's brand work and content collaborations (200K+ audience on Rooter). I've streamed on Rooter myself and worked on campaigns with Samsung Galaxy, Intel Gamer Days and Amazon miniTV.",
+    summary: "From 2022 to 2025 I managed brand work and content collaborations for the gaming creator Zainab Sultana (200K+ followers on Rooter). I've streamed on Rooter myself and worked on campaigns with Samsung Galaxy, Intel Gamer Days and Amazon miniTV.",
     capabilities: ['Creator brand partnerships and content collaborations', 'Campaign coordination with brands', 'Live streaming and audience engagement', 'Writing and directing video content'],
   },
   community: {

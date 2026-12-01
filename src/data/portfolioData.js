@@ -876,6 +876,16 @@ export const portfolioData = {
             <h3 class="project-heading">What It Demonstrates</h3>
             <p>Real-world event operations at scale and cross-disciplinary leadership: planning and running a time-boxed event where several very different teams have to work to one schedule.</p>
           </section>
+
+          <section class="space-y-5">
+            <h3 class="project-heading">Sources</h3>
+            <ul>
+              <li><a href="https://ccsu.co.uk/events/84V7G/hackabury-24-hour-hackathon-gamesjam" target="_blank" rel="noopener noreferrer">Hackabury 2026 event page</a>, Christ Church Students' Union</li>
+              <li><a href="https://ccsu.co.uk/groups/YPGCV/hackabury" target="_blank" rel="noopener noreferrer">The Hackabury Society</a>, Christ Church Students' Union</li>
+              <li><a href="https://wavecb.org.uk/level-up-sponsoring-the-cccu-hackabury-for-year-two/" target="_blank" rel="noopener noreferrer">A sponsor's write-up</a>, Wave Community Bank</li>
+              <li>The figures (107 students, 29 teams, 32 projects) were published on Canterbury Christ Church University's LinkedIn channels after the event.</li>
+            </ul>
+          </section>
         </div>
       `
     },
