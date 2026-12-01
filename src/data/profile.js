@@ -132,7 +132,7 @@ export const career = [
       { role: 'Operations associate', org: 'IFESM, Visakhapatnam', detail: 'Workflows, schedules, admin', when: '2020–24', lenses: ['operations', 'product'] },
       { role: 'Amber student ambassador', org: 'Amber', detail: 'Student community', when: 'Now', lenses: ['community'], link: 'https://amberstudent.com/flex/tanishq-aryan-1768205165' },
       { role: 'Student ambassador', org: 'Canterbury Christ Church University', detail: 'Open days and events', when: '2025–26', lenses: ['community', 'events'] },
-      { role: 'Top 10 finalist of 60,000+', org: 'iQOO Chief Gaming Officer Hunt', detail: 'National selection', when: '2023', lenses: ['creators', 'community'] },
+      { role: 'Top 10 finalist of 60,000+', org: 'iQOO Chief Gaming Officer Hunt', detail: 'National selection', when: '2023', lenses: ['creators', 'community'], link: 'https://community.iqoo.com/in/thread/25167' },
     ],
   },
   {
