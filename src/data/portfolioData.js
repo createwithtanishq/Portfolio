@@ -63,7 +63,7 @@ export const portfolioData = {
             <p>Sponsorship-heavy models lack revenue predictability, which limits long-term investment planning and creates short strategic horizons (Nyström et al., 2022; de Moor et al., 2023). Publisher dominance restricts planning by placing control over key competitive structures outside organisational influence (Novák et al., 2025). Community identity plays a stabilising role by strengthening long-term audience engagement (Kim, 2025). Emerging markets require adaptive strategies due to resource constraints and infrastructure gaps (Allal-Chérif et al., 2024). Governance functions as a coordinating mechanism that aligns decision-making, resource allocation, and long-term strategy — weak governance reduces organisational efficiency and limits scalability.</p>
             <p>These structural weaknesses do not operate independently, but reinforce each other, increasing overall organisational vulnerability. The table below summarises the key structural pressures identified.</p>
 
-            <div class="overflow-x-auto my-8" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens">
+            <div class="overflow-x-auto my-8" tabindex="0" role="region" aria-label="Findings table: structural factors, scrolls sideways on small screens">
               <table class="w-full border-2 border-[#0D0D0D] border-collapse text-sm">
                 <thead>
                   <tr class="bg-[#0D0D0D] text-[#F4EFE6]">
@@ -128,7 +128,7 @@ export const portfolioData = {
             </ul>
             <p>This suggests organisations should prioritise structural stability before expansion, particularly in emerging ecosystems.</p>
 
-            <div class="overflow-x-auto my-8" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens">
+            <div class="overflow-x-auto my-8" tabindex="0" role="region" aria-label="Model table: the six pillars, scrolls sideways on small screens">
               <table class="w-full border-2 border-[#0D0D0D] border-collapse text-sm">
                 <thead>
                   <tr class="bg-[#F0E040]">
