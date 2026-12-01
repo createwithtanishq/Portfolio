@@ -47,7 +47,7 @@ export default function staticHeads() {
 
         pages.push({
           route: '/services', title: 'Services and samples · Tanishq Aryan',
-          description: `Ten services for any industry, from brand and packaging to events, creator campaigns and AI workflows, with five hand-made samples each.`,
+          description: `Ten services for any industry, from brand and packaging to events, creator campaigns and AI workflows, with real work and labelled samples.`,
           image: `${SITE}/og/services.jpg`,
           jsonld: {
             '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Tanishq Aryan', url: `${SITE}/services`,

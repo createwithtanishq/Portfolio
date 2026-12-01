@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import can3D from '../lib/can3d';
 import { useLocation } from 'react-router-dom';
 import { EMAIL, LINKEDIN, profile } from '../data/profile';
 import { services } from '../data/services';
@@ -56,7 +57,7 @@ const Contact = () => {
   return (
     <section id="contact" className="contact" aria-labelledby="contact-title">
       <SpatialFrame station="final" compose="card" className="contact-world" />
-      <p className="contact-caption" aria-hidden="true">The top step is open.</p>
+      {can3D() && <p className="contact-caption" aria-hidden="true">The top step is open.</p>}
       <div className="contact-card">
         <h2 id="contact-title" className="head">Let's talk</h2>
         <p className="mt-4">{profile.open}</p>

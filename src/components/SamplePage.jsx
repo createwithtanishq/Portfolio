@@ -34,7 +34,7 @@ const SamplePage = () => {
 
   return (
     <main className="sample-page page-x">
-      <TLink to={`/services#${service.id}`} className="link small muted no-print">All {service.title.toLowerCase()} samples</TLink>
+      <TLink to={`/services#${service.id}`} className="link small muted back-link no-print">All {service.title.toLowerCase()} samples</TLink>
 
       <div className="sample-stage">
         <Sheet sample={sample} level="h1" />
@@ -42,7 +42,7 @@ const SamplePage = () => {
 
       <div className="sample-after no-print">
         <div>
-          <p>This is a preview. The full file comes with the project.</p>
+          <p>{sample.basis === 'real' ? 'Made from my real work. The case study has the full story.' : 'This shows the format. Yours is built from your own brief and real details.'}</p>
           {sample.source && (
             <p className="small muted mt-2">
               Case study: <TLink to={sample.source.to} className="link">{sample.source.label}</TLink>

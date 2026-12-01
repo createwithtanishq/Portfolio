@@ -126,7 +126,7 @@ export const career = [
     group: 'Operations and campus',
     rows: [
       { role: 'Operations associate', org: 'IFESM, Visakhapatnam', detail: 'Workflows, schedules, admin', when: '2020–24', lenses: ['operations', 'product'] },
-      { role: 'Amber student ambassador', org: 'Amber', detail: 'Student community', when: '2025–26', lenses: ['community'], link: 'https://amberstudent.com/flex/tanishq-aryan-1768205165' },
+      { role: 'Amber student ambassador', org: 'Amber', detail: 'Student community', when: '2025–26', lenses: ['community'], link: '#proof-amber' },
       { role: 'Student ambassador', org: 'Canterbury Christ Church University', detail: 'Open days and events', when: '2025–26', lenses: ['community', 'events'] },
       { role: 'Top 10 finalist of 60,000+', org: 'iQOO Chief Gaming Officer Hunt', detail: 'National selection', when: '2023', lenses: ['creators', 'community'], link: 'https://community.iqoo.com/in/thread/25167' },
     ],
@@ -220,5 +220,14 @@ export const evidence = [
     img: '/evidence/intel-gamer-days.webp', w: 900, h: 1180,
     alt: 'Screenshot of the Intel × StreamO Intel Gamer Days post on my Instagram, featuring me as Ravan JoD.',
     source: { label: 'Instagram', href: 'https://www.instagram.com/p/Cw0fFkGxpdV/' },
+  },
+  {
+    id: 'amber',
+    figure: 'Amber',
+    unit: 'student ambassador, 2025–26',
+    title: 'My Amber profile',
+    note: 'My signed-in profile on amberstudent.com, under the same email as this site. Signed-in pages have no public link.',
+    img: '/evidence/amber-profile.webp', w: 900, h: 655,
+    alt: 'Screenshot of my signed-in Amber profile on amberstudent.com: a card reading Amber Student Profile, with the name Partner Admin and the email createwithtanishq@gmail.com.',
   },
 ];

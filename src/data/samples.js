@@ -1,5 +1,5 @@
 /*
-  Fifty work samples, five per service, written by hand and drawn in code (no generated images).
+  Work samples for the services, drawn in code (no generated images).
   basis: 'real'   — every fact comes from one of Tanishq's case studies (linked in `source`).
          'mixed'  — the format comes from a case study; names, dates and figures are invented.
          'sample' — made to show the work; brands, names, dates and figures are invented.
@@ -391,7 +391,7 @@ const docs = [
     basis: 'sample',
     blocks: [
       { t: 'facts', items: [['Brand', 'Neel Studio'], ['Shopper', '22–30, buys online'], ['Average order', '₹1,800'], ['Repeat rate', '18%']] },
-      { t: 'table', head: ['', 'Discover', 'Consider', 'Buy', 'After'], rows: [
+      { t: 'table', head: ['Lane', 'Discover', 'Consider', 'Buy', 'After'], rows: [
         ['What they do', 'See a Reel or a friend’s post', 'Check the profile and reviews', 'Order on the website', 'Wear it, wash it, post it'],
         ['What they think', '“That indigo looks good.”', '“Will it fit me?”', '“Is delivery free?”', '“Will the colour last?”'],
         ['Where we meet them', 'Reels, creators', 'Highlights, size guide', 'Product page, checkout', 'Box insert, WhatsApp'],
@@ -629,7 +629,6 @@ const docs = [
       ] },
       { t: 'h', text: 'House rules' },
       { t: 'list', items: ['Nothing is sent until a person has read it.', 'Prices and dates come from the price sheet, never from the draft.', 'Complaints and anything sensitive skip the draft step.'] },
-      { t: 'stats', items: [['2 hours', 'typical reply time, down from a day'], ['100%', 'of replies checked by a person']] },
     ],
   },
 ];
@@ -641,10 +640,21 @@ const after = (list, id, item) => {
 
 const withCovers = docs.map((d) => (covers[d.id] ? { ...d, blocks: [{ t: 'art', kind: 'cover', props: covers[d.id] }, ...d.blocks] } : d));
 
+/*
+  Archived on 1 Dec 2026 after the portfolio audit: samples with invented results, flat clip-art
+  mock-ups and pictures of pages that were never built. Kept for reference; not listed or routed.
+*/
+const ARCHIVED = new Set([
+  'coffee-brand-identity', 'pitch-deck', 'hook-bank', 'monthly-report', 'campaign-results', 'meetup-wrap-up',
+  'coffee-landing-page', 'creator-link-page', 'event-page', 'startup-landing-page', 'product-page', 'team-jersey',
+  'cafe-merch', 'creator-merch-drop', 'college-fest-tees', 'welcome-kit', 'coffee-pouch', 'soap-box-dieline',
+  'chutney-jar-label', 'garment-tags', 'unboxing-mailer', 'competitor-snapshot',
+]);
+
 export const samples = [
   ...after(after(withCovers, 'reel-script', storyboardSample), 'monthly-report', leadMagnetSample),
   ...visualSamples,
-];
+].filter((s) => !ARCHIVED.has(s.id));
 
 export const samplesFor = (serviceId) => samples.filter((s) => s.service === serviceId);
 export const sampleById = (id) => samples.find((s) => s.id === id);

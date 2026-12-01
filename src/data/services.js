@@ -2,7 +2,7 @@
 /*
   The ten services Tanishq offers, for clients in any industry; gaming is one niche among many.
   "Where I've done it" lists only real work already on this site (case studies, the line-up,
-  brand posts). Each service also has five hand-built samples (src/data/samples.js); samples
+  brand posts). Most services also have samples drawn in code (src/data/samples.js); samples
   for fictional brands are labelled as samples wherever they appear.
 */
 
@@ -66,6 +66,9 @@ export const services = [
     proof: [
       { label: 'This website', to: '/' },
       { label: 'T-MCU Nexus, a live fan archive I built', to: '/project/10' },
+      { label: 'Resolve, a working banking prototype', to: '/project/11' },
+      { label: 'CarePath, a working healthcare prototype', to: '/project/12' },
+      { label: 'Relay, a working logistics prototype', to: '/project/13' },
     ],
     for: 'Freelancers, cafés, small brands, events and start-ups.',
   },

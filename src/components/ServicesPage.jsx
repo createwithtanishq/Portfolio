@@ -16,7 +16,7 @@ const scrollToEl = (el, smooth) => {
   window.scrollTo({ top: Math.max(0, y - offset), behavior: smooth ? 'smooth' : 'auto' });
 };
 
-/* The page to send a client: each service with what they get, where Tanishq has done it and five samples, then how a project runs. */
+/* The page to send a client: each service with what they get, where Tanishq has done it and samples, then how a project runs. */
 const ServicesPage = () => {
   const { hash } = useLocation();
   const { reduced } = usePrefs();
@@ -39,7 +39,7 @@ const ServicesPage = () => {
   return (
     <main className="svc-page page-x">
       <header>
-        <TLink to="/" className="link small muted">Home</TLink>
+        <TLink to="/" className="link small muted back-link">Home</TLink>
         <h1 className="svc-page-title mt-8">Work with me</h1>
         <p className="lead mt-6 max-w-[46ch]">
           Ten services for brands, creators, events and small businesses in any industry. Open any sample to see the work up close.

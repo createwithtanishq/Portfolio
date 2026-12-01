@@ -294,7 +294,7 @@ function Desk({ state, dispatch }) {
           <p className="cp-muted">{sel.patient} · {sel.from}{sel.needs.length ? ` · Needs: ${sel.needs.join(', ').toLowerCase()}` : ''}</p>
           <div className="cp-grid" role="table" aria-label="Slots at Northgate Clinic">
             <div role="row" className="cp-grid-row">
-              <span role="columnheader" className="cp-grid-h" />
+              <span role="columnheader" className="cp-grid-h">Time</span>
               {DAYS.map((d) => <span key={d.id} role="columnheader" className="cp-grid-h">{d.label}</span>)}
             </div>
             {TIMES.map((t) => (

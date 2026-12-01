@@ -11,7 +11,7 @@ export const portfolioData = {
         <div class="space-y-14">
 
           <section class="space-y-5">
-            <h3 class="project-heading">Development Process and Design Rationale</h3>
+            <h2 class="project-heading">Development Process and Design Rationale</h2>
             <p>This project developed from my experience within esports environments, particularly in coaching and tournament operations. A recurring pattern I noticed was that teams and organisations could perform well in the short term but still struggle to sustain themselves over time. That raised a broader question about whether growth in esports actually reflects long-term stability.</p>
             <p>The project did not begin with a fixed model. Initially, I focused on sponsorship dependence as the main issue. This seemed reasonable because sponsorship remains one of the most visible and commonly discussed revenue streams in esports. However, after reviewing academic literature and comparing documented organisational cases, this explanation proved too narrow. This created a contradiction, as financial strength did not consistently translate into organisational stability, suggesting that the issue extended beyond revenue structure alone. Research shows that even in more structured ecosystems, esports organisations can struggle financially despite visibility and sponsorship involvement (de Moor et al., 2023).</p>
             <p>At that point, the focus shifted. Instead of treating instability as a financial issue alone, it became clear that the problem was structural. Multiple factors interact, including publisher control, business model design, governance, community systems, and talent development. This aligns with Nyström et al. (2022), who describe esports as an industry with incomplete structures and immature business logic.</p>
@@ -22,14 +22,14 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Research Abstract</h3>
+            <h2 class="project-heading">Research Abstract</h2>
             <p>This study examines why esports organisations often struggle to sustain long-term operations despite rapid industry growth. The analysis suggests that instability is less related to performance and more connected to structural weaknesses, including publisher control, fragile revenue models, and limited governance.</p>
             <p>Using qualitative methods, including document analysis, comparative case reading, and cross-sector reference to traditional sports, the study identifies recurring patterns affecting organisational sustainability. These patterns are particularly visible in emerging markets such as India.</p>
             <p>The study proposes a six-pillar conceptual model covering revenue diversification, competitive portfolio, brand and content systems, community identity, governance, and talent development. Rather than offering a fixed solution, the model explains how these factors interact. Overall, sustainability in esports depends on organisational structure rather than short-term success.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">1. Introduction</h3>
+            <h2 class="project-heading">1. Introduction</h2>
             <p>Esports continues to expand globally. IMARC Group (2024) estimates global esports revenue at US$2.08 billion in 2024, with projections reaching US$10.06 billion by 2033. India reflects similar growth, with the national esports market valued at approximately US$200.7 million and expected to grow steadily.</p>
             <p>Despite this growth, organisational instability remains a consistent issue. Research suggests that esports operates within an incomplete industry structure with uncertain monetisation and limited institutional development (Nyström et al., 2022). Publisher dominance fundamentally alters the structure of competition by centralising control over intellectual property, competition formats, and league systems (Novák et al., 2025), limiting organisational autonomy and constraining the ability to develop independent long-term strategies.</p>
             <p>In India, these challenges are more pronounced. Although policy developments have begun to recognise esports separately from other forms of online gaming, infrastructure and regulatory gaps remain (The Indian Express, 2025). At the same time, commercial interest and audience engagement continue to increase (BusinessWorld, 2025). This creates a clear tension: growth is visible, but stability is not guaranteed. This study addresses that gap by focusing on organisational sustainability rather than industry expansion.</p>
@@ -37,14 +37,14 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">2. Problem Statement</h3>
+            <h2 class="project-heading">2. Problem Statement</h2>
             <p>Esports organisations face structural pressures that limit long-term survival. Nyström et al. (2022) describe business models shaped by unstable revenue, short sponsorship cycles, and limited institutional support, restricting long-term planning and reducing the ability to build sustainable operating models.</p>
             <p>At the organisational level, de Moor et al. (2023) show that many esports clubs operate with fragile financial structures, often lacking consistent profitability, suggesting instability is not limited to emerging markets. Publisher control introduces additional constraints. Novák et al. (2025) highlight how publishers retain authority over competitions and formats, reducing organisational independence. Scholz and Stein (2019) describe esports as a business model network where organisations depend on external actors for core operations.</p>
             <p>In India, these issues are further intensified by ecosystem conditions. Infrastructure limitations, regulatory uncertainty, and dependence on a limited number of titles increase strategic risk (The Indian Express, 2025). Research on emerging markets also highlights how organisations must rely on adaptive strategies under such constraints (Allal-Chérif et al., 2024). The problem is therefore structural, rooted in platform dependence, misaligned incentives, and immature business model design, rather than isolated operational inefficiencies.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">3. Methodology</h3>
+            <h2 class="project-heading">3. Methodology</h2>
             <p>This study uses qualitative research methods suited to an emerging field. The approach includes document analysis, comparative case reading, and cross-sector reference to traditional sports structures. Given the limited availability of reliable financial data and the fragmented nature of esports ecosystems, a qualitative and conceptual approach is more appropriate than quantitative modelling for identifying recurring structural patterns.</p>
             <p>The analysis draws on key sources:</p>
             <ul class="list-disc list-outside pl-6 space-y-2 text-[#0D0D0D]/75">
@@ -58,7 +58,7 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">4. Findings</h3>
+            <h2 class="project-heading">4. Findings</h2>
             <p>Several patterns emerge consistently across research and observed cases.</p>
             <p>Sponsorship-heavy models lack revenue predictability, which limits long-term investment planning and creates short strategic horizons (Nyström et al., 2022; de Moor et al., 2023). Publisher dominance restricts planning by placing control over key competitive structures outside organisational influence (Novák et al., 2025). Community identity plays a stabilising role by strengthening long-term audience engagement (Kim, 2025). Emerging markets require adaptive strategies due to resource constraints and infrastructure gaps (Allal-Chérif et al., 2024). Governance functions as a coordinating mechanism that aligns decision-making, resource allocation, and long-term strategy — weak governance reduces organisational efficiency and limits scalability.</p>
             <p>These structural weaknesses do not operate independently, but reinforce each other, increasing overall organisational vulnerability. The table below summarises the key structural pressures identified.</p>
@@ -116,7 +116,7 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">5. Conceptual Model</h3>
+            <h2 class="project-heading">5. Conceptual Model</h2>
             <p>The model consists of six pillars, each addressing a specific structural pressure:</p>
             <ul class="list-disc list-outside pl-6 space-y-2 text-[#0D0D0D]/75">
               <li><strong>Revenue Diversification</strong> — reduces exposure to single-source volatility.</li>
@@ -174,27 +174,27 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">6. Critical Commentary</h3>
+            <h2 class="project-heading">6. Critical Commentary</h2>
             <p>The model assumes organisations have the capacity to implement structural changes, which may not always be realistic for smaller teams. It also does not eliminate publisher dependence, which remains a defining feature of esports ecosystems.</p>
             <p>Additionally, excessive formalisation may reduce adaptability in rapidly changing environments.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">7. Reflection</h3>
+            <h2 class="project-heading">7. Reflection</h2>
             <p>Practical experience in esports environments influenced the development of this model. Observations of team behaviour under pressure suggested that instability is often linked to structural issues rather than performance alone.</p>
             <p>A key insight was the shift from viewing instability as an operational issue to understanding it as a structural problem.</p>
             <p>The project demonstrates the value of integrating practical experience with academic research, although further validation through real-world application remains necessary.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">8. Positioning Within a Systems Approach to Esports</h3>
+            <h2 class="project-heading">8. Positioning Within a Systems Approach to Esports</h2>
             <p>This project forms part of a broader systems-based approach to esports, where performance, operations, and organisational sustainability are treated as interconnected components.</p>
             <p>At the organisational level, sustainability depends on structural design. At the operational level, tournaments require scalable and repeatable systems. At the performance level, mental conditions must be structured rather than left to individuals.</p>
             <p>Together, these layers demonstrate that consistency in esports is achieved through systems rather than isolated success.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">9. Conclusion</h3>
+            <h2 class="project-heading">9. Conclusion</h2>
             <p>Esports organisations operate within a rapidly growing but structurally unstable environment.</p>
             <p>Publisher control, unstable revenue models, governance limitations, and infrastructure gaps contribute to ongoing challenges. These pressures do not operate in isolation, but interact to shape organisational outcomes.</p>
             <p>Short-term performance can exist without structural stability, but long-term sustainability cannot exist without it.</p>
@@ -203,7 +203,7 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5 pt-10 mt-12 border-t-2 border-[#0D0D0D]">
-            <h3 class="font-mono font-bold text-sm uppercase tracking-widest text-[#0D0D0D]/50 mb-6">Bibliography</h3>
+            <h2 class="font-mono font-bold text-sm uppercase tracking-widest text-[#0D0D0D]/50 mb-6">Bibliography</h2>
             <ul class="text-sm space-y-4 leading-relaxed text-[#0D0D0D]/70">
               <li>Allal-Chérif, O., Guaita-Martínez, J.M. and Montesinos Sansaloni, E. (2024) 'Sustainable esports entrepreneurs in emerging countries', <em>Journal of Business Research</em>, 171.</li>
               <li>de Moor, W. et al. (2023) 'The current situation of the French professional esports industry', <em>European Sport Management Quarterly</em>, 23(6).</li>
@@ -231,24 +231,24 @@ export const portfolioData = {
 
           <section class="space-y-5">
             <p class="font-mono text-xs uppercase tracking-widest text-[#0D0D0D]/50 mb-2">Event Planning Framework for Small-Scale Competitive Play</p>
-            <h3 class="project-heading">Event Overview</h3>
+            <h2 class="project-heading">Event Overview</h2>
             <p>This project presents a structured prototype for a Tekken 8 tournament designed for a collegiate esports environment. The focus is on planning, structure, and feasibility rather than live execution. The aim is to define how a fighting game tournament can be organised, managed, and scaled within typical university or community spaces using controlled systems instead of large budgets.</p>
             <p>The prototype adapts established Tekken competitive standards to a small-to-mid scale collegiate context. It covers tournament format, ruleset logic, venue planning, registration flow, bracket progression, marketing strategy, sponsorship considerations, player experience, and contingency planning. The outcome is a repeatable and scalable tournament model that can be applied across similar environments with minimal structural changes.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Rationale for Game Selection: Tekken 8</h3>
+            <h2 class="project-heading">Rationale for Game Selection: Tekken 8</h2>
             <p>Tekken 8 is suitable for a collegiate tournament prototype due to its operational simplicity and clearly defined competitive structure. From a practical perspective, the game can run efficiently on single-station setups, reducing equipment requirements. Match durations are predictable, which supports reliable scheduling and event flow. In addition, the competitive ruleset is widely standardised, allowing organisers to implement recognised formats without modification.</p>
             <p>From an ecosystem perspective, Tekken 8 is included in global competitions such as the Esports World Cup, positioning it within the current international esports landscape. Introducing the title at a collegiate level connects local players to a globally recognised competitive structure. Compared to other fighting games, Tekken 8 offers a balance between accessibility and depth, making it suitable for mixed-skill collegiate environments.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Prototype Purpose</h3>
+            <h2 class="project-heading">Prototype Purpose</h2>
             <p>The primary aim of this project is to define a clear and structured competitive format, validate its feasibility within a collegiate setting, and develop a scalable tournament model that can operate effectively with or without sponsorship while maintaining organiser control and competitive integrity.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Event Concept and Scale</h3>
+            <h2 class="project-heading">Event Concept and Scale</h2>
             <p>The tournament is designed as a single-title Tekken 8 event with flexible capacity.</p>
             <div class="border-2 border-[#0D0D0D] bg-white p-6 my-6">
               <p class="font-mono font-bold text-xs uppercase tracking-widest text-[#0D0D0D]/50 mb-4">Player Capacity</p>
@@ -262,7 +262,7 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Registration System</h3>
+            <h2 class="project-heading">Registration System</h2>
             <p>Registration is managed through a QR-code-based system distributed via physical and digital promotion.</p>
             <div class="border-2 border-[#0D0D0D] bg-white p-6 my-6">
               <p class="font-mono font-bold text-xs uppercase tracking-widest text-[#0D0D0D]/50 mb-4">Information Collected</p>
@@ -284,12 +284,12 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Organiser Control and Player Responsibility</h3>
+            <h2 class="project-heading">Organiser Control and Player Responsibility</h2>
             <p>All operational aspects of the tournament are managed centrally by the organiser. Players are required to register in advance, arrive on time, and participate in matches when called. Players do not manage bracket updates, scheduling, or rule enforcement — these responsibilities are handled entirely by the organiser. This approach reduces administrative burden, minimises errors, and ensures consistency in tournament flow.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Tournament Ruleset</h3>
+            <h2 class="project-heading">Tournament Ruleset</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
               <div class="border-2 border-[#0D0D0D] bg-white p-6">
                 <p class="font-mono font-bold text-xs uppercase tracking-widest text-[#0D0D0D]/50 mb-4">Format</p>
@@ -327,7 +327,7 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Bracket Structure and Match Flow</h3>
+            <h2 class="project-heading">Bracket Structure and Match Flow</h2>
             <div class="border-2 border-[#0D0D0D] bg-white p-6 my-6">
               <p class="font-mono font-bold text-xs uppercase tracking-widest text-[#0D0D0D]/50 mb-5">Match Progression</p>
               <ol class="space-y-3">
@@ -354,13 +354,13 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Venue Strategy</h3>
+            <h2 class="project-heading">Venue Strategy</h2>
             <p><strong>Primary Venue:</strong> A standard university teaching or media room serves as the primary venue, providing a main display, table space, spectator seating, and stable power supply. This environment supports the intended player range while allowing key matches to be presented centrally.</p>
             <p><strong>Expansion Venue:</strong> If capacity is exceeded, the event can transition to a larger community gaming venue. The tournament structure remains unchanged, ensuring scalability without redesign.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Marketing and Promotion</h3>
+            <h2 class="project-heading">Marketing and Promotion</h2>
             <p>Marketing focuses on accessibility, clarity, and urgency.</p>
             <div class="border-2 border-[#0D0D0D] bg-white p-6 my-4">
               <p class="font-mono font-bold text-xs uppercase tracking-widest text-[#0D0D0D]/50 mb-4">Channels</p>
@@ -382,7 +382,7 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Sponsorship Models</h3>
+            <h2 class="project-heading">Sponsorship Models</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
               <div class="border-2 border-[#0D0D0D] bg-white p-6">
                 <p class="font-mono font-bold text-xs uppercase tracking-widest mb-3">Non-Sponsored</p>
@@ -396,20 +396,20 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Risk and Contingency Planning</h3>
+            <h2 class="project-heading">Risk and Contingency Planning</h2>
             <p>Key risks in this model include equipment failure, attendance variability, and scheduling delays.</p>
             <p>Mitigation strategies include backup devices, capped registration, and organiser-controlled match calls. These measures reduce the likelihood of disruption and help maintain overall event stability.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Reflection</h3>
+            <h2 class="project-heading">Reflection</h2>
             <p>A central realisation in this project was that tournament success is often attributed to format, when in practice it depends more heavily on execution. Early attempts to replicate standard tournament structures revealed how quickly systems break down under constraint. What appears efficient at scale does not translate directly to smaller environments.</p>
             <p>The shift toward system design allowed these issues to be addressed more directly. By focusing on control, flow, and predictability, the tournament becomes easier to manage without compromising competitive integrity.</p>
             <p>Given that this project was developed within a limited timeframe during the first trimester, the focus remained on structural clarity rather than empirical validation. This supports the broader argument that execution stability in esports is determined by system design rather than format replication.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Limitations</h3>
+            <h2 class="project-heading">Limitations</h2>
             <p>This project has several limitations:</p>
             <ul class="space-y-2 text-base text-[#0D0D0D]/70 list-disc list-outside pl-6">
               <li>no live event testing</li>
@@ -422,25 +422,25 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Positioning Within a Systems Approach to Esports</h3>
+            <h2 class="project-heading">Positioning Within a Systems Approach to Esports</h2>
             <p>This project forms part of a broader systems-based approach to esports, where performance, operations, and organisational sustainability are treated as interconnected components.</p>
             <p>At the organisational level, sustainability depends on structural design. At the operational level, tournaments require scalable and repeatable systems. At the performance level, mental conditions must be structured rather than left to individuals.</p>
             <p>Together, these layers suggest that consistency in esports is achieved through systems rather than isolated success.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Practical Takeaway</h3>
+            <h2 class="project-heading">Practical Takeaway</h2>
             <p>This model is designed for low-cost, repeatable execution across collegiate and grassroots esports environments.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Summary</h3>
+            <h2 class="project-heading">Summary</h2>
             <p>This project presents a scalable tournament system tailored for university esports environments. Its effectiveness lies in structured design, repeatability, low operational cost, and adaptability across venues.</p>
             <p>Rather than focusing on individual events, the model provides a framework for consistent tournament delivery under constrained conditions. This suggests that traditional tournament design approaches are often misaligned with environments where resources, coordination, and control are limited.</p>
           </section>
 
           <section class="space-y-5 pt-10 mt-12 border-t-2 border-[#0D0D0D]">
-            <h3 class="font-mono font-bold text-sm uppercase tracking-widest text-[#0D0D0D]/50 mb-6">Bibliography</h3>
+            <h2 class="font-mono font-bold text-sm uppercase tracking-widest text-[#0D0D0D]/50 mb-6">Bibliography</h2>
             <ul class="text-sm space-y-4 leading-relaxed text-[#0D0D0D]/70">
               <li>Bandai Namco Entertainment (2024) <em>Tekken World Tour Official Rules</em>. Available at: <a href="https://www.bandainamcoent.com/legal/community-events/official-rules-twt" target="_blank" rel="noopener noreferrer">https://www.bandainamcoent.com/legal/community-events/official-rules-twt</a>.</li>
               <li>Esports World Cup Foundation (2024) <em>Esports World Cup Official Site</em>. Available at: <a href="https://esportsworldcup.com" target="_blank" rel="noopener noreferrer">https://esportsworldcup.com</a>.</li>
@@ -462,7 +462,7 @@ export const portfolioData = {
       fullContent: `
         <div class="space-y-14">
           <section class="space-y-5">
-            <h3 class="project-heading">Development Process and Author Contribution</h3>
+            <h2 class="project-heading">Development Process and Author Contribution</h2>
             <p>This project developed from observing performance inconsistency within esports environments, particularly under high-pressure competitive conditions. Initial assumptions focused on individual mindset and resilience as the primary drivers of performance. However, this perspective became difficult to sustain when similar patterns of inconsistency appeared across different team environments.</p>
             <p>Engagement with academic research on stress, burnout, and team coordination shifted the focus away from individual traits and toward structural conditions. It became increasingly clear that performance inconsistency often emerges from unmanaged cognitive load, lack of shared understanding within teams, and the absence of defined recovery systems.</p>
             <p>The project evolved from a general framework into an operational standard. This shift reflects a move away from optional guidance toward clearly defined baseline conditions that can be implemented consistently across teams and organisations. The model was developed iteratively, combining academic literature with practical observations from esports settings.</p>
@@ -470,13 +470,13 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Context</h3>
+            <h2 class="project-heading">Context</h2>
             <p>This study develops an operational standard for mental performance in esports environments. It is intended for teams, support staff, and organisations aiming to maintain consistent performance under competitive pressure while supporting long-term player wellbeing.</p>
             <p>Rather than treating mental resilience as an individual attribute, the study positions it as a system-level function embedded within organisational structures. The approach draws on research into stress, burnout, and team coordination, while addressing the gap between theoretical understanding and practical application in esports.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">1. Scope and Application</h3>
+            <h2 class="project-heading">1. Scope and Application</h2>
             <p>This standard defines how esports players and teams maintain consistent mental function during high-pressure competition and extended play cycles. It outlines baseline expectations for:</p>
             <ul class="list-disc list-outside pl-6 space-y-2 text-[#0D0D0D]/75">
               <li>psychological readiness</li>
@@ -488,19 +488,19 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">2. The Mental Performance Challenge in Esports</h3>
+            <h2 class="project-heading">2. The Mental Performance Challenge in Esports</h2>
             <p>Performance inconsistency in esports is often attributed to mechanical errors or strategic mistakes. However, research suggests that underlying causes are frequently linked to cognitive strain, decision fatigue, and coordination breakdowns under pressure.</p>
             <p>Sustained cognitive load affects reaction time, decision-making, and emotional regulation. Under extended periods of stress, even highly skilled players may demonstrate reduced consistency in performance (Leis et al., 2024). This suggests that instability is not solely a function of skill, but also of how mental conditions are managed over time.</p>
             <p>Team-based esports also require shared understanding under time constraints. When players interpret situations differently, performance becomes unpredictable (Ashford et al., 2023). This indicates that performance is not only individual, but also collective and structural.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Core Problem</h3>
+            <h2 class="project-heading">Core Problem</h2>
             <p>Esports systems tend to prioritise mechanics and strategy, while leaving mental operating conditions undefined. This creates environments where performance is optimised technically, but not sustained cognitively.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">3. Limitations of Current Industry Practice</h3>
+            <h2 class="project-heading">3. Limitations of Current Industry Practice</h2>
             <p>Current esports environments primarily rely on:</p>
             <ul class="list-disc list-outside pl-6 space-y-2 text-[#0D0D0D]/75">
               <li>mechanical training and repetition</li>
@@ -512,7 +512,7 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">4. Evidence of a Structural Gap</h3>
+            <h2 class="project-heading">4. Evidence of a Structural Gap</h2>
             <p><strong>4.1 Stress and Cognitive Load</strong></p>
             <p>Competitive gaming environments expose players to continuous pressure and uncertainty. Leis et al. (2024) identify cognitive load as a key factor affecting decision consistency in esports, which supports the argument that performance decline under pressure is linked to sustained mental strain rather than isolated mistakes.</p>
             <p><strong>4.2 Burnout as a Structural Outcome</strong></p>
@@ -524,7 +524,7 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">5. Impact on Competitive Outcomes</h3>
+            <h2 class="project-heading">5. Impact on Competitive Outcomes</h2>
             <p>Performance in esports is influenced by:</p>
             <ul class="list-disc list-outside pl-6 space-y-2 text-[#0D0D0D]/75">
               <li>cognitive load</li>
@@ -537,36 +537,36 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">6. Mental Performance as an Operating Standard</h3>
+            <h2 class="project-heading">6. Mental Performance as an Operating Standard</h2>
             <p>Mental performance can be understood as a required operating condition rather than an optional personal attribute.</p>
             <p>An operating standard establishes minimum conditions that must be met across environments, reducing variability and ensuring consistency in how teams prepare and perform. While individual differences in resilience remain relevant, they may not fully account for consistent performance variation across structured environments.</p>
             <p>Responsibility for maintaining these conditions therefore extends beyond individual players and into organisational design.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">7. Core Mental Performance Conditions</h3>
+            <h2 class="project-heading">7. Core Mental Performance Conditions</h2>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
               <div class="border-2 border-[#0D0D0D] bg-[#F0E040] p-6">
                 <p class="font-mono font-bold text-xs uppercase tracking-widest text-[#0D0D0D]/60 mb-3">Condition 01</p>
-                <h4 class="font-heading font-bold text-xl mb-3">Mental Readiness</h4>
+                <h3 class="font-heading font-bold text-xl mb-3">Mental Readiness</h3>
                 <p class="text-sm text-[#0D0D0D]/75 leading-relaxed">Controlled entry into performance under pressure, maintaining focus and emotional regulation.</p>
               </div>
               <div class="condition-dark-card border-2 border-[#0D0D0D] bg-[#0D0D0D] text-[#F4EFE6] p-6">
                 <p class="condition-dark-card__eyebrow font-mono font-bold text-xs uppercase tracking-widest mb-3">Condition 02</p>
-                <h4 class="condition-dark-card__title font-heading font-bold text-xl mb-3">Mental Alignment</h4>
+                <h3 class="condition-dark-card__title font-heading font-bold text-xl mb-3">Mental Alignment</h3>
                 <p class="text-sm text-white leading-relaxed">Shared understanding across team members, enabling coordinated responses during competition.</p>
               </div>
               <div class="border-2 border-[#0D0D0D] bg-white p-6">
                 <p class="font-mono font-bold text-xs uppercase tracking-widest text-[#0D0D0D]/50 mb-3">Condition 03</p>
-                <h4 class="font-heading font-bold text-xl mb-3">Decision Clarity</h4>
+                <h3 class="font-heading font-bold text-xl mb-3">Decision Clarity</h3>
                 <p class="text-sm text-[#0D0D0D]/75 leading-relaxed">Defined decision-making processes that reduce cognitive load and support consistent execution.</p>
               </div>
             </div>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Where This Applies</h3>
+            <h2 class="project-heading">Where This Applies</h2>
             <p>This standard is applicable within:</p>
             <ul class="list-disc list-outside pl-6 space-y-2 text-[#0D0D0D]/75">
               <li>team environments</li>
@@ -576,14 +576,14 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">8. Physical Regulation</h3>
+            <h2 class="project-heading">8. Physical Regulation</h2>
             <p>Mental performance is influenced by physical conditions such as fatigue, posture, and recovery cycles.</p>
             <p>Extended sedentary behaviour and insufficient breaks can contribute to cognitive decline. Ahn (2024) highlights the importance of recovery and physical regulation in maintaining performance stability.</p>
             <p>Structured recovery protocols and physical regulation strategies therefore play a role in supporting mental consistency.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">9. Burnout Prevention</h3>
+            <h2 class="project-heading">9. Burnout Prevention</h2>
             <p>Burnout emerges from sustained cognitive and emotional strain without adequate recovery.</p>
             <p>Preventing burnout requires organisational control over:</p>
             <ul class="list-disc list-outside pl-6 space-y-2 text-[#0D0D0D]/75">
@@ -595,7 +595,7 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">10. Roles and Responsibilities</h3>
+            <h2 class="project-heading">10. Roles and Responsibilities</h2>
             <ul class="space-y-4">
               <li class="border-2 border-[#0D0D0D] bg-white p-5"><strong class="font-mono text-xs uppercase tracking-widest block mb-2">Players</strong> monitor mental readiness, communicate fatigue, and maintain awareness under pressure.</li>
               <li class="border-2 border-[#0D0D0D] bg-white p-5"><strong class="font-mono text-xs uppercase tracking-widest block mb-2">Teams</strong> ensure alignment, support coordination, and maintain communication standards.</li>
@@ -604,7 +604,7 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">11. Implementation Considerations</h3>
+            <h2 class="project-heading">11. Implementation Considerations</h2>
             <p>The operating standard can be integrated into:</p>
             <ul class="list-disc list-outside pl-6 space-y-2 text-[#0D0D0D]/75">
               <li>training routines</li>
@@ -621,32 +621,32 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">12. Industry Value and Application</h3>
+            <h2 class="project-heading">12. Industry Value and Application</h2>
             <p>This standard addresses the gap between increasing competitive demands in esports and the limited development of structured mental performance systems.</p>
             <p>By formalising mental performance as an operational requirement, organisations may improve consistency in results, reduce burnout risk, and enhance team coordination. This suggests that structured mental systems could contribute to long-term performance sustainability.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">13. Reflection</h3>
+            <h2 class="project-heading">13. Reflection</h2>
             <p>This project highlights the importance of shifting from individual-based explanations of performance toward system-based design.</p>
             <p>A key insight was recognising that performance inconsistency is often linked to structural conditions rather than capability alone. This reframing influenced how problems were approached throughout the project.</p>
             <p>While the model is supported by academic literature, it has not yet been tested in live esports environments. Future work would involve applying the standard within teams and evaluating its effectiveness in practice.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">14. Positioning Within a Systems Approach to Esports</h3>
+            <h2 class="project-heading">14. Positioning Within a Systems Approach to Esports</h2>
             <p>This project forms part of a broader systems-based approach to esports, where performance, operations, and organisational sustainability are treated as interconnected components.</p>
             <p>At the organisational level, sustainability depends on structural design. At the operational level, tournaments require scalable and repeatable systems. At the performance level, mental conditions must be structured rather than left to individuals.</p>
             <p>Together, these layers suggest that consistency in esports is achieved through systems rather than isolated performance.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">15. Why This Matters</h3>
+            <h2 class="project-heading">15. Why This Matters</h2>
             <p>Without structured mental systems, teams rely on individual resilience, which can lead to inconsistency and increased risk of burnout over time.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Operating System Model</h3>
+            <h2 class="project-heading">Operating System Model</h2>
             <div class="border-2 border-[#0D0D0D] bg-white p-6">
               <p class="font-mono font-bold text-xs uppercase tracking-widest text-[#0D0D0D]/50 mb-4">Performance Flow</p>
               <div class="space-y-3 text-sm text-[#0D0D0D]/80">
@@ -664,19 +664,19 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Practical Takeaway</h3>
+            <h2 class="project-heading">Practical Takeaway</h2>
             <p>This framework reframes mental performance from an individual responsibility into a shared team and organisational standard.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">16. Conclusion</h3>
+            <h2 class="project-heading">16. Conclusion</h2>
             <p>Esports performance is shaped by cognitive load, emotional regulation, team coordination, and recovery systems.</p>
             <p>Skill development alone does not ensure consistent performance. Structured mental performance systems may be necessary to maintain stability under competitive conditions.</p>
             <p>This operating standard provides a structured approach to understanding these challenges, while also highlighting the need for further applied research.</p>
           </section>
 
           <section class="space-y-5 pt-10 mt-12 border-t-2 border-[#0D0D0D]">
-            <h3 class="font-mono font-bold text-sm uppercase tracking-widest text-[#0D0D0D]/50 mb-6">Bibliography</h3>
+            <h2 class="font-mono font-bold text-sm uppercase tracking-widest text-[#0D0D0D]/50 mb-6">Bibliography</h2>
             <ul class="text-sm space-y-4 leading-relaxed text-[#0D0D0D]/70">
               <li>Ahn, H.A. (2024) 'Burnout in professional esports players: psychological and behavioural implications', <em>Frontiers in Psychology</em>, 15, Article 11172082.</li>
               <li>Ashford, M., Taylor, J., Payne, J., Waldouck, D. and Collins, D. (2023) 'Getting on the same page: enhancing team performance with shared mental models', <em>Frontiers in Sports and Active Living</em>, 5, Article 1057143.</li>
@@ -696,18 +696,18 @@ export const portfolioData = {
       fullContent: `
         <div class="space-y-14">
           <section class="space-y-5">
-            <h3 class="project-heading">Project Status</h3>
+            <h2 class="project-heading">Project Status</h2>
             <p>Status: Completed. MA Games Design final project (60-credit dissertation), submitted September 2026 at Canterbury Christ Church University. Supervisor: Tom Apperley.</p>
             <p>A 12,000-word study examining how UK undergraduate esports education constructs employability in relation to the real structural conditions of the esports occupational ecosystem.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Research Question</h3>
+            <h2 class="project-heading">Research Question</h2>
             <p>In what ways do formal esports education materials construct employability in relation to the structural conditions of the esports occupational ecosystem?</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Objectives</h3>
+            <h2 class="project-heading">Objectives</h2>
             <ul class="list-disc list-outside pl-6 space-y-2 text-[#0D0D0D]/75">
               <li>Examine the roles and professional identities education constructs</li>
               <li>Analyse how knowledge, experience and capability are framed</li>
@@ -718,7 +718,7 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Method</h3>
+            <h2 class="project-heading">Method</h2>
             <p>Qualitative interpretive document analysis combined with reflexive thematic analysis of formal esports education materials, rather than self-reported interview data. The approach reads what programmes publish and promise, then compares it against how the industry is actually structured.</p>
             <div class="border-2 border-[#0D0D0D] bg-white p-6 my-4">
               <p class="font-mono font-bold text-xs uppercase tracking-widest text-[#0D0D0D]/50 mb-2">Census</p>
@@ -727,7 +727,7 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Analytical Themes</h3>
+            <h2 class="project-heading">Analytical Themes</h2>
             <ul class="list-disc list-outside pl-6 space-y-2 text-[#0D0D0D]/75">
               <li>Professional identities</li>
               <li>Evidence of capability</li>
@@ -738,12 +738,12 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Programme Cases</h3>
+            <h2 class="project-heading">Programme Cases</h2>
             <p>Named programme cases drawn into the analysis included the University of Suffolk (2026-27 definitive record), Keele (2026-27 specification), Staffordshire (BA and variants) and Norwich (2026 entry / Clearing).</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Positioning Within the Work</h3>
+            <h2 class="project-heading">Positioning Within the Work</h2>
             <p>This dissertation is the research capstone above the applied systems case studies: organisational sustainability, tournament operations and mental performance. Where those design the systems, this examines how education prepares people to work inside them, and where that preparation and the real occupational structure diverge.</p>
           </section>
         </div>
@@ -759,23 +759,23 @@ export const portfolioData = {
       fullContent: `
         <div class="space-y-14">
           <section class="space-y-5">
-            <h3 class="project-heading">Overview</h3>
+            <h2 class="project-heading">Overview</h2>
             <p>FLANT is a collaborative MA Games Design project: a third-person cooperative sci-fi survival adventure set on Aura-7, a photorealistic, bioluminescent alien world. My contribution was on planning and collaborative documentation within the team.</p>
             <p>It was approached prototype-first, proving the core loop and feel before scoping the larger systems.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Setting</h3>
+            <h2 class="project-heading">Setting</h2>
             <p>Aura-7 is a living, bioluminescent ecosystem rather than a static backdrop. The world reacts and adapts, so survival is about reading and responding to the environment, not simply fighting it.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Core Loop</h3>
+            <h2 class="project-heading">Core Loop</h2>
             <p>Explore the ecosystem, gather resources, research and unlock new capability, build and fortify, and adapt as the environment changes, carried by a story that frames why the team is on Aura-7.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Specialist Roles</h3>
+            <h2 class="project-heading">Specialist Roles</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-2">
               <div class="border-2 border-[#0D0D0D] bg-white p-6"><p class="font-mono font-bold text-xs uppercase tracking-widest text-[#0D0D0D]/50 mb-3">Engineer</p><p class="text-sm text-[#0D0D0D]/75">Building, fortification and systems.</p></div>
               <div class="border-2 border-[#0D0D0D] bg-[#F0E040] p-6"><p class="font-mono font-bold text-xs uppercase tracking-widest text-[#0D0D0D]/60 mb-3">Scientist</p><p class="text-sm text-[#0D0D0D]/75">Research, unlocks and reading the ecosystem.</p></div>
@@ -785,12 +785,12 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Scope and Roadmap</h3>
+            <h2 class="project-heading">Scope and Roadmap</h2>
             <p>The build prioritised a vertical-slice prototype first. Future scope was framed around base building, multiplayer and multiple biomes, kept deliberately out of the initial prototype to protect focus.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">My Contribution</h3>
+            <h2 class="project-heading">My Contribution</h2>
             <p>Within the team I worked on planning and collaborative documentation, helping define the concept, roles and loop and keeping the shared design record coherent. FLANT is a collaborative work and credit is shared across the team.</p>
           </section>
         </div>
@@ -806,17 +806,17 @@ export const portfolioData = {
       fullContent: `
         <div class="space-y-14">
           <section class="space-y-5">
-            <h3 class="project-heading">Overview</h3>
+            <h2 class="project-heading">Overview</h2>
             <p>A comparative study focused principally on Indian esports organisations, set against two to three international comparisons, developed as part of my MA Games Design work. Research drew on supplied books alongside social media and video sources.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Approach</h3>
+            <h2 class="project-heading">Approach</h2>
             <p>Rather than offer advice to existing organisations, the project designed a proposed operating structure for a new esports organisation, using organisations such as S8UL and Global Esports as reference points for what works and what tends to be missing.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">The Operating Model</h3>
+            <h2 class="project-heading">The Operating Model</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-2">
               <div class="border-2 border-[#0D0D0D] bg-white p-6"><p class="font-heading font-bold mb-1">Coaching & VOD analysis</p><p class="text-sm text-[#0D0D0D]/75">A formal performance function, not an afterthought.</p></div>
               <div class="border-2 border-[#0D0D0D] bg-white p-6"><p class="font-heading font-bold mb-1">Roles & workflows</p><p class="text-sm text-[#0D0D0D]/75">Clear role allocation, communication and internal workflows.</p></div>
@@ -826,7 +826,7 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Four Principles</h3>
+            <h2 class="project-heading">Four Principles</h2>
             <ul class="list-disc list-outside pl-6 space-y-2 text-[#0D0D0D]/75">
               <li>Formal coaching and analytics</li>
               <li>Player wellbeing as a built-in function</li>
@@ -836,7 +836,7 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Positioning Within the Work</h3>
+            <h2 class="project-heading">Positioning Within the Work</h2>
             <p>This sits on the organisational layer alongside my sustainability model. Where that study diagnoses why esports organisations become unstable, this one takes the next step and designs an organisation intended to avoid those failure modes from the start.</p>
           </section>
         </div>
@@ -853,12 +853,12 @@ export const portfolioData = {
       fullContent: `
         <div class="space-y-14">
           <section class="space-y-5">
-            <h3 class="project-heading">Overview</h3>
+            <h2 class="project-heading">Overview</h2>
             <p>Hackabury 2026 was my Collaborative Practice project in the second trimester of the MA: a 24-hour cross-disciplinary creative game jam and hackathon held on 1-2 June 2026 at Canterbury Christ Church University. I served as vice-president, working on the operations and planning side of the event rather than its design output.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Scale</h3>
+            <h2 class="project-heading">Scale</h2>
             <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
               <div class="border-2 border-[#0D0D0D] px-5 py-4"><span class="block font-heading font-black text-3xl leading-none">107</span><span class="font-mono text-[11px] uppercase tracking-widest text-[#0D0D0D]/55">students (CCCU)</span></div>
               <div class="border-2 border-[#0D0D0D] px-5 py-4"><span class="block font-heading font-black text-3xl leading-none">32</span><span class="font-mono text-[11px] uppercase tracking-widest text-[#0D0D0D]/55">projects (CCCU)</span></div>
@@ -868,17 +868,17 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">My Role</h3>
+            <h2 class="project-heading">My Role</h2>
             <p>As vice-president I worked on operations and planning: coordinating across the disciplines, logistics and the run of the event, keeping a 24-hour format moving across multiple teams. This was an operations and leadership role, distinct from the creative design work produced during the jam.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">What It Demonstrates</h3>
+            <h2 class="project-heading">What It Demonstrates</h2>
             <p>Real-world event operations at scale and cross-disciplinary leadership: planning and running a time-boxed event where several very different teams have to work to one schedule.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Sources</h3>
+            <h2 class="project-heading">Sources</h2>
             <ul>
               <li><a href="https://ccsu.co.uk/events/84V7G/hackabury-24-hour-hackathon-gamesjam" target="_blank" rel="noopener noreferrer">Hackabury 2026 event page</a>, Christ Church Students' Union</li>
               <li><a href="https://ccsu.co.uk/groups/YPGCV/hackabury" target="_blank" rel="noopener noreferrer">The Hackabury Society</a>, Christ Church Students' Union</li>
@@ -899,13 +899,13 @@ export const portfolioData = {
       fullContent: `
         <div class="space-y-14">
           <section class="space-y-5">
-            <h3 class="project-heading">Overview</h3>
+            <h2 class="project-heading">Overview</h2>
             <p>T-MCU Nexus is a fan archive for the Marvel Cinematic Universe. I wanted one place where fans could follow the watch order, test what they remember and share theories, so I built it as a working product rather than a mock-up. It has been live and public since September 2026.</p>
             <p><a href="https://tmcu-nexus.vercel.app" target="_blank" rel="noopener noreferrer">Visit the live site</a></p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Scale</h3>
+            <h2 class="project-heading">Scale</h2>
             <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
               <div class="border-2 border-[#0D0D0D] px-5 py-4"><span class="block font-heading font-black text-3xl leading-none">15</span><span class="font-mono text-[11px] uppercase tracking-widest text-[#0D0D0D]/55">pages</span></div>
               <div class="border-2 border-[#0D0D0D] px-5 py-4"><span class="block font-heading font-black text-3xl leading-none">53</span><span class="font-mono text-[11px] uppercase tracking-widest text-[#0D0D0D]/55">titles in the timeline</span></div>
@@ -914,7 +914,7 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">What It Does</h3>
+            <h2 class="project-heading">What It Does</h2>
             <ul>
               <li>A sequential timeline: each entry unlocks once you pass a short recall check on it.</li>
               <li>A theory codex where anyone can post, upvote and report theories, each marked spoiler-safe or full spoilers.</li>
@@ -925,17 +925,17 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">My Role</h3>
+            <h2 class="project-heading">My Role</h2>
             <p>I was the product owner, designer and builder. I set the scope, designed each feature and its rules, and shipped it with AI coding tools on Next.js, Supabase and Vercel. I also run it: content, polls and keeping the free-tier database awake.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Keeping It Safe</h3>
+            <h2 class="project-heading">Keeping It Safe</h2>
             <p>Anyone can post without an account, so the rules live in the database rather than the browser. Each vote is stored against the voter, so it counts once. Posting is rate-limited, with a site-wide cap that stops floods, and the server sets every counter, date and status, so a tampered request can't fake upvotes or pin a post to the top.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">What's Missing</h3>
+            <h2 class="project-heading">What's Missing</h2>
             <ul>
               <li>No custom domain yet.</li>
               <li>It hasn't been promoted, so the codex is still quiet.</li>
@@ -957,31 +957,31 @@ export const portfolioData = {
       fullContent: `
         <div class="space-y-14">
           <section class="cs-glance" aria-label="At a glance">
-            <div><h4>Problem</h4><p>Exceptions pile up in one undifferentiated list, nobody is sure who owns which, and customers get either silence or internal jargon.</p></div>
-            <div><h4>What I made</h4><p>A dispatcher desk to triage, own and act on each exception, and a customer tracking page that reads from the same records.</p></div>
-            <div><h4>Key decisions</h4><p>Severity is a visible rule, not a score. One owner at a time. Show the customer's message before it is sent. Undo instead of "are you sure?"</p></div>
-            <div><h4>Result</h4><p>A working prototype with 9 automated tests on the exception rules. Not yet tested with dispatchers.</p></div>
+            <div><h3>Problem</h3><p>Exceptions pile up in one undifferentiated list, nobody is sure who owns which, and customers get either silence or internal jargon.</p></div>
+            <div><h3>What I made</h3><p>A dispatcher desk to triage, own and act on each exception, and a customer tracking page that reads from the same records.</p></div>
+            <div><h3>Key decisions</h3><p>Severity is a visible rule, not a score. One owner at a time. Show the customer's message before it is sent. Undo instead of "are you sure?"</p></div>
+            <div><h3>Result</h3><p>A working prototype with 9 automated tests on the exception rules. Not yet tested with dispatchers.</p></div>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Overview</h3>
+            <h2 class="project-heading">Overview</h2>
             <p>Relay is my own project, not client work. It follows one operational workflow: a delivery goes wrong (a failed attempt, a delay, a missing scan, damage or a bad address), a dispatcher triages it, takes ownership and records the next action, and the customer sees a plain update. The courier, shipments, people and places are fictional.</p>
             <dl class="cs-facts">
               <div><dt>Context</dt><dd>Last-mile delivery operations</dd></div>
               <div><dt>Platforms</dt><dd>Desktop dispatcher workspace and customer tracking page</dd></div>
               <div><dt>Scope</dt><dd>One workflow, exceptions only, not a whole logistics system</dd></div>
-              <div><dt>Deliverables</dt><dd>Working prototype, Figma file, tested exception model, this write-up</dd></div>
+              <div><dt>Deliverables</dt><dd>Working prototype, tested exception model, this write-up</dd></div>
             </dl>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">The problem</h3>
+            <h2 class="project-heading">The problem</h2>
             <p>A dispatcher can face dozens of exceptions a shift. When they sit in one list sorted by arrival, an overdue failed delivery looks the same as a damaged parcel due tomorrow. Two people pick up the same case, or nobody does, and scan events that arrive late make the history hard to read. The customer, meanwhile, either hears nothing or sees an internal reason code.</p>
             <p>The root cause this design targets: no visible priority and no single owner, with customer messages written separately from the record.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">The dispatcher desk</h3>
+            <h2 class="project-heading">The dispatcher desk</h2>
             <figure class="cs-figure cs-wide"><img src="/work/relay-desk.webp" alt="The dispatcher desk: summary counts, filters, a sortable table of exceptions with due times, owners, severity and status, and a detail panel with the severity rule, events and next action" width="1600" height="935" loading="lazy" decoding="async"><figcaption>Real screen from the working prototype. The counts filter the table, and the detail panel explains every severity.</figcaption></figure>
             <ul>
               <li><strong>Triage:</strong> open, overdue and unassigned counts come from the same records as the table, and filter it in one click.</li>
@@ -990,23 +990,23 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Decisions and trade-offs</h3>
+            <h2 class="project-heading">Decisions and trade-offs</h2>
             <div class="cs-cards">
-              <div class="cs-card"><h4>Severity is a visible rule</h4><p>Overdue or due within 2 hours is high; within 8 hours, or damaged, is medium. The reason sits next to every result, so nobody has to trust a black box.</p><p class="cs-trade">Trade-off: a simple rule misses nuance a person would catch.</p></div>
-              <div class="cs-card"><h4>One owner at a time</h4><p>Only the owner can act, so two people never work the same exception. Anyone can see it and reassign it.</p><p class="cs-trade">Trade-off: taking over needs an extra step.</p></div>
-              <div class="cs-card"><h4>Reasons where they matter</h4><p>Escalating and closing need a reason; a carrier update doesn't. The record explains itself later.</p><p class="cs-trade">Trade-off: closing takes a few seconds longer.</p></div>
-              <div class="cs-card"><h4>Preview the customer's message</h4><p>Before recording, the dispatcher sees exactly what the customer will read. Internal reasons and notes never reach the tracking page.</p><p class="cs-trade">Trade-off: more on screen in a dense layout.</p></div>
-              <div class="cs-card"><h4>Undo, not "are you sure?"</h4><p>Actions apply at once with an undo, so routine work stays fast and mistakes are cheap to reverse.</p><p class="cs-trade">Trade-off: only the last action can be undone.</p></div>
+              <div class="cs-card"><h3>Severity is a visible rule</h3><p>Overdue or due within 2 hours is high; within 8 hours, or damaged, is medium. The reason sits next to every result, so nobody has to trust a black box.</p><p class="cs-trade">Trade-off: a simple rule misses nuance a person would catch.</p></div>
+              <div class="cs-card"><h3>One owner at a time</h3><p>Only the owner can act, so two people never work the same exception. Anyone can see it and reassign it.</p><p class="cs-trade">Trade-off: taking over needs an extra step.</p></div>
+              <div class="cs-card"><h3>Reasons where they matter</h3><p>Escalating and closing need a reason; a carrier update doesn't. The record explains itself later.</p><p class="cs-trade">Trade-off: closing takes a few seconds longer.</p></div>
+              <div class="cs-card"><h3>Preview the customer's message</h3><p>Before recording, the dispatcher sees exactly what the customer will read. Internal reasons and notes never reach the tracking page.</p><p class="cs-trade">Trade-off: more on screen in a dense layout.</p></div>
+              <div class="cs-card"><h3>Undo, not "are you sure?"</h3><p>Actions apply at once with an undo, so routine work stays fast and mistakes are cheap to reverse.</p><p class="cs-trade">Trade-off: only the last action can be undone.</p></div>
             </div>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">The customer tracking page</h3>
+            <h2 class="project-heading">The customer tracking page</h2>
             <figure class="cs-figure cs-wide"><img src="/work/relay-screens.webp" alt="Three phone screens of the tracking page: a missed delivery, a new delivery window, and delivered" width="1457" height="900" loading="lazy" decoding="async"><figcaption>The same exception, as the customer sees it after each dispatcher action.</figcaption></figure>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Failure and edge cases handled</h3>
+            <h2 class="project-heading">Failure and edge cases handled</h2>
             <ul class="cs-cols">
               <li>A scan that arrives late and out of order</li>
               <li>An action that fails to save, with inputs kept</li>
@@ -1020,12 +1020,12 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Research</h3>
+            <h2 class="project-heading">Research</h2>
             <p>Desk research only. The table follows common enterprise data-table patterns: sortable columns, a sticky header, filters above the table and a detail panel beside it. No dispatchers or customers have been interviewed yet, so the problems above are assumptions to test with people who do this work.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">How I'd measure it</h3>
+            <h2 class="project-heading">How I'd measure it</h2>
             <p>Proposed for a pilot; none of these have been measured.</p>
             <ul>
               <li>Time from an exception opening to its first action</li>
@@ -1036,7 +1036,7 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Evaluation so far</h3>
+            <h2 class="project-heading">Evaluation so far</h2>
             <ul>
               <li>9 automated tests on the exception rules: severity, counts, ownership, required reasons, undo, read-only resolved exceptions, event ordering and the customer view. All pass.</li>
               <li>12 scripted browser checks at desktop and phone widths: triage counts and filters, sorting, search, ownership, required reasons, undo, rescheduling, closing, a failed save, keyboard-only use and a late scan. All pass, with no console errors.</li>
@@ -1046,10 +1046,10 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">About this project</h3>
+            <h2 class="project-heading">About this project</h2>
             <p>This is my own project, not client work. I chose the problem and wrote the brief behind it: the dispatcher and customer journeys, what was in and out of scope, the visual direction, and the standard it had to meet. Every exception needed one owner, every escalation and closure needed a reason, and customers could never see internal notes.</p>
             <p>My four years in operations at IFESM shaped the focus on clear ownership and a record of who did what.</p>
-            <p>I used AI tools to build the working prototype and the Figma file from my brief. The courier, shipments, people and places are fictional.</p>
+            <p>I used AI tools to build the working prototype from my brief. The courier, shipments, people and places are fictional.</p>
           </section>
         </div>
       `
@@ -1066,41 +1066,41 @@ export const portfolioData = {
       fullContent: `
         <div class="space-y-14">
           <section class="cs-glance" aria-label="At a glance">
-            <div><h4>Problem</h4><p>After a referral, people don't know what happens next, struggle to find a time that works, and lose their slot when plans change.</p></div>
-            <div><h4>What I made</h4><p>A patient app to book, change or cancel, and a scheduling desk that shows the same slots, so nothing is ever double-booked.</p></div>
-            <div><h4>Key decisions</h4><p>List and calendar views of the same times. Keep the old time until a new one is confirmed. Always offer a phone route.</p></div>
-            <div><h4>Result</h4><p>A working prototype with 8 automated tests on the booking rules. Not yet tested with users.</p></div>
+            <div><h3>Problem</h3><p>After a referral, people don't know what happens next, struggle to find a time that works, and lose their slot when plans change.</p></div>
+            <div><h3>What I made</h3><p>A patient app to book, change or cancel, and a scheduling desk that shows the same slots, so nothing is ever double-booked.</p></div>
+            <div><h3>Key decisions</h3><p>List and calendar views of the same times. Keep the old time until a new one is confirmed. Always offer a phone route.</p></div>
+            <div><h3>Result</h3><p>A working prototype with 8 automated tests on the booking rules. Not yet tested with users.</p></div>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Overview</h3>
+            <h2 class="project-heading">Overview</h2>
             <p>CarePath is my own project, not client work. It covers the non-clinical part of care: understanding a referral, picking a time, preparing for the visit and changing plans. It never gives medical advice, makes clinical decisions or stores health records. The clinic, people and appointments are fictional.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">The problem</h3>
+            <h2 class="project-heading">The problem</h2>
             <p>Appointments are scarce, and the people booking them are often unwell, older, anxious or helping someone else. Booking tools tend to assume confidence: a single calendar view, tiny time buttons, and no way back if a time disappears while you decide. When plans change, rebooking can mean losing your slot entirely.</p>
             <p>The root cause this design targets: the patient carries all the risk of a change, and the system offers only one way in.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">The patient flow</h3>
+            <h2 class="project-heading">The patient flow</h2>
             <figure class="cs-figure cs-wide"><img src="/work/carepath-screens.webp" alt="Four phone screens: the referral, choosing a time, confirming with optional access needs, and the booked appointment" width="1876" height="900" loading="lazy" decoding="async"><figcaption>Real screens from the working prototype: referral, times, confirm, booked.</figcaption></figure>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Decisions and trade-offs</h3>
+            <h2 class="project-heading">Decisions and trade-offs</h2>
             <div class="cs-cards">
-              <div class="cs-card"><h4>List and calendar, same times</h4><p>A list suits screen readers and quick scanning; a calendar suits people who plan by day. Both show the same free times.</p><p class="cs-trade">Trade-off: two views to keep consistent.</p></div>
-              <div class="cs-card"><h4>Keep the old time until the new one is confirmed</h4><p>Changing a time never leaves a patient with nothing.</p><p class="cs-trade">Trade-off: a slot is briefly held twice while someone decides.</p></div>
-              <div class="cs-card"><h4>Check at confirm, not hold on view</h4><p>Times aren't locked while someone browses, so scarce slots stay available. If a time goes, the patient keeps their choices and sees the nearest free times.</p><p class="cs-trade">Trade-off: an occasional "just taken" message instead of a guaranteed hold.</p></div>
-              <div class="cs-card"><h4>A phone route everywhere</h4><p>"Book by phone instead" and "Ask the clinic to call me" sit beside online booking, for people who can't or won't use an app.</p><p class="cs-trade">Trade-off: more calls for the clinic.</p></div>
-              <div class="cs-card"><h4>Access needs, asked once and optional</h4><p>Step-free access, an interpreter or someone coming along go straight to the scheduling desk, so the clinic can prepare.</p><p class="cs-trade">Trade-off: staff must act on them, or asking is pointless.</p></div>
+              <div class="cs-card"><h3>List and calendar, same times</h3><p>A list suits screen readers and quick scanning; a calendar suits people who plan by day. Both show the same free times.</p><p class="cs-trade">Trade-off: two views to keep consistent.</p></div>
+              <div class="cs-card"><h3>Keep the old time until the new one is confirmed</h3><p>Changing a time never leaves a patient with nothing.</p><p class="cs-trade">Trade-off: a slot is briefly held twice while someone decides.</p></div>
+              <div class="cs-card"><h3>Check at confirm, not hold on view</h3><p>Times aren't locked while someone browses, so scarce slots stay available. If a time goes, the patient keeps their choices and sees the nearest free times.</p><p class="cs-trade">Trade-off: an occasional "just taken" message instead of a guaranteed hold.</p></div>
+              <div class="cs-card"><h3>A phone route everywhere</h3><p>"Book by phone instead" and "Ask the clinic to call me" sit beside online booking, for people who can't or won't use an app.</p><p class="cs-trade">Trade-off: more calls for the clinic.</p></div>
+              <div class="cs-card"><h3>Access needs, asked once and optional</h3><p>Step-free access, an interpreter or someone coming along go straight to the scheduling desk, so the clinic can prepare.</p><p class="cs-trade">Trade-off: staff must act on them, or asking is pointless.</p></div>
             </div>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">The scheduling desk</h3>
+            <h2 class="project-heading">The scheduling desk</h2>
             <figure class="cs-figure cs-wide"><img src="/work/carepath-desk.webp" alt="The scheduling desk: referrals on the left with statuses, and a board of days and times showing free and booked slots" width="1600" height="760" loading="lazy" decoding="async"><figcaption>Staff see the same slots as patients. A booked time can't be given to anyone else, and access needs travel with the referral.</figcaption></figure>
             <ul>
               <li><strong>Statuses:</strong> ready to book, call back requested, booked, cancelled. Rebooking after a cancellation is allowed until the book-by date.</li>
@@ -1109,7 +1109,7 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Failure and edge cases handled</h3>
+            <h2 class="project-heading">Failure and edge cases handled</h2>
             <ul class="cs-cols">
               <li>A time taken by someone else while choosing</li>
               <li>No free times left this week</li>
@@ -1123,12 +1123,12 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Research</h3>
+            <h2 class="project-heading">Research</h2>
             <p>The brief pointed to public appointment patterns such as the NHS service manual and the GOV.UK Design System for inclusive forms. CarePath doesn't imply any link to the NHS or any real provider. No patients or staff have been interviewed yet, so the needs above are assumptions to test.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">How I'd measure it</h3>
+            <h2 class="project-heading">How I'd measure it</h2>
             <p>Proposed for a pilot; none of these have been measured.</p>
             <ul>
               <li>Booking completion and time to find a slot</li>
@@ -1139,7 +1139,7 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Evaluation so far</h3>
+            <h2 class="project-heading">Evaluation so far</h2>
             <ul>
               <li>8 automated tests on the booking rules: no double booking, changes that free the old time, cancellation and rebooking, call backs and the nearest-time suggestions. All pass.</li>
               <li>7 scripted browser checks at desktop and phone widths: booking, the "time gets taken" recovery, changing, cancelling, the phone route, staff booking and the phone layout. All pass, with no console errors.</li>
@@ -1149,9 +1149,9 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">About this project</h3>
+            <h2 class="project-heading">About this project</h2>
             <p>This is my own project, not client work. I chose the problem and wrote the brief behind it: the patient and staff journeys, what was in and out of scope, the visual direction, and the standard it had to meet. Every failure case had to be handled, a phone route had to exist, and no clinical advice could appear.</p>
-            <p>I used AI tools to build the working prototype and the Figma file from my brief. The clinic, people and appointments are fictional.</p>
+            <p>I used AI tools to build the working prototype from my brief. The clinic, people and appointments are fictional.</p>
           </section>
         </div>
       `
@@ -1168,14 +1168,14 @@ export const portfolioData = {
       fullContent: `
         <div class="space-y-14">
           <section class="cs-glance" aria-label="At a glance">
-            <div><h4>Problem</h4><p>People can't tell what kind of problem a wrong card payment is, where to report it, or what happens next.</p></div>
-            <div><h4>What I made</h4><p>A phone app to report it from the payment, and an agent desk to review it, ask for evidence and decide, sharing one set of rules.</p></div>
-            <div><h4>Key decisions</h4><p>Start from the payment. Protect the card first when it's fraud. Show the next step, never a promised date.</p></div>
-            <div><h4>Result</h4><p>A working prototype with 13 failure cases handled and 11 automated tests. Not yet tested with users.</p></div>
+            <div><h3>Problem</h3><p>People can't tell what kind of problem a wrong card payment is, where to report it, or what happens next.</p></div>
+            <div><h3>What I made</h3><p>A phone app to report it from the payment, and an agent desk to review it, ask for evidence and decide, sharing one set of rules.</p></div>
+            <div><h3>Key decisions</h3><p>Start from the payment. Protect the card first when it's fraud. Show the next step, never a promised date.</p></div>
+            <div><h3>Result</h3><p>A working prototype with 13 failure cases handled and 11 automated tests. Not yet tested with users.</p></div>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Overview</h3>
+            <h2 class="project-heading">Overview</h2>
             <p>Resolve is my own project, not client work. It follows one critical workflow end to end: a customer spots a wrong card payment, reports it and follows it to a decision, while an agent reviews the case on the other side. The bank, people, cards and money are fictional.</p>
             <dl class="cs-facts">
               <div><dt>Context</dt><dd>Retail banking, India</dd></div>
@@ -1186,19 +1186,19 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">The problem</h3>
+            <h2 class="project-heading">The problem</h2>
             <p>When a card payment looks wrong, people don't know what kind of problem it is (a double charge, a wrong amount, a shop that never delivered, or fraud), where to report it, or what happens next. Generic help forms make them find the payment again and retype it, and urgent fraud sits in the same queue as a late parcel. Agents then get free-text reports in the wrong category with no evidence, and have to chase customers for it.</p>
             <p>The root cause this design targets: the report is cut off from the payment it is about, and the customer can't see where their case stands.</p>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">The customer flow</h3>
+            <h2 class="project-heading">The customer flow</h2>
             <p>Pick the payment, say what's wrong, send it, then follow it. If the bank needs a receipt, the request arrives on the same screen.</p>
             <figure class="cs-figure cs-wide"><img src="/work/resolve-screens.webp" alt="Four phone screens: the payments list, choosing what is wrong, the report reference, and a request for a receipt" width="1876" height="900" loading="lazy" decoding="async"><figcaption>Real screens from the working prototype: payments, reason, reference, and the request for a receipt.</figcaption></figure>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Research</h3>
+            <h2 class="project-heading">Research</h2>
             <ul>
               <li><a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11040&amp;Mode=0" target="_blank" rel="noopener noreferrer">RBI's 2017 circular on customer liability for unauthorised electronic banking transactions</a>. How quickly a customer tells the bank affects how much they can lose, and banks must offer round-the-clock ways to report. That is why unauthorised use gets its own route before any questions, and why every report shows when it was sent.</li>
               <li><a href="https://www.rbi.org.in/Scripts/FAQView.aspx?Id=153" target="_blank" rel="noopener noreferrer">The RBI Integrated Ombudsman Scheme, 2026</a>, in force from 1 July 2026. Customers complain to the bank first and can then escalate, so the decision screen explains that next step without promising an outcome.</li>
@@ -1208,20 +1208,20 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Decisions and trade-offs</h3>
+            <h2 class="project-heading">Decisions and trade-offs</h2>
             <p>The alternatives were sketched at low fidelity before any final screens.</p>
             <figure class="cs-figure cs-wide"><img src="/work/resolve-lofi.webp" alt="Three low-fidelity phone sketches: report from the payment (chosen), a help-centre form, and a chat-first assistant" width="1600" height="1058" loading="lazy" decoding="async"><figcaption>Where should reporting start? A, from the payment, was chosen over a help-centre form and a chat assistant.</figcaption></figure>
             <div class="cs-cards">
-              <div class="cs-card"><h4>Start from the payment</h4><p>Chosen over a help-centre form and a chat-first assistant. The payment is already identified, so nobody retypes an amount or picks the wrong one.</p><p class="cs-trade">Trade-off: people who can't find the payment need another way in, so a "Can't see the payment?" link hands over to support.</p></div>
-              <div class="cs-card"><h4>One question per step, then review</h4><p>Chosen over one long form or free text. Each reason asks only what it needs: the matching charge, the expected amount, or whether the shop was contacted.</p><p class="cs-trade">Trade-off: more screens to build and test.</p></div>
-              <div class="cs-card"><h4>Protect first when it's fraud</h4><p>"I didn't make this payment" skips the questions and puts freezing the card and calling the bank first.</p><p class="cs-trade">Trade-off: a second route to maintain, and the prototype has to say plainly that it can't freeze a real card.</p></div>
-              <div class="cs-card"><h4>No promised dates</h4><p>Timelines depend on card networks and the regulator, so customers see what happens next and get updates, not a deadline the bank might miss. Sending is never presented as a decision, and no money moves.</p><p class="cs-trade">Trade-off: less reassuring than a date, but honest.</p></div>
-              <div class="cs-card"><h4>A desk built for decisions</h4><p>Agents see the payment, the customer's answers, the evidence and the full history beside one action panel. Internal notes are kept apart from messages the customer sees. There are no KPI tiles.</p><p class="cs-trade">Trade-off: less at-a-glance reporting for managers, left for a later view.</p></div>
+              <div class="cs-card"><h3>Start from the payment</h3><p>Chosen over a help-centre form and a chat-first assistant. The payment is already identified, so nobody retypes an amount or picks the wrong one.</p><p class="cs-trade">Trade-off: people who can't find the payment need another way in, so a "Can't see the payment?" link hands over to support.</p></div>
+              <div class="cs-card"><h3>One question per step, then review</h3><p>Chosen over one long form or free text. Each reason asks only what it needs: the matching charge, the expected amount, or whether the shop was contacted.</p><p class="cs-trade">Trade-off: more screens to build and test.</p></div>
+              <div class="cs-card"><h3>Protect first when it's fraud</h3><p>"I didn't make this payment" skips the questions and puts freezing the card and calling the bank first.</p><p class="cs-trade">Trade-off: a second route to maintain, and the prototype has to say plainly that it can't freeze a real card.</p></div>
+              <div class="cs-card"><h3>No promised dates</h3><p>Timelines depend on card networks and the regulator, so customers see what happens next and get updates, not a deadline the bank might miss. Sending is never presented as a decision, and no money moves.</p><p class="cs-trade">Trade-off: less reassuring than a date, but honest.</p></div>
+              <div class="cs-card"><h3>A desk built for decisions</h3><p>Agents see the payment, the customer's answers, the evidence and the full history beside one action panel. Internal notes are kept apart from messages the customer sees. There are no KPI tiles.</p><p class="cs-trade">Trade-off: less at-a-glance reporting for managers, left for a later view.</p></div>
             </div>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">The case model</h3>
+            <h2 class="project-heading">The case model</h2>
             <p class="cs-chips"><span>Received</span><span>Under review</span><span>Waiting for the customer</span><span>Resolved or closed</span></p>
             <ul>
               <li><strong>Customer:</strong> sends a report, and replies with a file or an explanation when asked.</li>
@@ -1233,7 +1233,7 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Failure and edge cases handled</h3>
+            <h2 class="project-heading">Failure and edge cases handled</h2>
             <ul class="cs-cols">
               <li>Reporting the same payment twice</li>
               <li>A merchant name the customer doesn't recognise</li>
@@ -1252,13 +1252,13 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Design system</h3>
+            <h2 class="project-heading">Design system</h2>
             <p>Code and Figma share the same tokens under the same names: primitive and semantic colours, spacing and radius scales, and Barlow type styles. Navy and blue keep it calm. Status always comes with words, never colour alone.</p>
             <figure class="cs-figure cs-wide"><img src="/work/resolve-system.webp" alt="Resolve components: primary, secondary and danger buttons, status badges, filter chips, option cards, an error summary, an amount field and guidance notices" width="1600" height="656" loading="lazy" decoding="async"><figcaption>Real components from the prototype, one per Figma component.</figcaption></figure>
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">How I'd measure it</h3>
+            <h2 class="project-heading">How I'd measure it</h2>
             <p>These are proposed measures for a pilot. None of them have been measured.</p>
             <ul>
               <li>Share of reports sent after starting from a payment</li>
@@ -1271,7 +1271,7 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">Evaluation so far</h3>
+            <h2 class="project-heading">Evaluation so far</h2>
             <ul>
               <li>11 automated tests on the case rules: status changes, permissions, duplicate prevention, file checks and refund amounts. All pass.</li>
               <li>13 scripted browser checks in Chrome at desktop and phone widths: report a double charge, pick it up as an agent, ask for a receipt, reject two wrong files, upload the right one and record a decision, plus the edge cases. All pass, with no console errors.</li>
@@ -1283,7 +1283,7 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">What's next</h3>
+            <h2 class="project-heading">What's next</h2>
             <ul>
               <li>Five short usability sessions on the reporting flow, watching whether people pick the right reason first time.</li>
               <li>A five-second test of the case screen: can people say what happens next?</li>
@@ -1292,7 +1292,7 @@ export const portfolioData = {
           </section>
 
           <section class="space-y-5">
-            <h3 class="project-heading">About this project</h3>
+            <h2 class="project-heading">About this project</h2>
             <p>This is my own project, not client work. I chose the problem and wrote the brief behind it: the customer-to-agent workflow, what was in and out of scope, the visual direction, and the standard it had to meet. Every failure case had to be handled, accessibility had to be checked, and nothing about users or results could be invented.</p>
             <p>My four years in operations at IFESM shaped the agent desk's focus on clear ownership and a full record of who did what.</p>
             <p>I used AI tools to build the working prototype and the Figma file from my brief. The research sources above are real; the bank, people, cards and payments are fictional.</p>

@@ -5,7 +5,7 @@ const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)
 
 function collect(root) {
   const seen = new Set();
-  return [...root.querySelectorAll('h3.project-heading')].map((h) => {
+  return [...root.querySelectorAll('.project-heading')].map((h) => {
     let id = h.id || slug(h.textContent);
     while (seen.has(id)) id += '-2';
     seen.add(id);

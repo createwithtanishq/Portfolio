@@ -41,7 +41,7 @@ const ProjectDetails = () => {
         <header className="page-x">
           <div className={project.hero ? 'case-head' : undefined}>
           <div>
-          <TLink to="/#work" className="link small muted">All case studies</TLink>
+          <TLink to="/#work" className="link small muted back-link">All case studies</TLink>
           <h1 className="case-title mt-8" style={{ viewTransitionName: 'case-title' }}>{project.title}</h1>
           <p className="lead mt-6 max-w-[44ch]">{project.description}</p>
           {project.contribution && <p className="case-mine"><span>My part</span> {project.contribution}</p>}

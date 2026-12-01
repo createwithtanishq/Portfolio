@@ -3,7 +3,7 @@ import { Mark, Pattern } from './illo';
 
 /*
   The designed cover that opens each document sample: the client's colours and mark, the document's name set large,
-  and one drawn motif that says what kind of document it is. Motifs are hand-built SVG in a 320 x 240 box.
+  and one drawn motif that says what kind of document it is. Motifs are SVG drawn in code, in a 320 x 240 box.
 */
 
 const Motif = ({ kind, c, data = {} }) => {

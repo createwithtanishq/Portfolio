@@ -64,7 +64,7 @@ export default function Bracket({ data }) {
   ];
 
   return (
-    <div className="sb-scroll">
+    <div className="sb-scroll" tabIndex={0} role="region" aria-label="Bracket, scrolls sideways">
       <svg className="sb-bracket" viewBox={`0 0 ${X(4) + W + 2} ${LY + 112}`} role="img" aria-label="Double-elimination bracket for eight players. Rook beat Vikr4m 3–2 in the grand final.">
         {paths.map((d, i) => <path key={i} d={d} className="br-link" />)}
         {labels.map(([x, y, t]) => <text key={t} x={x} y={y} className="br-label">{t}</text>)}

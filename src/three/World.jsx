@@ -1,5 +1,5 @@
 /*
-  The spatial world: one hand-built scene the camera travels across, lit like a product shot.
+  The spatial world: one scene built in code that the camera travels across, lit like a product shot.
   Champagne metal, ivory stone and onyx, nothing else. Each station is drawn from a real piece of work:
   - bracket:    the 16-player double-elimination bracket from the Tekken 8 system
   - jam:        Hackabury 2026 (29 team tables, 107 students, 22 judges)

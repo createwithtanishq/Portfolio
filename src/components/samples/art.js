@@ -1,4 +1,4 @@
-/* Hand-drawn visual kits (identity boards, posters, merch, packaging, site mock-ups), keyed by block `kind`. */
+/* Visual kits drawn in code (identity boards, posters, merch, packaging, site mock-ups), keyed by block `kind`. */
 import { Deck, Identity, Menu, Poster, Social } from './art/brand';
 import { Site } from './art/web';
 import { Merch } from './art/merch';

@@ -183,7 +183,7 @@ export function Menu({ name, sub, mark, colors, sections, footer }) {
       <div className="am-sections">
         {sections.map((s) => (
           <section key={s.title}>
-            <h4 style={{ color: colors.main }}>{s.title}</h4>
+            <h2 style={{ color: colors.main }}>{s.title}</h2>
             <ul>
               {s.items.map(([item, desc, price]) => (
                 <li key={item}>

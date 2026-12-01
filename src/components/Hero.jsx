@@ -1,54 +1,25 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
+import can3D from '../lib/can3d';
 import { heroReel, lenses, profile } from '../data/profile';
 import { usePrefs } from '../lib/prefs-context';
 import SpatialFrame from './SpatialFrame';
 import TLink from './TLink';
 
 /*
-  The name holds while the world changes beneath it. With motion on, the stage is held for
-  a little over a screen of scrolling and the camera travels through four stations;
-  the chapter buttons jump straight to one. With motion off, the buttons switch stations in place.
+  The name holds while the world changes beneath it. The chapter buttons move the camera between
+  four stations in place, so the hero never holds up the scroll on the way to the work.
 */
 const Hero = () => {
   const { reduced, setLens } = usePrefs();
-  const wrap = useRef(null);
   const [step, setStep] = useState(0);
-  const pinned = !reduced;
-  const n = heroReel.length;
-
-  useEffect(() => {
-    if (!pinned) return undefined;
-    const el = wrap.current;
-    let raf = 0;
-    const update = () => {
-      const total = el.offsetHeight - window.innerHeight;
-      const p = total > 0 ? Math.min(1, Math.max(0, -el.getBoundingClientRect().top / total)) : 0;
-      setStep(Math.min(n - 1, Math.floor(p * n)));
-    };
-    const onScroll = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, [pinned, n]);
-
-  const go = useCallback((target) => {
-    if (!pinned) { setStep(target); return; }
-    const el = wrap.current;
-    const total = el.offsetHeight - window.innerHeight;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top + ((target + 0.5) / n) * total, behavior: 'smooth' });
-  }, [pinned, n]);
+  const [flat] = useState(() => !can3D());
+  const go = setStep;
 
   const cur = heroReel[step];
 
   return (
-    <section ref={wrap} className="hero" aria-labelledby="hero-title" style={pinned ? { height: '210svh' } : undefined}>
-      <div className="hero-stage" style={pinned ? { position: 'sticky', top: 0 } : undefined}>
+    <section className="hero" aria-labelledby="hero-title">
+      <div className={`hero-stage${flat ? ' is-flat' : ''}`}>
         <div className="hero-world" data-open>
           <SpatialFrame station={cur.station} compose="hero" className="absolute inset-0" />
         </div>

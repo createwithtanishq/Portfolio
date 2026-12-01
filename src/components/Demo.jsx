@@ -26,7 +26,7 @@ const Demo = () => {
     <main className="demo">
       <div className="page-x demo-head">
         <h1 className="demo-title">{work.meta.short}</h1>
-        <TLink to={`/project/${work.id}`} className="link small">Read the case study</TLink>
+        <TLink to={`/project/${work.id}`} className="link small back-link">Read the case study</TLink>
       </div>
       <ProductPrototype product={product} full />
     </main>

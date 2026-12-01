@@ -639,7 +639,7 @@
 .am-name { font-family: var(--sans); font-size: 2rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
 .am-sub { margin-top: 4px; font-size: 13px; }
 .am-sections { display: grid; gap: 22px; padding: 22px 0 26px; }
-.am-sections h4 { margin: 0 0 10px; font-family: var(--sans); font-size: 14px; font-weight: 800; }
+.am-sections h2 { margin: 0 0 10px; font-family: var(--sans); font-size: 14px; font-weight: 800; }
 .am-sections ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .am-sections li { display: grid; grid-template-columns: auto minmax(12px, 1fr) auto; align-items: baseline; gap: 8px; font-size: 14.5px; }
 .am-item { font-weight: 600; }
@@ -796,7 +796,7 @@
 .project-content > * + * { margin-top: 1.4em; }
 .project-heading { font-family: var(--serif); font-weight: 400; font-size: var(--step-lead); letter-spacing: -0.005em; line-height: 1.15; color: var(--ink); margin-bottom: 0.5em; }
 .project-content p, .project-content li { line-height: 1.65; overflow-wrap: anywhere; }
-.project-content h4, .project-content strong, .project-content b { color: var(--ink); font-weight: 560; }
+.project-content h3, .project-content strong, .project-content b { color: var(--ink); font-weight: 560; }
 .project-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.18em; }
 .project-content .font-mono { font-family: var(--sans) !important; letter-spacing: 0 !important; text-transform: none !important; }
 .project-content .uppercase { text-transform: none !important; letter-spacing: 0 !important; }
@@ -903,7 +903,7 @@
 .project-content .cs-facts dd { margin: 4px 0 0; }
 .project-content .cs-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
 .project-content .cs-card { background: var(--surface); padding: 22px; }
-.project-content .cs-card h4 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-height: 1.15; }
+.project-content .cs-card h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-height: 1.15; }
 .project-content .cs-card p { margin-top: 10px; }
 .project-content .cs-trade { color: var(--muted); }
 .project-content .cs-chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -919,7 +919,7 @@
 .case-mine span { color: var(--accent); font-size: var(--step-small); margin-right: 6px; }
 .project-content .cs-glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; }
 .project-content .cs-glance > div { background: var(--surface); padding: 20px; }
-.project-content .cs-glance h4 { font-size: var(--step-small); color: var(--accent); font-weight: 500; }
+.project-content .cs-glance h3 { font-size: var(--step-small); color: var(--accent); font-weight: 500; }
 .project-content .cs-glance p { margin-top: 8px; }
 .project-content .cs-figure { margin: 0; }
 .project-content .cs-figure.cs-wide { width: min(1100px, calc(100vw - 2 * var(--margin))); }
@@ -932,7 +932,7 @@
 /* Case studies: a reading column, and "On this page" beside it on wide screens */
 .case-read { display: grid; grid-template-columns: minmax(0, 1fr); }
 .case-toc { display: none; }
-.project-content h3.project-heading { scroll-margin-top: calc(var(--nav-h) + 24px); }
+.project-content .project-heading { scroll-margin-top: calc(var(--nav-h) + 24px); }
 @media (min-width: 1200px) {
   .case-read { grid-template-columns: minmax(0, 46rem) minmax(0, 17rem); justify-content: space-between; column-gap: 64px; }
   .case-toc { display: block; position: sticky; top: calc(var(--nav-h) + 32px); align-self: start; margin-top: clamp(64px, 9vw, 128px); }
@@ -971,3 +971,17 @@
   .evidence-item { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); align-items: start; }
   .evidence-shot { justify-self: end; }
 }
+
+/* Reading comfort: prose stays near 65-75 characters a line. */
+.project-content p, .project-content li { max-width: 34em; }
+.resume section p { max-width: 34em; }
+.proof-note { max-width: 32em; }
+
+/* Tap targets: links in the bar, footer and back links get roughly 44 px of hit area without moving the layout. */
+.nav .link, .nav-word { padding-block: 12px; }
+.footer .link-quiet { padding-block: 6px; }
+.back-link { padding-block: 10px; }
+
+/* No 3D on this device: the hero fits its content instead of holding an empty stage. */
+.hero-stage.is-flat { height: auto; min-height: 0; padding: calc(var(--nav-h) + clamp(40px, 9svh, 112px)) 0 clamp(36px, 7svh, 72px); }
+.hero-stage.is-flat .hero-copy { position: relative; left: auto; right: auto; bottom: auto; margin-inline: var(--margin); }

@@ -8,7 +8,7 @@ const Services = () => (
   <section id="services" className="svc page-x" aria-labelledby="svc-title">
     <h2 id="svc-title" className="head" data-reveal>Services</h2>
     <p className="lead mt-6 max-w-[42ch]" data-reveal style={{ '--i': 1 }}>
-      I also take on projects, for any industry. Ten services, each with samples you can open.
+      I also take on projects, for any industry. Ten services, most with samples you can open.
     </p>
     <ul className="svc-list">
       {services.map((s, i) => {

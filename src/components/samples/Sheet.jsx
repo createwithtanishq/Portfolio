@@ -26,10 +26,10 @@ const Dots = ({ n }) => (
 
 const initials = (name) => name.split(' ').map((w) => w[0]).join('').slice(0, 2);
 
-function Block({ b }) {
+function Block({ b, H = 'h3' }) {
   switch (b.t) {
     case 'h':
-      return <h3 className="sc-h">{b.text}</h3>;
+      return <H className="sc-h">{b.text}</H>;
     case 'p':
       return <p className={b.small ? 'sc-p sc-small' : 'sc-p'}>{b.text}</p>;
     case 'note':
@@ -83,13 +83,13 @@ function Block({ b }) {
     case 'split':
       return (
         <div className="sc-split">
-          <div>{b.left.map((x, i) => <Block key={i} b={x} />)}</div>
-          <div>{b.right.map((x, i) => <Block key={i} b={x} />)}</div>
+          <div>{b.left.map((x, i) => <Block key={i} b={x} H={H} />)}</div>
+          <div>{b.right.map((x, i) => <Block key={i} b={x} H={H} />)}</div>
         </div>
       );
     case 'table':
       return (
-        <div className="sc-scroll">
+        <div className="sc-scroll" tabIndex={0} role="region" aria-label={`Table: ${b.head.join(', ')}`}>
           <table className="sc-table">
             <thead><tr>{b.head.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr></thead>
             <tbody>
@@ -119,7 +119,7 @@ function Block({ b }) {
       );
     case 'script':
       return (
-        <div className="sc-scroll">
+        <div className="sc-scroll" tabIndex={0} role="region" aria-label="Script: time, on screen, said">
           <table className="sc-table sc-script">
             <thead><tr><th scope="col">Time</th><th scope="col">On screen</th><th scope="col">Said</th></tr></thead>
             <tbody>
@@ -132,7 +132,7 @@ function Block({ b }) {
       );
     case 'gantt':
       return (
-        <div className="sc-scroll">
+        <div className="sc-scroll" tabIndex={0} role="region" aria-label="Project plan by week, scrolls sideways">
           <div className="sc-gantt" style={{ '--weeks': b.weeks }} role="table" aria-label="Project plan by week">
             <div className="sc-gantt-row sc-gantt-head" role="row">
               <span role="columnheader">Task</span>
@@ -152,7 +152,7 @@ function Block({ b }) {
       );
     case 'calendar':
       return (
-        <div className="sc-scroll">
+        <div className="sc-scroll" tabIndex={0} role="region" aria-label="Posting calendar, scrolls sideways">
           <div className="sc-cal">
             <span />
             {b.days.map((d) => <span key={d} className="sc-cal-day">{d}</span>)}
@@ -289,7 +289,7 @@ export default function Sheet({ sample, level = 'h2' }) {
       <Title id={`sheet-${sample.id}`} className="sheet-title">{sample.title}</Title>
       <p className="sheet-sum">{sample.summary}</p>
       <div className="sheet-body">
-        {sample.blocks.map((b, i) => <Block key={i} b={b} />)}
+        {sample.blocks.map((b, i) => <Block key={i} b={b} H={level === 'h1' ? 'h2' : 'h3'} />)}
       </div>
       <footer className="sheet-foot">{basisLine(sample)}</footer>
     </article>

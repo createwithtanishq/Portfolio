@@ -1,7 +1,7 @@
 import React from 'react';
 
 /*
-  Hand-drawn vector pieces shared by the visual samples: brand marks, garments, containers, small scenes.
+  Vector pieces drawn in code, shared by the visual samples: brand marks, garments, containers, small scenes.
   Every shape is written out by hand as SVG paths; nothing is generated.
 */
 

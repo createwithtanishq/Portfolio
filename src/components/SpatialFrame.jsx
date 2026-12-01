@@ -1,21 +1,9 @@
 import React, { Component, Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { usePrefs } from '../lib/prefs-context';
 
-const World = lazy(() => import('../three/World.jsx'));
+import can3D from '../lib/can3d';
 
-const hasWebGL = (() => {
-  let cached;
-  return () => {
-    if (cached !== undefined) return cached;
-    try {
-      const c = document.createElement('canvas');
-      cached = !!(c.getContext('webgl2') || c.getContext('webgl'));
-    } catch {
-      cached = false;
-    }
-    return cached;
-  };
-})();
+const World = lazy(() => import('../three/World.jsx'));
 
 const mix = (a, b, t) => {
   const pa = a.replace('#', '');
@@ -50,7 +38,7 @@ export default function SpatialFrame({ station, className = '', compose = 'cente
   const [near, setNear] = useState(false);
   const [ready, setReady] = useState(false);
   const [colors] = useState(readColors);
-  const canRender = typeof window !== 'undefined' && hasWebGL() && !navigator.connection?.saveData;
+  const canRender = can3D();
   const [shadows] = useState(() => window.matchMedia('(pointer: fine) and (min-width: 900px)').matches);
 
   useEffect(() => {
