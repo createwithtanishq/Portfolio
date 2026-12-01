@@ -985,3 +985,10 @@
 /* No 3D on this device: the hero fits its content instead of holding an empty stage. */
 .hero-stage.is-flat { height: auto; min-height: 0; padding: calc(var(--nav-h) + clamp(40px, 9svh, 112px)) 0 clamp(36px, 7svh, 72px); }
 .hero-stage.is-flat .hero-copy { position: relative; left: auto; right: auto; bottom: auto; margin-inline: var(--margin); }
+
+/* Phone menu: a plain list under the bar with big rows; Résumé and Contact stay in the bar. */
+.nav-menu-btn { background: none; border: 0; padding-inline: 0; font: inherit; color: inherit; cursor: pointer; }
+.nav-menu { position: fixed; top: var(--nav-h); left: 0; right: 0; z-index: 49; background: var(--bg); padding: 4px var(--margin) 20px; border-bottom: 1px solid color-mix(in srgb, var(--ivory) 14%, transparent); }
+.nav-menu-link { display: flex; align-items: center; min-height: 56px; font-family: var(--serif); font-size: var(--step-lead); color: var(--ink); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--ivory) 10%, transparent); }
+.nav-menu-link:hover { color: var(--accent); }
+.nav-menu .nav-toggle { margin-top: 12px; min-height: 44px; }
