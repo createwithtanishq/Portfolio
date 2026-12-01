@@ -18,7 +18,7 @@ export const profile = {
   statusWhere: 'Remote in any time zone · Gurugram from December',
   /* Four numbers for the first screen, each one from his CV. */
   stats: [
-    { value: '200K+', label: 'Rooter followers of the creator I managed, 2022–25' },
+    { value: '200K+', label: 'Rooter followers of the creator I manage' },
     { value: '107', label: 'students at Hackabury 2026' },
     { value: 'Top 10', label: 'of 60,000+ in iQOO’s national hunt' },
     { value: '4 yrs', label: 'running daily operations at IFESM' },
@@ -108,7 +108,7 @@ export const career = [
   {
     group: 'Creators and brands',
     rows: [
-      { role: 'Brand manager and content collaborator', org: 'Zainab Sultana (Rooter, 200K+)', detail: 'Content and brand collaborations', when: '2022–25', lenses: ['creators', 'community'], link: 'https://www.rooter.gg/profile/1999163055' },
+      { role: 'Brand manager and content collaborator', org: 'Zainab Sultana (Rooter, 200K+)', detail: 'Content and brand collaborations', when: 'Since 2022', lenses: ['creators', 'community'], link: 'https://www.rooter.gg/profile/1999163055' },
       { role: 'Collaborator', org: 'StreamO × Amazon miniTV', detail: 'miniTV Playground', when: '2024', lenses: ['creators'], link: 'https://www.instagram.com/p/CzLLg8DviWi/?igsh=YXJjcjIzMjE5anFr' },
       { role: 'Content creator', org: 'Intel Gamer Days', detail: 'Campaign content', when: '2023', lenses: ['creators'], link: 'https://www.instagram.com/p/C48iKkJITJc/?igsh=M253NzVhc3o5M2ky' },
       { role: 'Brand collaboration', org: 'Samsung Galaxy', detail: 'Brand partnership', when: '', lenses: ['creators'], link: 'https://www.instagram.com/p/Cw0fFkGxpdV/?igsh=MTJkZDhqMmw1NnowNw==' },
@@ -165,7 +165,7 @@ export const lensProfiles = {
   },
   creators: {
     role: 'Creator and brand partnerships',
-    summary: "From 2022 to 2025 I managed brand work and content collaborations for the gaming creator Zainab Sultana (200K+ followers on Rooter). I've streamed on Rooter myself and worked on campaigns with Samsung Galaxy, Intel Gamer Days and Amazon miniTV.",
+    summary: "Since 2022 I've managed brand work and content collaborations for the gaming creator Zainab Sultana (200K+ followers on Rooter). I've streamed on Rooter myself and worked on campaigns with Samsung Galaxy, Intel Gamer Days and Amazon miniTV.",
     capabilities: ['Creator brand partnerships and content collaborations', 'Campaign coordination with brands', 'Live streaming and audience engagement', 'Writing and directing video content'],
   },
   community: {
