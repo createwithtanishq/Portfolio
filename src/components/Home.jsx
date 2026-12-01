@@ -41,9 +41,9 @@ const Home = () => {
     <main>
       <Hero />
       <ProofBand />
-      <Services />
       <Work />
       <LineUp />
+      <Services />
       <About />
       <Contact />
     </main>

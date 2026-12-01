@@ -66,7 +66,6 @@ const Hero = () => {
             <p className="hero-lead lead" data-load style={{ '--d': '340ms' }}>{profile.lead}</p>
             <div className="hero-actions" data-load style={{ '--d': '460ms' }}>
               <a className="btn" href={profile.mailto}>Email me <span className="arrow" aria-hidden="true">→</span></a>
-              <TLink to="/services" className="link">See services</TLink>
               <TLink to="/resume" className="link">Read the résumé</TLink>
             </div>
             <div className="hero-lens" data-load style={{ '--d': '520ms' }} role="group" aria-label="What are you hiring for?">

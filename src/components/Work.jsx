@@ -80,7 +80,7 @@ const Work = () => {
               >
                 <span className="work-title">{it.meta.short}</span>
                 <span className="work-kind">{it.meta.kind}{it.meta.role ? ` · ${it.meta.role}` : ''}</span>
-                {it.impact && <span className="work-impact">{it.impact}</span>}
+                {(it.meta.line ?? it.impact) && <span className="work-impact">{it.meta.line ?? it.impact}</span>}
                 <span className="work-go" aria-hidden="true">→</span>
               </TLink>
             </li>

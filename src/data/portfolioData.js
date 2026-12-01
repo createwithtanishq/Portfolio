@@ -71,7 +71,7 @@
             <p>Sponsorship-heavy models lack revenue predictability, which limits long-term investment planning and creates short strategic horizons (Nyström et al., 2022; de Moor et al., 2023). Publisher dominance restricts planning by placing control over key competitive structures outside organisational influence (Novák et al., 2025). Community identity plays a stabilising role by strengthening long-term audience engagement (Kim, 2025). Emerging markets require adaptive strategies due to resource constraints and infrastructure gaps (Allal-Chérif et al., 2024). Governance functions as a coordinating mechanism that aligns decision-making, resource allocation, and long-term strategy — weak governance reduces organisational efficiency and limits scalability.</p>
             <p>These structural weaknesses do not operate independently, but reinforce each other, increasing overall organisational vulnerability. The table below summarises the key structural pressures identified.</p>
 
-            <div class="overflow-x-auto my-8">
+            <div class="overflow-x-auto my-8" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens">
               <table class="w-full border-2 border-[#0D0D0D] border-collapse text-sm">
                 <thead>
                   <tr class="bg-[#0D0D0D] text-[#F4EFE6]">
@@ -136,7 +136,7 @@
             </ul>
             <p>This suggests organisations should prioritise structural stability before expansion, particularly in emerging ecosystems.</p>
 
-            <div class="overflow-x-auto my-8">
+            <div class="overflow-x-auto my-8" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens">
               <table class="w-full border-2 border-[#0D0D0D] border-collapse text-sm">
                 <thead>
                   <tr class="bg-[#F0E040]">
@@ -285,7 +285,7 @@
 
             <div class="border-2 border-[#0D0D0D] bg-white my-6 overflow-hidden mx-auto" style="box-shadow: 4px 4px 0 #0D0D0D; max-width: 480px;">
               <p class="font-mono font-bold text-xs uppercase tracking-widest text-[#0D0D0D]/50 px-5 py-3 border-b-2 border-[#0D0D0D]">Registration Form</p>
-              <img src="/reg-form.jpeg" alt="QR-based registration form" class="w-full h-auto block" />
+              <img src="/reg-form.jpeg" alt="QR-based registration form" width="477" height="1454" loading="lazy" decoding="async" class="w-full h-auto block" />
             </div>
 
             <p>Pre-registration improves operational reliability by ensuring participant verification, reducing no-shows, and enabling early communication. It also allows players to prepare in advance, improving overall competitive quality.</p>
@@ -383,7 +383,7 @@
 
             <div class="border-2 border-[#0D0D0D] bg-white my-6 overflow-hidden mx-auto" style="box-shadow: 4px 4px 0 #0D0D0D; max-width: 360px;">
               <p class="font-mono font-bold text-xs uppercase tracking-widest text-[#0D0D0D]/50 px-5 py-3 border-b-2 border-[#0D0D0D]">Event Poster &amp; QR Code</p>
-              <img src="/qr.jpeg" alt="Event promotional poster with QR code" class="w-full h-auto block" />
+              <img src="/qr.jpeg" alt="Event promotional poster with QR code" width="1080" height="1350" loading="lazy" decoding="async" class="w-full h-auto block" />
             </div>
 
             <p>Promotion is timed close to the event date to maintain relevance and maximise engagement within student communication cycles.</p>

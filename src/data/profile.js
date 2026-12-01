@@ -11,7 +11,7 @@ export const profile = {
   name: 'Tanishq Aryan',
   headline: ['Tanishq Aryan', 'runs game day.'],
   role: 'Operations, events, creator campaigns and digital products',
-  lead: 'I run operations and live events, coordinate creator and brand campaigns, and build digital products, from esports tournaments to working prototypes for banking, healthcare and logistics.',
+  lead: 'I run operations and live events, coordinate creator campaigns, and take digital products from brief to working prototype.',
   availability: 'Seven years in esports · MA Games Design, Merit · Open to roles and projects, in Gurugram or remote',
   open: 'Open to roles in Gurugram or remote, and to freelance projects.',
   status: 'Available now',
@@ -30,7 +30,7 @@ export const profile = {
     { label: 'Education', value: 'MA Games Design, Merit (2026)' },
   ],
   bio:
-    "I started out making comedy sketches on YouTube, then moved into esports in 2019, running scrims and lobbies for Quiditch Scrims. Since then I've coached esports teams, streamed on Rooter, managed a gaming creator's brand work and spent four years in operations at IFESM. In 2025–26 I studied for an MA in Games Design at Canterbury Christ Church University and helped run Hackabury, a 24-hour game jam. Lately I've been building digital products: T-MCU Nexus, a live fan archive I run, and Resolve, a banking prototype I briefed and built with AI tools. I'm at my best where a plan meets real people: schedules, brackets, creators and crowds.",
+    "I started out making comedy sketches on YouTube, then moved into esports in 2019, running scrims and lobbies for Quiditch Scrims. Since then I've coached esports teams, streamed on Rooter, managed a gaming creator's brand work and spent four years in operations at IFESM. In 2025–26 I studied for an MA in Games Design at Canterbury Christ Church University and helped run Hackabury, a 24-hour game jam. Lately I've been building digital products: T-MCU Nexus, a live fan archive I run, and three working product prototypes, for banking, healthcare and logistics, that I briefed and built with AI tools. I'm at my best where a plan meets real people: schedules, brackets, creators and crowds.",
   capabilities: [
     'Event and tournament operations',
     'Operations: workflows, schedules and admin',
@@ -79,14 +79,14 @@ export const lenses = [
 export const workMeta = {
   9: { short: 'Hackabury 2026', kind: 'Event operations', format: '24-hour game jam, 107 students', station: 'jam', lenses: ['events', 'operations', 'community'], role: 'Vice-president, operations and planning' },
   2: { short: 'Tekken 8 system', kind: 'Tournament design', format: 'Double elimination, 12–16 players', station: 'bracket', lenses: ['events', 'operations', 'community'] },
-  4: { short: 'Esports pathways', kind: 'MA dissertation', format: '22 degrees, 12,000 words', station: 'pathways', lenses: ['research'], role: 'Sole author, supervised by Tom Apperley' },
+  4: { short: 'Esports pathways', kind: 'MA dissertation', format: '22 degrees, 12,000 words', station: 'pathways', lenses: ['research'], role: 'Sole author, supervised by Tom Apperley', line: "A study of 22 UK esports degrees: how courses frame careers, compared with how the industry is actually structured." },
   1: { short: 'Sustainable orgs', kind: 'Organisational model', format: 'Six pillars, India focus', station: 'pillars', lenses: ['research', 'operations'] },
-  7: { short: 'Indian ecosystems', kind: 'Comparative study', format: 'Four principles for a new org', station: 'principles', lenses: ['research', 'operations'] },
+  7: { short: 'Indian ecosystems', kind: 'Comparative study', format: 'Four principles for a new org', station: 'principles', lenses: ['research', 'operations'], line: "Turns comparison into design: an org structure on four principles, from formal coaching to diversified revenue." },
   3: { short: 'Mental performance', kind: 'Performance framework', format: 'Three core conditions', station: 'conditions', lenses: ['research', 'operations'] },
-  10: { short: 'T-MCU Nexus', kind: 'Web product', format: 'Live site, 15 pages', station: 'creators', lenses: ['community', 'creators', 'operations', 'product'], role: 'Product owner and builder' },
-  13: { short: 'Relay', kind: 'Product design · Logistics', format: 'Dispatcher desk and customer tracking, working prototype', station: 'creators', product: 'relay', lenses: ['product', 'operations'], role: 'Product owner, built using AI tools' },
-  12: { short: 'CarePath', kind: 'Product design · Healthcare', format: 'Patient app and scheduling desk, working prototype', station: 'creators', product: 'carepath', lenses: ['product', 'operations'], role: 'Product owner, built using AI tools' },
-  11: { short: 'Resolve', kind: 'Product design · Fintech', format: 'Mobile app and agent desk, working prototype', station: 'creators', product: 'resolve', lenses: ['product', 'operations'], role: 'Product owner, built using AI tools' },
+  10: { short: 'T-MCU Nexus', kind: 'Web product', format: 'Live site, 15 pages', station: 'creators', lenses: ['community', 'creators', 'operations', 'product'], role: 'Product owner and builder', line: "Live since September 2026: 15 pages, 53 titles in the timeline and a public theory codex." },
+  13: { short: 'Relay', kind: 'Product design · Logistics', format: 'Dispatcher desk and customer tracking, working prototype', station: 'creators', product: 'relay', lenses: ['product', 'operations'], role: 'Product owner, built using AI tools', line: "Triage, own and close failed deliveries, with undo and late events handled. Working prototype, 9 automated tests." },
+  12: { short: 'CarePath', kind: 'Product design · Healthcare', format: 'Patient app and scheduling desk, working prototype', station: 'creators', product: 'carepath', lenses: ['product', 'operations'], role: 'Product owner, built using AI tools', line: "Book, change or cancel without losing your slot, with a phone route. Working prototype, 8 automated tests." },
+  11: { short: 'Resolve', kind: 'Product design · Fintech', format: 'Mobile app and agent desk, working prototype', station: 'creators', product: 'resolve', lenses: ['product', 'operations'], role: 'Product owner, built using AI tools', line: "From report to decision in one working prototype: 13 edge cases handled, 11 automated tests." },
   6: { short: 'FLANT', kind: 'Game concept', format: 'Co-op sci-fi survival', station: 'flant', lenses: ['research'], role: 'Planning and collaborative documentation' },
 };
 

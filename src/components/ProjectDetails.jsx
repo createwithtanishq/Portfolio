@@ -1,15 +1,20 @@
-import React, { useLayoutEffect } from 'react';
+import React, { useLayoutEffect, useMemo, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import { WORK as ordered } from '../data/work';
 import SpatialFrame from './SpatialFrame';
 import ProductPrototype from '../product/Prototype';
 import TLink from './TLink';
+import OnThisPage from './OnThisPage';
 
 /* One case study: what it is and Tanishq's part in it first, then the full write-up. */
 const ProjectDetails = () => {
   const { id } = useParams();
+  const bodyRef = useRef(null);
   const index = ordered.findIndex((item) => item.id === Number.parseInt(id, 10));
   const project = ordered[index];
+  const content = project?.fullContent;
+  /* A stable object, so a re-render (such as a #section link) never rewrites the write-up's DOM. */
+  const html = useMemo(() => ({ __html: content }), [content]);
 
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
@@ -65,7 +70,10 @@ const ProjectDetails = () => {
 
         <div className="page-x">
           {project.fullContent ? (
-            <div className="case-body project-content" dangerouslySetInnerHTML={{ __html: project.fullContent }} />
+            <div className="case-read">
+              <div ref={bodyRef} className="case-body project-content" dangerouslySetInnerHTML={html} />
+              <OnThisPage bodyRef={bodyRef} page={project.id} />
+            </div>
           ) : (
             <p className="case-body lead">The full write-up is on its way.</p>
           )}

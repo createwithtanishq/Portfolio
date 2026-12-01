@@ -3,9 +3,9 @@ import TLink from './TLink';
 import MotionToggle from './MotionToggle';
 
 const links = [
-  { label: 'Services', to: '/services' },
   { label: 'Work', to: '/#work' },
   { label: 'Experience', to: '/#experience' },
+  { label: 'Services', to: '/services' },
   { label: 'About', to: '/#about' },
   { label: 'Résumé', to: '/resume' },
 ];
@@ -23,6 +23,7 @@ const Navbar = () => (
             </li>
           ))}
         </ul>
+        <TLink to="/#work" className="link link-quiet md:hidden">Work</TLink>
         <TLink to="/resume" className="link link-quiet md:hidden">Résumé</TLink>
         <span className="hidden md:inline-flex"><MotionToggle /></span>
         <TLink to="/#contact" className="btn btn-small">Contact</TLink>
