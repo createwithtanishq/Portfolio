@@ -65,7 +65,7 @@ export const services = [
     includes: ['Page design and copy', 'Mobile-first layouts', 'Contact, booking and sign-up forms', 'Launch and small updates'],
     proof: [
       { label: 'This website', to: '/' },
-      { label: 'T-MCU Nexus, a live fan archive I built', to: '/project/10' },
+      { label: 'T-MCU Nexus, a live MCU watch companion I built', to: '/project/10' },
       { label: 'Resolve, a working banking prototype', to: '/project/11' },
       { label: 'CarePath, a working healthcare prototype', to: '/project/12' },
       { label: 'Relay, a working logistics prototype', to: '/project/13' },

@@ -893,54 +893,99 @@ export const portfolioData = {
       id: 10,
       displayOrder: 2.5,
       title: "T-MCU Nexus",
-      description: "A live, unofficial Marvel fan archive I designed, built and run. You unlock the timeline by passing recall checks, post theories, vote in weekly polls and see where to stream each title.",
-      impact: "Live since September 2026: 15 pages, 53 titles in the timeline and a public theory codex, with every database table locked down by row-level security.",
+      description: "A live, unofficial MCU watch companion I own and run. Plan your catch-up before the next Avengers film, tick off films and episodes, see where each title streams in India and build a marathon night, in English, Hindi, Tamil and Telugu.",
+      impact: "Rebuilt and live in December 2026: 61 titles with every series episode, official trailers and India streaming data, 62 unit and 96 browser tests, and a Lighthouse accessibility score of 100 on every page checked.",
       category: "Web Product",
+      contribution: "I own the product: I chose the problem, wrote the brief and the rules it follows (official sources only, no studio artwork), decided how every feature behaves, and run the live site. I built it using AI tools.",
+      hero: { src: "/work/tmcu-hero.webp", alt: "The T-MCU Nexus home page on a laptop, counting down to Avengers: Doomsday, beside a phone ticking off WandaVision's episodes", width: 1600, height: 1060 },
       fullContent: `
         <div class="space-y-14">
-          <section class="space-y-5">
-            <h2 class="project-heading">Overview</h2>
-            <p>T-MCU Nexus is a fan archive for the Marvel Cinematic Universe. I wanted one place where fans could follow the watch order, test what they remember and share theories, so I built it as a working product rather than a mock-up. It has been live and public since September 2026.</p>
-            <p><a href="https://tmcu-nexus.vercel.app" target="_blank" rel="noopener noreferrer">Visit the live site</a></p>
+          <section class="cs-glance" aria-label="At a glance">
+            <div><h3>Problem</h3><p>Before Avengers: Doomsday there are 60 MCU films, series and specials to catch up on, spread across services, with no simple way to see what's left, how long it takes or where to watch it in India.</p></div>
+            <div><h3>What I made</h3><p>A watch companion: release and story order, a catch-up planner, episode tracking, where to watch in India, official trailers and Marathon Mode, in four languages.</p></div>
+            <div><h3>Key decisions</h3><p>Official sources only. No account needed: progress stays on your device. Data saved from TMDB rather than fetched on every visit. Phone first.</p></div>
+            <div><h3>Result</h3><p>Live, with 62 unit and 96 browser tests passing on every change, and Lighthouse scores of 100 for accessibility and 98 to 100 for performance on the pages checked.</p></div>
           </section>
 
           <section class="space-y-5">
-            <h2 class="project-heading">Scale</h2>
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
-              <div class="border-2 border-[#0D0D0D] px-5 py-4"><span class="block font-heading font-black text-3xl leading-none">15</span><span class="font-mono text-[11px] uppercase tracking-widest text-[#0D0D0D]/55">pages</span></div>
-              <div class="border-2 border-[#0D0D0D] px-5 py-4"><span class="block font-heading font-black text-3xl leading-none">53</span><span class="font-mono text-[11px] uppercase tracking-widest text-[#0D0D0D]/55">titles in the timeline</span></div>
-              <div class="border-2 border-[#0D0D0D] px-5 py-4 bg-[#F0E040]"><span class="block font-heading font-black text-3xl leading-none">20</span><span class="font-mono text-[11px] uppercase tracking-widest text-[#0D0D0D]/55">tables behind row-level security</span></div>
+            <h2 class="project-heading">Overview</h2>
+            <p>T-MCU Nexus is an unofficial fan site for following the Marvel Cinematic Universe. The first version, in September 2026, was a fan archive with a theory codex and weekly polls. In December 2026 I rebuilt it as a watch companion around one goal: help someone in India catch up before the next Avengers film opens on 17 December.</p>
+            <dl class="cs-facts">
+              <div><dt>Context</dt><dd>Fan product, made for viewers in India</dd></div>
+              <div><dt>Platforms</dt><dd>Responsive web, designed phone first</dd></div>
+              <div><dt>Scope</dt><dd>61 titles, Phases 1 to 6, through Avengers: Doomsday</dd></div>
+              <div><dt>Built with</dt><dd>Next.js, React, Supabase and Vercel, with data from TMDB</dd></div>
+            </dl>
+            <p><a href="https://tmcu-companion.vercel.app" target="_blank" rel="noopener noreferrer">Visit the live site</a></p>
+          </section>
+
+          <section class="space-y-5">
+            <h2 class="project-heading">Plan the catch-up</h2>
+            <figure class="cs-figure cs-wide"><img src="/work/tmcu-planner.webp" alt="The catch-up planner: the Essentials route at 5 hours a day, 14 titles to go in 40 hours 40 minutes, finishing on 15 December before the 17 December release, with the plan laid out day by day" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Real screen from the live site. The plan skips what you've watched and says whether you'll finish in time.</figcaption></figure>
+            <ul>
+              <li><strong>Pick a route:</strong> the essentials, everything, or films and specials only, and how much time you have each day.</li>
+              <li><strong>See if you'll make it:</strong> the plan lays the rest out day by day, and if you're behind it tells you how many minutes a day you'd need.</li>
+              <li><strong>Real lengths:</strong> series count at their actual episode runtimes, so ticking an episode shortens the plan by exactly that much.</li>
+              <li><strong>Pick up where you left off:</strong> the home page shows the saved plan, unfinished titles and what's next.</li>
+            </ul>
+          </section>
+
+          <section class="space-y-5">
+            <h2 class="project-heading">What else it does</h2>
+            <ul class="cs-cols">
+              <li>Every series lists its episodes, with names, lengths and air dates, to tick off one by one</li>
+              <li>Where each title streams in India, with the date the data was checked</li>
+              <li>An official trailer or clip for every title</li>
+              <li>Release order and story order, based on Marvel's own timeline on Disney+</li>
+              <li>A countdown and premiere guide, with a calendar reminder</li>
+              <li>A 3D release spiral, a quiz and a history page with a backup file</li>
+            </ul>
+          </section>
+
+          <section class="space-y-5">
+            <h2 class="project-heading">Marathon Mode</h2>
+            <figure class="cs-figure cs-wide"><img src="/work/tmcu-marathon.webp" alt="Marathon Mode: a film reel holding six titles, a shelf of films by phase, showtime and break controls, and a printed ticket listing the night's start times" width="1600" height="1178" loading="lazy" decoding="async"><figcaption>Six titles on a reel, with showtimes, breaks and a ticket to print or download. Everything here is drawn in code.</figcaption></figure>
+          </section>
+
+          <section class="space-y-5">
+            <h2 class="project-heading">Four languages</h2>
+            <figure class="cs-figure cs-wide"><img src="/work/tmcu-languages.webp" alt="Three phone screens: the home page in Hindi, the catch-up planner in Tamil and a title page in Telugu" width="1457" height="900" loading="lazy" decoding="async"><figcaption>Hindi, Tamil and Telugu, alongside English. Each script's font downloads only when a page uses it.</figcaption></figure>
+          </section>
+
+          <section class="space-y-5">
+            <h2 class="project-heading">Decisions and trade-offs</h2>
+            <div class="cs-cards">
+              <div class="cs-card"><h3>Official sources only</h3><p>Trailers are the studios' own videos, found through TMDB. "Where to watch" lists licensed services from JustWatch data.</p><p class="cs-trade">Trade-off: films can't be watched on the site itself.</p></div>
+              <div class="cs-card"><h3>No account needed</h3><p>Progress, plans and marathons stay on the device, with a backup file to move them. Nobody has to sign up to start.</p><p class="cs-trade">Trade-off: no sync between devices until sign-in exists.</p></div>
+              <div class="cs-card"><h3>Saved data, not live calls</h3><p>Titles, episodes, trailers and streaming lists are saved from TMDB and refreshed by a script, so pages load fast and need no API key at runtime.</p><p class="cs-trade">Trade-off: streaming lists can change between refreshes, so the check date is shown.</p></div>
+              <div class="cs-card"><h3>Marvel's own story order</h3><p>Story order follows Marvel's timeline on Disney+ rather than a fan-made one. Where that list is silent, the placement is recorded with a reason.</p><p class="cs-trade">Trade-off: some fans would order a few titles differently.</p></div>
+              <div class="cs-card"><h3>No studio artwork</h3><p>No posters, stills or logos. The comic-book look, the reel, the ticket and the spiral are all made in code.</p><p class="cs-trade">Trade-off: less instant recognition than poster art.</p></div>
             </div>
           </section>
 
           <section class="space-y-5">
-            <h2 class="project-heading">What It Does</h2>
+            <h2 class="project-heading">Quality and security</h2>
             <ul>
-              <li>A sequential timeline: each entry unlocks once you pass a short recall check on it.</li>
-              <li>A theory codex where anyone can post, upvote and report theories, each marked spoiler-safe or full spoilers.</li>
-              <li>Weekly polls, a live leaderboard and a countdown to the next big release.</li>
-              <li>A where-to-watch panel on every title. It detects the visitor's country, lists every episode of a series and links only to official services.</li>
-              <li>Character, variant, team and roster pages, a quiz, a battle page, a multiverse codex and a comics archive.</li>
+              <li>62 unit tests on the rules (progress, the planner, the catalogue, story order, the quiz and playback) and 96 browser tests at phone, tablet and desktop widths, with automated accessibility checks. They run on every change.</li>
+              <li>Lighthouse on the live site: accessibility 100 on every page checked, performance 98 to 100, and almost no layout shift. A weekly check fails if any page slips.</li>
+              <li>A keyboard and screen-reader pass of 13 pages fixed labels, repeated links and focus outlines.</li>
+              <li>A strict Content Security Policy on every page, a firewall limit of 100 requests a minute per address, and row-level security on every database table.</li>
+              <li>Not done yet: testing with fans.</li>
             </ul>
           </section>
 
           <section class="space-y-5">
-            <h2 class="project-heading">My Role</h2>
-            <p>I was the product owner, designer and builder. I set the scope, designed each feature and its rules, and shipped it with AI coding tools on Next.js, Supabase and Vercel. I also run it: content, polls and keeping the free-tier database awake.</p>
-          </section>
-
-          <section class="space-y-5">
-            <h2 class="project-heading">Keeping It Safe</h2>
-            <p>Anyone can post without an account, so the rules live in the database rather than the browser. Each vote is stored against the voter, so it counts once. Posting is rate-limited, with a site-wide cap that stops floods, and the server sets every counter, date and status, so a tampered request can't fake upvotes or pin a post to the top.</p>
-          </section>
-
-          <section class="space-y-5">
-            <h2 class="project-heading">What's Missing</h2>
+            <h2 class="project-heading">What's next</h2>
             <ul>
-              <li>No custom domain yet.</li>
-              <li>It hasn't been promoted, so the codex is still quiet.</li>
-              <li>It runs on free tiers, so a scheduled check keeps the database from sleeping.</li>
+              <li>Sign-in, so progress follows you between devices.</li>
+              <li>Bringing over the first version's theories and polls, then moving its address to the new site. Until then it still runs at <a href="https://tmcu-nexus.vercel.app" target="_blank" rel="noopener noreferrer">tmcu-nexus.vercel.app</a>.</li>
             </ul>
+          </section>
+
+          <section class="space-y-5">
+            <h2 class="project-heading">About this project</h2>
+            <p>This is my own project. I chose the problem and wrote the brief: who it's for, what's in and out of scope, the visual direction and the rules it follows. Official sources only, no studio artwork, and trailers never count as watching.</p>
+            <p>I built it using AI tools, and I run it: refreshing the data, shipping changes and checking the live site.</p>
           </section>
         </div>
       `

@@ -30,7 +30,7 @@ export const profile = {
     { label: 'Education', value: 'MA Games Design, Merit (2026)' },
   ],
   bio:
-    "I started out making comedy sketches on YouTube, then moved into esports in 2019, running scrims and lobbies for Quiditch Scrims. Since then I've coached esports teams, streamed on Rooter, managed a gaming creator's brand work and spent four years in operations at IFESM. In 2025–26 I studied for an MA in Games Design at Canterbury Christ Church University and helped run Hackabury, a 24-hour game jam. Lately I've been building digital products: T-MCU Nexus, a live fan archive I run, and three working product prototypes, for banking, healthcare and logistics, that I briefed and built with AI tools. I'm at my best where a plan meets real people: schedules, brackets, creators and crowds.",
+    "I started out making comedy sketches on YouTube, then moved into esports in 2019, running scrims and lobbies for Quiditch Scrims. Since then I've coached esports teams, streamed on Rooter, managed a gaming creator's brand work and spent four years in operations at IFESM. In 2025–26 I studied for an MA in Games Design at Canterbury Christ Church University and helped run Hackabury, a 24-hour game jam. Lately I've been building digital products: T-MCU Nexus, a live MCU watch companion I run, and three working product prototypes, for banking, healthcare and logistics, that I briefed and built with AI tools. I'm at my best where a plan meets real people: schedules, brackets, creators and crowds.",
   capabilities: [
     'Event and tournament operations',
     'Operations: workflows, schedules and admin',
@@ -81,7 +81,7 @@ export const workMeta = {
   1: { short: 'Sustainable orgs', kind: 'Organisational model', format: 'Six pillars, India focus', station: 'pillars', lenses: ['research', 'operations'] },
   7: { short: 'Indian ecosystems', kind: 'Comparative study', format: 'Four principles for a new org', station: 'principles', lenses: ['research', 'operations'], line: "Turns comparison into design: an org structure on four principles, from formal coaching to diversified revenue." },
   3: { short: 'Mental performance', kind: 'Performance framework', format: 'Three core conditions', station: 'conditions', lenses: ['research', 'operations'] },
-  10: { short: 'T-MCU Nexus', kind: 'Web product', format: 'Live site, 15 pages', station: 'creators', lenses: ['community', 'creators', 'operations', 'product'], role: 'Product owner and builder', line: "Live since September 2026: 15 pages, 53 titles in the timeline and a public theory codex." },
+  10: { short: 'T-MCU Nexus', kind: 'Web product', format: 'Live web app, four languages', station: 'creators', lenses: ['community', 'creators', 'operations', 'product'], role: 'Product owner, built using AI tools', line: "A live MCU watch companion: plan a catch-up, tick off episodes and see where each title streams in India." },
   13: { short: 'Relay', kind: 'Product design · Logistics', format: 'Dispatcher desk and customer tracking, working prototype', station: 'creators', product: 'relay', lenses: ['product', 'operations'], role: 'Product owner, built using AI tools', line: "Triage, own and close failed deliveries, with undo and late events handled. Working prototype, 9 automated tests." },
   12: { short: 'CarePath', kind: 'Product design · Healthcare', format: 'Patient app and scheduling desk, working prototype', station: 'creators', product: 'carepath', lenses: ['product', 'operations'], role: 'Product owner, built using AI tools', line: "Book, change or cancel without losing your slot, with a phone route. Working prototype, 8 automated tests." },
   11: { short: 'Resolve', kind: 'Product design · Fintech', format: 'Mobile app and agent desk, working prototype', station: 'creators', product: 'resolve', lenses: ['product', 'operations'], role: 'Product owner, built using AI tools', line: "From report to decision in one working prototype: 13 edge cases handled, 11 automated tests." },
@@ -181,7 +181,7 @@ export const lensProfiles = {
   },
   product: {
     role: 'Product and UX design, junior',
-    summary: 'I shape digital products from the problem up: T-MCU Nexus, a live fan archive I own and run, and three working prototypes I briefed and built with AI tools: Resolve (banking), CarePath (healthcare) and Relay (logistics). I bring an operations eye for workflows, ownership and edge cases.',
+    summary: 'I shape digital products from the problem up: T-MCU Nexus, a live MCU watch companion I own and run, and three working prototypes I briefed and built with AI tools: Resolve (banking), CarePath (healthcare) and Relay (logistics). I bring an operations eye for workflows, ownership and edge cases.',
     capabilities: ['Problem framing, briefs and requirements', 'Product ownership: scope and priorities', 'AI-assisted prototyping and building', 'Research-led decisions with documented trade-offs', 'Accessibility and edge-case thinking'],
   },
 };
