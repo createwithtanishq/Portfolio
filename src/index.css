@@ -910,7 +910,8 @@
 .project-content .cs-chips span { border: 1px solid var(--line); padding: 6px 14px; border-radius: 999px; font-size: var(--step-small); }
 .project-content .cs-chips span + span::before { content: '→ '; color: var(--accent); }
 .project-content .cs-cols { columns: 2 260px; column-gap: 32px; }
-.project-content .cs-cols li { break-inside: avoid; }
+.project-content .cs-cols li { break-inside: avoid; padding-bottom: 10px; }
+.project-content ul:not([class]) > li + li { margin-top: 10px; }
 .case-head { display: grid; gap: 40px; align-items: center; }
 @media (min-width: 1000px) { .case-head { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); } }
 .case-hero { margin: 0; }
@@ -921,7 +922,7 @@
 .project-content .cs-glance > div { background: var(--surface); padding: 20px; }
 .project-content .cs-glance h3 { font-size: var(--step-small); color: var(--accent); font-weight: 500; }
 .project-content .cs-glance p { margin-top: 8px; }
-.project-content .cs-figure { margin: 0; }
+.project-content .cs-figure { margin-inline: 0; }
 .project-content .cs-figure.cs-wide { width: min(1100px, calc(100vw - 2 * var(--margin))); }
 .project-content .cs-figure img { width: 100%; height: auto; display: block; }
 .project-content .cs-figure figcaption { margin-top: 10px; font-size: var(--step-small); color: var(--muted); }
