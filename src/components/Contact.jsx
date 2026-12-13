@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import TLink from './TLink';
 import can3D from '../lib/can3d';
 import { useLocation } from 'react-router-dom';
 import { EMAIL, LINKEDIN, profile } from '../data/profile';
@@ -114,7 +115,7 @@ const Contact = () => {
           <button type="submit" disabled={status.sending} className="btn mt-6 disabled:opacity-60">
             {status.sending ? 'Sending…' : <>Send message <span className="arrow" aria-hidden="true">→</span></>}
           </button>
-          <p className="small mt-3 contact-privacy">Sent to my inbox through FormSubmit, a form service. I use your details only to reply.</p>
+          <p className="small mt-3 contact-privacy">Sent to my inbox through FormSubmit, a form service. I use your details only to reply. <TLink to="/privacy" className="link">Privacy notice</TLink></p>
         </form>
       </div>
     </section>

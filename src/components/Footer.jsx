@@ -25,6 +25,8 @@ const Footer = () => (
         <TLink className="link link-quiet" to="/#experience">Experience</TLink>
         <TLink className="link link-quiet" to="/#contact">Contact</TLink>
         <TLink className="link link-quiet" to="/#about">About</TLink>
+        <TLink className="link link-quiet" to="/privacy">Privacy</TLink>
+        <TLink className="link link-quiet" to="/terms">Terms</TLink>
         <span><MotionToggle /></span>
         <span><ThemeToggle /></span>
       </div>

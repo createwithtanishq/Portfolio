@@ -103,6 +103,8 @@ export default function staticHeads() {
           if (w.meta?.product) pages.push({ route: `/demo/${w.meta.product}`, title: `${w.meta.short} prototype · Tanishq Aryan`, description: `A clickable prototype: ${w.description.charAt(0).toLowerCase()}${w.description.slice(1)}`, image: og, imageAlt: w.hero?.alt, product: w.meta.product,
             crumbs: [[w.title, url], ['Prototype', `${SITE}/demo/${w.meta.product}`]] });
         }
+        pages.push({ route: '/privacy', title: 'Privacy notice · Tanishq Aryan', description: 'What this site collects (only what you send through the contact form), why, where it goes, and how to ask for it to be deleted.', crumbs: [['Privacy notice', `${SITE}/privacy`]] });
+        pages.push({ route: '/terms', title: 'Terms of use · Tanishq Aryan', description: 'Who runs this site, how its work and samples may be used, and credits for the fonts and code it is built with.', crumbs: [['Terms of use', `${SITE}/terms`]] });
         pages.push({ route: '/resume', title: 'Résumé · Tanishq Aryan', description: 'Esports and creator operations: tournaments, live events and brand campaigns. MA Games Design, Merit.', crumbs: [['Résumé', `${SITE}/resume`]] });
 
         /* A prototype's styles live in its lazy chunk, which only JavaScript loads. Link them in the page itself so a

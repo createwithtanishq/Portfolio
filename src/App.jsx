@@ -4,7 +4,7 @@ import { PrefsProvider } from './lib/prefs';
 import Navbar from './components/Navbar';
 import Home from './components/Home';
 import Footer from './components/Footer';
-import { Demo, ProjectDetails, Resume, SamplePage, ServicesPage } from './routes';
+import { Demo, Legal, ProjectDetails, Resume, SamplePage, ServicesPage } from './routes';
 import NotFound from './components/NotFound';
 
 /*
@@ -57,6 +57,8 @@ function Shell() {
             <Route path="/" element={<Home />} />
             <Route path="/project/:id" element={<ProjectDetails />} />
             <Route path="/resume" element={<Resume />} />
+            <Route path="/privacy" element={<Legal page="privacy" />} />
+            <Route path="/terms" element={<Legal page="terms" />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/services/samples/:id" element={<SamplePage />} />
             <Route path="/demo/:product" element={<Demo />} />
