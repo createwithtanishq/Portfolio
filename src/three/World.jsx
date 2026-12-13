@@ -435,7 +435,7 @@ function Rig({ station, motion, compose }) {
   Measured quality, in tiers that each cost about half the one above: full resolution, then 1x, then give up
   and let the page show the static drawing. Each tier is judged on 45 real frames after a short warm-up.
 */
-function AdaptiveQuality({ onSlow }) {
+function AdaptiveQuality() {
   const setDpr = useThree((s) => s.setDpr);
   const frames = useRef({ n: 0, t: 0, tier: 0, done: false });
   useFrame((_, dt) => {
@@ -446,13 +446,13 @@ function AdaptiveQuality({ onSlow }) {
     if (f.n < 50) return;
     const avg = f.t / 45;
     if (f.tier === 0 && avg > 0.034) { setDpr(1); Object.assign(f, { n: 0, t: 0, tier: 1 }); return; }
-    if (f.tier === 1 && avg > 0.05) { f.done = true; onSlow?.(); return; }
+    if (f.tier === 1) { f.done = true; return; } // resolution only; never swaps the scene out for slowness
     f.done = true;
   });
   return null;
 }
 
-function Scene({ station, motion, colors, compose, shadows, onSlow }) {
+function Scene({ station, motion, colors, compose, shadows }) {
   const get = useThree((s) => s.get);
   const m = useMaterials(colors);
   const floor = useRef(null);
@@ -522,7 +522,7 @@ function Scene({ station, motion, colors, compose, shadows, onSlow }) {
         );
       })}
       <Rig station={station} motion={motion} compose={compose} />
-      {motion && <AdaptiveQuality onSlow={onSlow} />}
+      {motion && <AdaptiveQuality />}
     </>
   );
 }
@@ -542,7 +542,7 @@ export default function World({ station, motion, colors, compose = 'center', sha
       }}
       style={{ position: 'absolute', inset: 0 }}
     >
-      <Scene station={station} motion={motion} colors={colors} compose={compose} shadows={shadows} onSlow={onSlow} />
+      <Scene station={station} motion={motion} colors={colors} compose={compose} shadows={shadows} />
     </Canvas>
   );
 }

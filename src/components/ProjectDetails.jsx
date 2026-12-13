@@ -3,6 +3,8 @@ import { useParams } from 'react-router-dom';
 import { WORK as ordered } from '../data/work';
 import { caseBodies } from '../data/caseBodies';
 import SpatialFrame from './SpatialFrame';
+import StageAct from './StageAct';
+import { stageFor } from '../data/stages';
 import ProductPrototype from '../product/Prototype';
 import TLink from './TLink';
 import OnThisPage from './OnThisPage';
@@ -67,7 +69,8 @@ const ProjectDetails = () => {
           </dl>
         </header>
 
-        {meta.product ? <ProductPrototype product={meta.product} /> : <SpatialFrame station={meta.station} className="case-world" />}
+        <StageAct id={project.id} station={meta.station} short={meta.short} />
+        {meta.product ? <ProductPrototype product={meta.product} /> : !stageFor(project.id) && <SpatialFrame station={meta.station} className="case-world" />}
 
         <div className="page-x">
           {content ? (

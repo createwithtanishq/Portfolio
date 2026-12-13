@@ -1167,3 +1167,42 @@ a.proof-src { color: var(--accent); text-underline-offset: 3px; }
 html:not(.js) .needs-js { display: none !important; }
 @media (max-width: 767px) { html:not(.js) .nav-menu-btn.nojs-only { display: inline-flex !important; } }
 html:not(.js) .pd-bar::after { content: 'This prototype runs with JavaScript. Without it you see its first screen as a still.'; flex-basis: 100%; font-size: var(--step-small); color: var(--muted); }
+
+/* ===== Case-study stages: a lit set per project, pinned while its captions change with the scroll ===== */
+.stage-act { position: relative; height: calc((var(--acts) + 0.7) * 100svh); margin-top: 64px; background: var(--st-floor); color: #f4efe6; isolation: isolate; }
+.stage-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.stage-canvas { position: absolute; inset: 0; }
+.stage-canvas::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 34% 62% at 50% -6%, color-mix(in srgb, var(--st-spot) 50%, transparent), transparent 72%),
+    radial-gradient(ellipse 38% 12% at 50% 86%, color-mix(in srgb, var(--st-spot) 26%, transparent), transparent 75%),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.3) 0 1.4%, rgb(255 255 255 / 0.05) 2.8%, rgb(0 0 0 / 0.3) 4.2%),
+    linear-gradient(var(--st-curtain) 0 72%, var(--st-floor) 72%);
+}
+.stage-canvas canvas { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; }
+.stage-still { position: absolute; left: 50%; top: 22%; width: min(78%, 900px); height: auto; transform: translateX(-50%); color: color-mix(in srgb, var(--st-spot) 80%, #fff); opacity: 0.9; transition: opacity 0.8s ease; }
+.stage-act[data-3d="ready"] .stage-still, .stage-act[data-3d="ready"] .stage-canvas::before { opacity: 0; }
+.stage-pin::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgb(0 0 0 / 0.62), rgb(0 0 0 / 0) 52%), linear-gradient(to right, rgb(0 0 0 / 0.38), rgb(0 0 0 / 0) 58%); }
+.stage-acts { position: absolute; z-index: 1; left: var(--margin); right: var(--margin); bottom: 11svh; margin: 0; padding: 0; list-style: none; }
+.stage-acts li { position: absolute; left: 0; bottom: 0; max-width: min(760px, 100%); opacity: 0; transform: translateY(22px); transition: opacity 0.55s ease, transform 0.55s cubic-bezier(.2,.7,.2,1); }
+.stage-acts li[data-on] { opacity: 1; transform: none; }
+.stage-label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: color-mix(in srgb, var(--st-spot) 70%, #fff); }
+.stage-line { margin: 12px 0 0; font-family: var(--display); font-weight: 800; font-stretch: 112%; font-size: clamp(2.4rem, 6vw, 5.6rem); line-height: 0.94; letter-spacing: -0.035em; text-wrap: balance; color: #fbf7f0; }
+.stage-sub { margin: 16px 0 0; max-width: 46ch; font-size: clamp(1.02rem, 1.5vw, 1.3rem); line-height: 1.45; color: rgb(244 239 230 / 0.86); }
+.stage-steps { position: absolute; z-index: 1; right: var(--margin); bottom: 11svh; display: flex; gap: 8px; }
+.stage-steps span { width: 28px; height: 3px; background: rgb(255 255 255 / 0.22); transition: background 0.4s ease; }
+.stage-steps span[data-on] { background: color-mix(in srgb, var(--st-spot) 85%, #fff); }
+.stage-note { position: relative; z-index: 1; margin: 0; padding: 18px var(--margin) 26px; font-size: var(--step-small, 0.875rem); color: rgb(244 239 230 / 0.78); background: var(--st-floor); }
+/* No JavaScript, or motion reduced: the still and every caption, in order, at their own height. */
+html:not(.js) .stage-act, .stage-act.is-still { height: auto; }
+html:not(.js) .stage-pin, .stage-act.is-still .stage-pin { position: relative; height: auto; min-height: 78svh; }
+html:not(.js) .stage-acts, .stage-act.is-still .stage-acts { position: relative; left: auto; right: auto; bottom: auto; padding: 56svh var(--margin) 56px; }
+html:not(.js) .stage-acts li, .stage-act.is-still .stage-acts li { position: relative; opacity: 1; transform: none; margin-top: 30px; }
+html:not(.js) .stage-steps, .stage-act.is-still .stage-steps { display: none; }
+html:not(.js) .stage-line, .stage-act.is-still .stage-line { font-size: clamp(2rem, 4.4vw, 3.6rem); }
+@media (max-width: 639px) {
+  .stage-acts { bottom: 9svh; }
+  .stage-steps { bottom: auto; top: 22px; }
+  .stage-still { top: 14%; width: 92%; }
+}

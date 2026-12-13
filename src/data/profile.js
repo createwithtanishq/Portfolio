@@ -239,6 +239,7 @@ export const evidence = [
 export const statSources = {
   '200K+': { label: 'Rooter profile, screenshot of 1 Dec 2026', href: '/#proof-zainab' },
   '107': { label: 'CCCU and Students’ Union pages', href: '/project/9#sources' },
-  'Top 10': { label: 'Proof available on request', href: null },
+  /* The iQOO post confirms the 60K+ applications and the top-10 shortlist; it names no one, so the placement itself stays on request. */
+  'Top 10': { label: 'Hunt size: iQOO post, 28 Jul 2023. My place: proof on request', href: 'https://community.iqoo.com/in/thread/25167' },
   '4 yrs': { label: 'Employment record, available on request', href: null },
 };
