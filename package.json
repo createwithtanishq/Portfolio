@@ -17,7 +17,7 @@
     "lucide-react": "^1.84.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "react-router-dom": "^7.14.0",
+    "react-router-dom": "^7.18.7",
     "three": "^0.186.1"
   },
   "devDependencies": {
@@ -32,6 +32,6 @@
     "globals": "^17.4.0",
     "tailwindcss": "^4.2.2",
     "vite": "^8.0.4",
-    "vitest": "^3.2.7"
+    "vitest": "^5.1.2"
   }
 }
