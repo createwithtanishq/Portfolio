@@ -1,6 +1,6 @@
 import React from 'react';
 import { services } from '../data/services';
-import { samplesFor } from '../data/samples';
+import { sampleCount } from '../data/samples-index';
 import TLink from './TLink';
 
 /* The ten services as a two-column index on the home page; each item opens its entry on /services. */
@@ -12,7 +12,7 @@ const Services = () => (
     </p>
     <ul className="svc-list">
       {services.map((s, i) => {
-        const count = samplesFor(s.id).length;
+        const count = sampleCount(s.id);
         return (
           <li key={s.id} className="svc-row" data-reveal style={{ '--i': i % 4 }}>
             <TLink to={`/services#${s.id}`} className="svc-link">

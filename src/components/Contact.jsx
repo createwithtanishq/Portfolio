@@ -3,7 +3,7 @@ import can3D from '../lib/can3d';
 import { useLocation } from 'react-router-dom';
 import { EMAIL, LINKEDIN, profile } from '../data/profile';
 import { services } from '../data/services';
-import { sampleById } from '../data/samples';
+import { sampleTitle } from '../data/samples-index';
 import SpatialFrame from './SpatialFrame';
 
 const ROLE = 'A full-time role';
@@ -23,7 +23,7 @@ const Contact = () => {
     const q = new URLSearchParams(search);
     const svc = services.find((x) => x.id === q.get('service'));
     if (svc) setForm((f) => ({ ...f, topic: svc.title }));
-    setSample(sampleById(q.get('sample') ?? '') ?? null);
+    setSample(sampleTitle(q.get('sample') ?? ''));
   }, [search]);
 
   const [status, setStatus] = useState({ sending: false, ok: false, error: false, text: '' });
@@ -114,6 +114,7 @@ const Contact = () => {
           <button type="submit" disabled={status.sending} className="btn mt-6 disabled:opacity-60">
             {status.sending ? 'Sending…' : <>Send message <span className="arrow" aria-hidden="true">→</span></>}
           </button>
+          <p className="small mt-3 contact-privacy">Sent to my inbox through FormSubmit, a form service. I use your details only to reply.</p>
         </form>
       </div>
     </section>

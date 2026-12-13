@@ -31,6 +31,10 @@ describe('response headers (public/_headers)', () => {
     expect(csp['script-src']).toEqual(["'self'"]);
     expect(all['content-security-policy']).not.toMatch(/unsafe-eval|unsafe-hashes|\*/);
   });
+  it('loads style sheets and <style> elements from this site only (inline style attributes stay allowed for React)', () => {
+    expect(csp['style-src-elem']).toEqual(["'self'"]);
+  });
+
   it('blocks plugins, framing, base-tag and form hijacking', () => {
     expect(csp['object-src']).toEqual(["'none'"]);
     expect(csp['frame-ancestors']).toEqual(["'none'"]);

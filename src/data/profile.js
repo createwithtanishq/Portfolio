@@ -15,7 +15,7 @@ export const profile = {
   availability: 'Seven years in esports · MA Games Design, Merit · Open to roles and projects, in Gurugram or remote',
   open: 'Open to roles in Gurugram or remote, and to freelance projects.',
   status: 'Available now',
-  statusWhere: 'Remote in any time zone · Gurugram from December',
+  statusWhere: 'Based in Gurugram · Remote in any time zone',
   /* Four numbers for the first screen, each one from his CV. */
   stats: [
     { value: '200K+', label: 'Rooter followers of the creator I manage' },
@@ -78,9 +78,9 @@ export const workMeta = {
   9: { short: 'Hackabury 2026', kind: 'Event operations', format: '24-hour game jam, 107 students', station: 'jam', lenses: ['events', 'operations', 'community'], role: 'Vice-president, operations and planning' },
   2: { short: 'Tekken 8 system', kind: 'Tournament design', format: 'Double elimination, 12–16 players', station: 'bracket', lenses: ['events', 'operations', 'community'] },
   4: { short: 'Esports pathways', kind: 'MA dissertation', format: '22 degrees, 12,000 words', station: 'pathways', lenses: ['research'], role: 'Sole author, supervised by Tom Apperley', line: "A study of 22 UK esports degrees: how courses frame careers, compared with how the industry is actually structured." },
-  1: { short: 'Sustainable orgs', kind: 'Organisational model', format: 'Six pillars, India focus', station: 'pillars', lenses: ['research', 'operations'] },
+  1: { seoTitle: 'Sustainable Esports Organisations in India', short: 'Sustainable orgs', kind: 'Organisational model', format: 'Six pillars, India focus', station: 'pillars', lenses: ['research', 'operations'] },
   7: { short: 'Indian ecosystems', kind: 'Comparative study', format: 'Four principles for a new org', station: 'principles', lenses: ['research', 'operations'], line: "Turns comparison into design: an org structure on four principles, from formal coaching to diversified revenue." },
-  3: { short: 'Mental performance', kind: 'Performance framework', format: 'Three core conditions', station: 'conditions', lenses: ['research', 'operations'] },
+  3: { seoTitle: 'Mental Performance Standard for Esports', short: 'Mental performance', kind: 'Performance framework', format: 'Three core conditions', station: 'conditions', lenses: ['research', 'operations'] },
   10: { short: 'T-MCU Nexus', kind: 'Web product', format: 'Live site, 15 pages', station: 'creators', lenses: ['community', 'creators', 'operations', 'product'], role: 'Product owner and builder', line: "Live since September 2026: 15 pages, 53 titles in the timeline and a public theory codex." },
   13: { short: 'Relay', kind: 'Product design · Logistics', format: 'Dispatcher desk and customer tracking, working prototype', station: 'creators', product: 'relay', lenses: ['product', 'operations'], role: 'Product owner, built using AI tools', line: "Triage, own and close failed deliveries, with undo and late events handled. Working prototype, 19 automated tests." },
   12: { short: 'CarePath', kind: 'Product design · Healthcare', format: 'Patient app and scheduling desk, working prototype', station: 'creators', product: 'carepath', lenses: ['product', 'operations'], role: 'Product owner, built using AI tools', line: "Book, change or cancel without losing your slot, with a phone route. Working prototype, 15 automated tests." },
