@@ -5,6 +5,7 @@ import Navbar from './components/Navbar';
 import Home from './components/Home';
 import Footer from './components/Footer';
 import { Demo, ProjectDetails, Resume, SamplePage, ServicesPage } from './routes';
+import NotFound from './components/NotFound';
 
 /*
   Reveals each [data-reveal] element once as it enters. A safety sweep after scrolling stops also
@@ -59,7 +60,7 @@ function Shell() {
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/services/samples/:id" element={<SamplePage />} />
             <Route path="/demo/:product" element={<Demo />} />
-            <Route path="*" element={<ProjectDetails />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </div>

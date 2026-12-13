@@ -35,13 +35,13 @@ const Resume = () => {
           <span className="muted"> · </span>
           <span>tanishqaryan.netlify.app</span>
         </p>
-        <div className="resume-lens no-print" role="group" aria-label="Tailor this résumé for a kind of role">
+        <div className="resume-lens no-print needs-js" role="group" aria-label="Tailor this résumé for a kind of role">
           <span className="small muted">Tailor for</span>
           {lenses.map((l) => (
             <button key={l.id} type="button" className="chip" aria-pressed={lens === l.id} onClick={() => setLens(l.id)}>{l.label}</button>
           ))}
         </div>
-        <button type="button" className="btn no-print mt-6" onClick={() => window.print()}>Print or save as PDF</button>
+        <button type="button" className="btn no-print mt-6 needs-js" onClick={() => window.print()}>Print or save as PDF</button>
       </header>
 
       <section aria-labelledby="r-summary">

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import TLink from './TLink';
 import MotionToggle from './MotionToggle';
+import ThemeToggle from './ThemeToggle';
 
 const links = [
   { label: 'Work', to: '/#work' },
@@ -48,10 +49,11 @@ const Navbar = () => {
             ))}
           </ul>
           <TLink to="/resume" className="link link-quiet md:hidden">Résumé</TLink>
+          <a href="#site-links" className="link link-quiet nav-menu-btn nojs-only md:hidden">Menu</a>
           <button
             ref={button}
             type="button"
-            className="link link-quiet nav-menu-btn md:hidden"
+            className="link link-quiet nav-menu-btn needs-js md:hidden"
             aria-expanded={open}
             aria-controls="nav-menu"
             onClick={() => setOpenAt(open ? null : here)}
@@ -67,8 +69,10 @@ const Navbar = () => {
               ))}
             </ul>
             <MotionToggle />
+            <ThemeToggle />
           </div>
-          <span className="hidden md:inline-flex"><MotionToggle /></span>
+          <span className="hidden lg:inline-flex"><ThemeToggle /></span>
+          <span className="hidden lg:inline-flex"><MotionToggle /></span>
           <TLink to="/#contact" className="btn btn-small">Contact</TLink>
         </div>
       </nav>

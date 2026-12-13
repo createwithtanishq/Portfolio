@@ -14,7 +14,7 @@ export default function Stage({ name, note, panes, view, setView, scenarios, onR
           <p className="pd-bar-name">{name} <span>· working prototype</span></p>
           <p className="pd-bar-note">{note}</p>
         </div>
-        <div className="pd-bar-tools">
+        <div className="pd-bar-tools needs-js">
           {scenarios && (
             <details className="pd-edge">
               <summary>Try an edge case</summary>
@@ -27,7 +27,7 @@ export default function Stage({ name, note, panes, view, setView, scenarios, onR
           <button type="button" className="pd-tool" onClick={onRestart}>Restart</button>
         </div>
       </div>
-      <div className="pd-switch" role="group" aria-label="Choose a view">
+      <div className="pd-switch needs-js" role="group" aria-label="Choose a view">
         {panes.map((p) => (
           <button key={p.id} type="button" aria-pressed={view === p.id} onClick={() => setView(p.id)}>
             {p.label}

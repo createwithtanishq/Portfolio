@@ -1,90 +1,52 @@
-import React, { useState } from 'react';
-import can3D from '../lib/can3d';
-import { heroReel, lenses, profile } from '../data/profile';
-import { usePrefs } from '../lib/prefs-context';
-import SpatialFrame from './SpatialFrame';
+import React from 'react';
+import { profile, statSources } from '../data/profile';
+import Drawing from './Drawing';
 import TLink from './TLink';
 
 /*
-  The name holds while the world changes beneath it. The chapter buttons move the camera between
-  four stations in place, so the hero never holds up the scroll on the way to the work.
+  Sheet 01. Who (the name), what (the lead), why look further (four numbers, each with its source),
+  and three ways in (the strongest case study, the résumé, an email). The drawing beside it is the
+  practice in one picture; every beam is a link. No WebGL here, so the first screen is fast everywhere.
 */
-const Hero = () => {
-  const { reduced, setLens } = usePrefs();
-  const [step, setStep] = useState(0);
-  const [flat] = useState(() => !can3D());
-  const go = setStep;
-
-  const cur = heroReel[step];
-
-  return (
-    <section className="hero" aria-labelledby="hero-title">
-      <div className={`hero-stage${flat ? ' is-flat' : ''}`}>
-        <div className="hero-world" data-open>
-          <SpatialFrame station={cur.station} compose="hero" className="absolute inset-0" />
-        </div>
-
-        <div className="hero-copy">
-          <div className="hero-main">
-            <p className="hero-status small" data-load style={{ '--d': '200ms' }}>
-              <span className="hero-dot" aria-hidden="true" />
-              <span>{profile.status}</span>
-              <span className="muted">{profile.statusWhere}</span>
-            </p>
-            <h1 id="hero-title" className="hero-name display">
-              <span className="line"><span data-line>{profile.name}</span></span>
-            </h1>
-            <p className="hero-lead lead" data-load style={{ '--d': '340ms' }}>{profile.lead}</p>
-            <div className="hero-actions" data-load style={{ '--d': '460ms' }}>
-              <a className="btn" href={profile.mailto}>Email me <span className="arrow" aria-hidden="true">→</span></a>
-              <TLink to="/resume" className="link">Read the résumé</TLink>
-            </div>
-            <div className="hero-lens" data-load style={{ '--d': '520ms' }} role="group" aria-label="What are you hiring for?">
-              <span className="small muted">Hiring for</span>
-              {lenses.filter((l) => l.id !== 'all').map((l) => (
-                <a
-                  key={l.id}
-                  className="chip"
-                  href={`/?for=${l.id}#work`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setLens(l.id);
-                    document.getElementById('work')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-                  }}
-                >
-                  {l.label}
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <ul className="hero-stats" aria-label="In numbers" data-load style={{ '--d': '520ms' }}>
-            {profile.stats.map((s) => (
-              <li key={s.value}>
-                <strong className="hero-stat-v">{s.value}</strong>
-                <span className="hero-stat-l">{s.label}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="hero-reel" data-load style={{ '--d': '600ms' }}>
-            <p className="hero-caption small" aria-live="polite">
-              <span key={step} className="swap-in inline-block">
-                {cur.caption}
-              </span>
-            </p>
-            <ul className="hero-steps" aria-label="Chapters">
-              {heroReel.map((r, i) => (
-                <li key={r.station}>
-                  <button type="button" className="hero-step" aria-current={i === step} onClick={() => go(i)}>{r.title}</button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+const Hero = () => (
+  <section className="hero-a page-x" aria-labelledby="hero-title">
+    <div className="hero-a-copy">
+      <p className="sheet-label" data-load style={{ '--d': '80ms' }}>
+        <span>Sheet 01 · Index</span>
+        <span className="hero-a-status"><span className="hero-dot" aria-hidden="true" />{profile.status}<span className="muted"> · {profile.statusWhere}</span></span>
+      </p>
+      <h1 id="hero-title" className="hero-a-name">{profile.name}</h1>
+      <p className="hero-a-claim" data-load style={{ '--d': '220ms' }}>Systems that work.</p>
+      <p className="hero-a-lead" data-load style={{ '--d': '340ms' }}>
+        I design and run the systems behind live events, creator campaigns and digital products: a 24-hour game jam
+        for 107 students, tournament systems, and working prototypes for banking, healthcare and logistics.
+      </p>
+      <div className="hero-a-actions" data-load style={{ '--d': '420ms' }}>
+        <TLink to="/project/9" className="btn">Start with Hackabury 2026 <span className="arrow" aria-hidden="true">→</span></TLink>
+        <TLink to="/resume" className="link">Résumé</TLink>
+        <a className="link" href={profile.mailto}>Email</a>
       </div>
-    </section>
-  );
-};
+      <dl className="hero-a-proof" data-load style={{ '--d': '500ms' }}>
+        {profile.stats.map((s) => {
+          const src = statSources[s.value];
+          return (
+            <div key={s.value} className="proof-cell">
+              <dt className="proof-value">{s.value}</dt>
+              <dd className="proof-label">
+                {s.label}
+                {src && (src.href
+                  ? <a className="proof-src" href={src.href}>Source: {src.label}</a>
+                  : <span className="proof-src">{src.label}</span>)}
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+    </div>
+    <div className="hero-a-drawing" data-load style={{ '--d': '160ms' }}>
+      <Drawing />
+    </div>
+  </section>
+);
 
 export default Hero;

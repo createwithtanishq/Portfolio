@@ -73,7 +73,7 @@ export const portfolioData = {
       "displayOrder": 2.8,
       "title": "Relay: Handling Delivery Exceptions",
       "description": "A product design project for a fictional regional courier. Dispatchers work a queue of failed, late and damaged deliveries on a dense desktop workspace, and customers see only what helps them on the tracking page.",
-      "impact": "A working prototype of the exception queue, from triage to closing, with ownership, required reasons, undo and late-arriving events handled. 9 automated tests cover the rules. Not yet tested with real dispatchers.",
+      "impact": "A working prototype of the exception queue, from triage to closing, with ownership, required reasons, undo and late-arriving events handled. 19 automated tests cover the rules. Not yet tested with real dispatchers.",
       "category": "Product Design",
       "contribution": "I chose the problem, wrote the brief and set the standards: the dispatcher and customer journeys, the scope, the visual direction and the rule that customers never see internal notes. I built it with AI tools.",
       "hero": {
@@ -88,7 +88,7 @@ export const portfolioData = {
       "displayOrder": 2.7,
       "title": "CarePath: Booking an Outpatient Appointment",
       "description": "A product design project for a fictional clinic network. Patients book, change or cancel an appointment after a referral, without losing their place, and staff see the same slots on a scheduling desk.",
-      "impact": "A working prototype of booking, changing and cancelling, with a phone route for people who can't or won't book online. 8 automated tests cover the booking rules. Not yet tested with real users.",
+      "impact": "A working prototype of booking, changing and cancelling, with a phone route for people who can't or won't book online. 15 automated tests cover the booking rules. Not yet tested with real users.",
       "category": "Product Design",
       "contribution": "I chose the problem, wrote the brief and set the standards: the patient and staff journeys, the scope, the visual direction and the rule that no clinical advice appears anywhere. I built it with AI tools.",
       "hero": {
@@ -103,7 +103,7 @@ export const portfolioData = {
       "displayOrder": 2.6,
       "title": "Resolve: Card Dispute Reporting",
       "description": "A product design project for a fictional Indian bank. Customers report a problem with a card payment from the payment itself, and agents work each case on a desk built for decisions, not dashboards.",
-      "impact": "A working prototype of the whole loop, from report to decision, with 13 failure and edge cases handled and the case rules covered by 11 automated tests. Not yet tested with real users.",
+      "impact": "A working prototype of the whole loop, from report to decision, with 13 failure and edge cases handled and the case rules covered by 16 automated tests. Not yet tested with real users.",
       "category": "Product Design",
       "contribution": "I chose the problem, wrote the brief and set the standards: the workflow, the scope, the visual direction and the honesty rules. I built it with AI tools.",
       "hero": {

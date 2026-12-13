@@ -59,7 +59,7 @@ export const caseBodies = {
             <p>Sponsorship-heavy models lack revenue predictability, which limits long-term investment planning and creates short strategic horizons (Nyström et al., 2022; de Moor et al., 2023). Publisher dominance restricts planning by placing control over key competitive structures outside organisational influence (Novák et al., 2025). Community identity plays a stabilising role by strengthening long-term audience engagement (Kim, 2025). Emerging markets require adaptive strategies due to resource constraints and infrastructure gaps (Allal-Chérif et al., 2024). Governance functions as a coordinating mechanism that aligns decision-making, resource allocation, and long-term strategy — weak governance reduces organisational efficiency and limits scalability.</p>
             <p>These structural weaknesses do not operate independently, but reinforce each other, increasing overall organisational vulnerability. The table below summarises the key structural pressures identified.</p>
 
-            <div class="overflow-x-auto my-8" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens">
+            <div class="overflow-x-auto my-8" tabindex="0" role="region" aria-label="Findings table: structural factors (scrolls sideways on small screens)">
               <table class="w-full border-2 border-[#0D0D0D] border-collapse text-sm">
                 <thead>
                   <tr class="bg-[#0D0D0D] text-[#F4EFE6]">
@@ -124,7 +124,7 @@ export const caseBodies = {
             </ul>
             <p>This suggests organisations should prioritise structural stability before expansion, particularly in emerging ecosystems.</p>
 
-            <div class="overflow-x-auto my-8" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens">
+            <div class="overflow-x-auto my-8" tabindex="0" role="region" aria-label="Conceptual model table: the six pillars (scrolls sideways on small screens)">
               <table class="w-full border-2 border-[#0D0D0D] border-collapse text-sm">
                 <thead>
                   <tr class="bg-[#F0E040]">
@@ -889,7 +889,7 @@ export const caseBodies = {
             <div><h3>Problem</h3><p>Exceptions pile up in one undifferentiated list, nobody is sure who owns which, and customers get either silence or internal jargon.</p></div>
             <div><h3>What I made</h3><p>A dispatcher desk to triage, own and act on each exception, and a customer tracking page that reads from the same records.</p></div>
             <div><h3>Key decisions</h3><p>Severity is a visible rule, not a score. One owner at a time. Show the customer's message before it is sent. Undo instead of "are you sure?"</p></div>
-            <div><h3>Result</h3><p>A working prototype with 9 automated tests on the exception rules. Not yet tested with dispatchers.</p></div>
+            <div><h3>Result</h3><p>A working prototype with 19 automated tests on the exception rules. Not yet tested with dispatchers.</p></div>
           </section>
 
           <section class="space-y-5">
@@ -967,7 +967,7 @@ export const caseBodies = {
           <section class="space-y-5">
             <h2 class="project-heading">Evaluation so far</h2>
             <ul>
-              <li>9 automated tests on the exception rules: severity, counts, ownership, required reasons, undo, read-only resolved exceptions, event ordering and the customer view. All pass.</li>
+              <li>19 automated tests on the exception rules: severity, counts, ownership, required reasons, undo, read-only resolved exceptions, event ordering and the customer view, plus regression tests added after a rules review in December 2026 (duplicate and late events, undo as a logged correction, owner checks, day labels and reschedule deadlines). All pass.</li>
               <li>12 scripted browser checks at desktop and phone widths: triage counts and filters, sorting, search, ownership, required reasons, undo, rescheduling, closing, a failed save, keyboard-only use and a late scan. All pass, with no console errors.</li>
               <li>An automated accessibility scan (axe-core, WCAG 2.2 A and AA rules) of the prototype and this page at desktop and phone widths found no issues. Automated checks catch only part of what matters, so this is not a full audit.</li>
               <li>Not done yet: usability testing with dispatchers and customers, including keyboard-only and screen reader users.</li>
@@ -988,7 +988,7 @@ export const caseBodies = {
             <div><h3>Problem</h3><p>After a referral, people don't know what happens next, struggle to find a time that works, and lose their slot when plans change.</p></div>
             <div><h3>What I made</h3><p>A patient app to book, change or cancel, and a scheduling desk that shows the same slots, so nothing is ever double-booked.</p></div>
             <div><h3>Key decisions</h3><p>List and calendar views of the same times. Keep the old time until a new one is confirmed. Always offer a phone route.</p></div>
-            <div><h3>Result</h3><p>A working prototype with 8 automated tests on the booking rules. Not yet tested with users.</p></div>
+            <div><h3>Result</h3><p>A working prototype with 15 automated tests on the booking rules. Not yet tested with users.</p></div>
           </section>
 
           <section class="space-y-5">
@@ -1060,7 +1060,7 @@ export const caseBodies = {
           <section class="space-y-5">
             <h2 class="project-heading">Evaluation so far</h2>
             <ul>
-              <li>8 automated tests on the booking rules: no double booking, changes that free the old time, cancellation and rebooking, call backs and the nearest-time suggestions. All pass.</li>
+              <li>15 automated tests on the booking rules: no double booking, changes that free the old time, cancellation and rebooking, call backs and the nearest-time suggestions, plus regression tests added after a rules review in December 2026 (patients act only on their own referrals, book-by deadlines, valid needs, slots freed only by their holder). All pass.</li>
               <li>7 scripted browser checks at desktop and phone widths: booking, the "time gets taken" recovery, changing, cancelling, the phone route, staff booking and the phone layout. All pass, with no console errors.</li>
               <li>An automated accessibility scan (axe-core, WCAG 2.2 A and AA rules) of the prototype and this page at desktop and phone widths found no issues. Automated checks catch only part of what matters, so this is not a full audit.</li>
               <li>Not done yet: usability testing with patients and staff, including people who use screen readers or need large text.</li>
@@ -1080,7 +1080,7 @@ export const caseBodies = {
             <div><h3>Problem</h3><p>People can't tell what kind of problem a wrong card payment is, where to report it, or what happens next.</p></div>
             <div><h3>What I made</h3><p>A phone app to report it from the payment, and an agent desk to review it, ask for evidence and decide, sharing one set of rules.</p></div>
             <div><h3>Key decisions</h3><p>Start from the payment. Protect the card first when it's fraud. Show the next step, never a promised date.</p></div>
-            <div><h3>Result</h3><p>A working prototype with 13 failure cases handled and 11 automated tests. Not yet tested with users.</p></div>
+            <div><h3>Result</h3><p>A working prototype with 13 failure cases handled and 16 automated tests. Not yet tested with users.</p></div>
           </section>
 
           <section class="space-y-5">
@@ -1182,7 +1182,7 @@ export const caseBodies = {
           <section class="space-y-5">
             <h2 class="project-heading">Evaluation so far</h2>
             <ul>
-              <li>11 automated tests on the case rules: status changes, permissions, duplicate prevention, file checks and refund amounts. All pass.</li>
+              <li>16 automated tests on the case rules: status changes, permissions, duplicate prevention, file checks and refund amounts, plus regression tests added after a rules review in December 2026 (only known outcomes and agents, refunds within the payment, duplicates must match a real second payment). All pass.</li>
               <li>13 scripted browser checks in Chrome at desktop and phone widths: report a double charge, pick it up as an agent, ask for a receipt, reject two wrong files, upload the right one and record a decision, plus the edge cases. All pass, with no console errors.</li>
               <li>An automated accessibility scan (axe-core, WCAG 2.2 A and AA rules) of the prototype and this page at desktop and phone widths found no issues. Automated checks catch only part of what matters, so this is not a full audit.</li>
               <li>The main reporting flow completed with the keyboard alone. Focus moves to each screen's title, with a visible focus ring.</li>

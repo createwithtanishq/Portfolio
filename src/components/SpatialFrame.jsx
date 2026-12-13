@@ -1,7 +1,7 @@
 import React, { Component, Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { usePrefs } from '../lib/prefs-context';
-
 import can3D from '../lib/can3d';
+import StationArt from './StationArt';
 
 const World = lazy(() => import('../three/World.jsx'));
 
@@ -11,54 +11,65 @@ const mix = (a, b, t) => {
   return `#${[0, 2, 4].map((i) => Math.round(parseInt(pa.slice(i, i + 2), 16) * t + parseInt(pb.slice(i, i + 2), 16) * (1 - t)).toString(16).padStart(2, '0')).join('')}`;
 };
 
-/* The world takes its three colours from the page tokens. */
+/* The world takes its colours from the page tokens, so it follows the light or dark theme. */
+const hex = (v, fallback) => (/^#[0-9a-f]{6}$/i.test(v) ? v : fallback);
 const readColors = () => {
-  if (typeof document === 'undefined') return { bg: '#0d0c0b', ink: '#ece7df', accent: '#c8a46a', floor: '#0d0c0b', dim: '#0d0c0b' };
+  if (typeof document === 'undefined') return null;
   const s = getComputedStyle(document.documentElement);
-  const onyx = s.getPropertyValue('--onyx').trim() || '#0d0c0b';
-  const ivory = s.getPropertyValue('--ivory').trim() || '#ece7df';
-  const champagne = s.getPropertyValue('--champagne').trim() || '#c8a46a';
-  return { bg: onyx, ink: ivory, accent: champagne, floor: mix(ivory, onyx, 0.035), dim: mix(ivory, onyx, 0.24) };
+  const bg = hex(s.getPropertyValue('--bg').trim(), '#ece7dc');
+  const ink = hex(s.getPropertyValue('--ink').trim(), '#1b2d29');
+  const accent = hex(s.getPropertyValue('--signal-fill').trim(), '#b4552f');
+  return { bg, ink, accent, floor: mix(ink, bg, 0.035), dim: mix(ink, bg, 0.24) };
 };
 
-/* If WebGL fails or the 3D chunk can't load, the frame keeps its flat ground and the page carries on. */
+/* Any error in the 3D chunk or WebGL hands control back to the drawing. */
 class Guard extends Component {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
-  componentDidCatch() { /* the flat frame stays in place */ }
+  componentDidCatch() { this.props.onFail?.(); }
   render() { return this.state.failed ? null : this.props.children; }
 }
 
 /*
-  A window into the 3D world. The canvas mounts only while the frame is near the viewport,
-  so the page holds at most one or two WebGL contexts at a time.
+  Progressive enhancement, in three layers:
+  1. a line drawing of the station, always present (prerendered, no JavaScript or WebGL needed);
+  2. on devices that pass a capability check, the 3D world loads near the viewport and fades in over it;
+  3. the world measures its own frame times, lowers its resolution when slow, and if it stays slow, fails
+     or loses its WebGL context, it is removed and the drawing remains. Nothing ever leaves an empty box.
 */
 export default function SpatialFrame({ station, className = '', compose = 'center' }) {
   const ref = useRef(null);
   const { reduced } = usePrefs();
   const [near, setNear] = useState(false);
   const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+  /* Read once at first render; on the build server these come back as "no 3D", so the drawing is prerendered. */
   const [colors] = useState(readColors);
-  const canRender = can3D();
+  const [canRender] = useState(can3D);
   const [shadows] = useState(() => typeof window !== 'undefined' && window.matchMedia('(pointer: fine) and (min-width: 900px)').matches);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || !canRender) return undefined;
+    if (!el || !canRender || failed) return undefined;
     const io = new IntersectionObserver(([entry]) => {
       setNear(entry.isIntersecting);
       if (!entry.isIntersecting) setReady(false);
     }, { rootMargin: '300px 0px' });
     io.observe(el);
     return () => io.disconnect();
-  }, [canRender]);
+  }, [canRender, failed]);
+
+  const fail = () => { setFailed(true); setReady(false); };
+  const live = near && canRender && !failed && colors;
 
   return (
-    <div ref={ref} className={className} data-world-ready={ready ? 'true' : 'false'} aria-hidden="true">
-      {near && canRender && (
-        <Guard>
+    <div ref={ref} className={`spatial ${className}`} data-world-ready={ready ? 'true' : 'false'} data-world-failed={failed ? 'true' : undefined} aria-hidden="true">
+      <StationArt station={station} className="spatial-art" />
+      {live && (
+        <Guard onFail={fail}>
           <Suspense fallback={null}>
-            <World station={station} motion={!reduced} colors={colors} compose={compose} shadows={shadows} onReady={() => setReady(true)} />
+            <World station={station} motion={!reduced} colors={colors} compose={compose} shadows={shadows}
+              onReady={() => setReady(true)} onSlow={fail} />
           </Suspense>
         </Guard>
       )}

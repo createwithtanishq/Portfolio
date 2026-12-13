@@ -1,1 +1,2 @@
-/*    /index.html   200
+# Every page is prerendered to its own file, so there is no catch-all rewrite.
+# Addresses with no file get 404.html with a real 404 status (no soft 404s).

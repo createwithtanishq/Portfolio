@@ -82,9 +82,9 @@ export const workMeta = {
   7: { short: 'Indian ecosystems', kind: 'Comparative study', format: 'Four principles for a new org', station: 'principles', lenses: ['research', 'operations'], line: "Turns comparison into design: an org structure on four principles, from formal coaching to diversified revenue." },
   3: { short: 'Mental performance', kind: 'Performance framework', format: 'Three core conditions', station: 'conditions', lenses: ['research', 'operations'] },
   10: { short: 'T-MCU Nexus', kind: 'Web product', format: 'Live site, 15 pages', station: 'creators', lenses: ['community', 'creators', 'operations', 'product'], role: 'Product owner and builder', line: "Live since September 2026: 15 pages, 53 titles in the timeline and a public theory codex." },
-  13: { short: 'Relay', kind: 'Product design · Logistics', format: 'Dispatcher desk and customer tracking, working prototype', station: 'creators', product: 'relay', lenses: ['product', 'operations'], role: 'Product owner, built using AI tools', line: "Triage, own and close failed deliveries, with undo and late events handled. Working prototype, 9 automated tests." },
-  12: { short: 'CarePath', kind: 'Product design · Healthcare', format: 'Patient app and scheduling desk, working prototype', station: 'creators', product: 'carepath', lenses: ['product', 'operations'], role: 'Product owner, built using AI tools', line: "Book, change or cancel without losing your slot, with a phone route. Working prototype, 8 automated tests." },
-  11: { short: 'Resolve', kind: 'Product design · Fintech', format: 'Mobile app and agent desk, working prototype', station: 'creators', product: 'resolve', lenses: ['product', 'operations'], role: 'Product owner, built using AI tools', line: "From report to decision in one working prototype: 13 edge cases handled, 11 automated tests." },
+  13: { short: 'Relay', kind: 'Product design · Logistics', format: 'Dispatcher desk and customer tracking, working prototype', station: 'creators', product: 'relay', lenses: ['product', 'operations'], role: 'Product owner, built using AI tools', line: "Triage, own and close failed deliveries, with undo and late events handled. Working prototype, 19 automated tests." },
+  12: { short: 'CarePath', kind: 'Product design · Healthcare', format: 'Patient app and scheduling desk, working prototype', station: 'creators', product: 'carepath', lenses: ['product', 'operations'], role: 'Product owner, built using AI tools', line: "Book, change or cancel without losing your slot, with a phone route. Working prototype, 15 automated tests." },
+  11: { short: 'Resolve', kind: 'Product design · Fintech', format: 'Mobile app and agent desk, working prototype', station: 'creators', product: 'resolve', lenses: ['product', 'operations'], role: 'Product owner, built using AI tools', line: "From report to decision in one working prototype: 13 edge cases handled, 16 automated tests." },
   6: { short: 'FLANT', kind: 'Game concept', format: 'Co-op sci-fi survival', station: 'flant', lenses: ['research'], role: 'Planning and collaborative documentation' },
 };
 
@@ -231,3 +231,14 @@ export const evidence = [
     alt: 'Screenshot of my signed-in Amber profile on amberstudent.com: a card reading Amber Student Profile, with the name Partner Admin and the email createwithtanishq@gmail.com.',
   },
 ];
+
+/*
+  The evidence rule: every headline number names where it can be checked. Two have no public page yet;
+  they say so instead of pointing somewhere vague.
+*/
+export const statSources = {
+  '200K+': { label: 'Rooter profile, screenshot of 1 Dec 2026', href: '/#proof-zainab' },
+  '107': { label: 'CCCU and Students’ Union pages', href: '/project/9#sources' },
+  'Top 10': { label: 'Proof available on request', href: null },
+  '4 yrs': { label: 'Employment record, available on request', href: null },
+};

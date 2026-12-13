@@ -12,6 +12,10 @@ The public site recruiters and clients see. Keep it truthful and keep private ma
 React 19, Vite 8, Tailwind 4, React Three Fiber. `npm run dev`, `npm run build`, `npm run lint`, `npm test`.
 
 ## Where things live
-- Case-study content: `src/data/portfolioData.js`; labels, filters and 3D stations: `workMeta` in `src/data/profile.js`.
-- Product concepts: `src/product/<name>/` with `model.js` (rules, tested), the UI component and its CSS. Tokens in the CSS match the Figma variables by name.
-- `scripts/static-heads.js` writes per-route HTML heads at build time.
+- Case-study summaries: `src/data/portfolioData.js`; full case-study bodies (HTML): `src/data/caseBodies.js`, loaded only on case-study pages. Labels, filters and 3D stations: `workMeta` in `src/data/profile.js`; headline-number sources: `statSources` there.
+- Drawing 01 and project glyphs: `src/components/Drawing.jsx`, with the disciplines each case study rests on in `src/data/practice.js`.
+- Product concepts: `src/product/<name>/` with `model.js` (rules, tested, plus `model.regression.test.js`), the UI component and its CSS. Tokens in the CSS match the Figma variables by name.
+- Routes are code-split in `src/routes.js`; `src/entry-server.jsx` renders a route to HTML for the build.
+- `scripts/static-heads.js` prerenders every route into its own HTML file with its own head (and links a prototype's CSS), writes `404.html`, the sitemap and robots.txt. It fails the build if a page would carry an inline script or hidden suspended content.
+- `scripts/css-integrity.js` fails the build if any class in `src/index.css` is missing from the shipped CSS.
+- `src/security/security.test.js` pins the CSP and security headers in `public/_headers`. There is no catch-all rewrite in `public/_redirects`: unknown addresses get `404.html` with a 404 status.

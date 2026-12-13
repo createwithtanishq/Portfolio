@@ -2,6 +2,7 @@ import React from 'react';
 import { socials } from '../data/profile';
 import TLink from './TLink';
 import MotionToggle from './MotionToggle';
+import ThemeToggle from './ThemeToggle';
 
 /* The name returns at full width, then the ways to reach Tanishq. */
 const Footer = () => (
@@ -17,7 +18,7 @@ const Footer = () => (
           </li>
         ))}
       </ul>
-      <div className="footer-cols">
+      <div className="footer-cols" id="site-links">
         <TLink className="link link-quiet" to="/services">Services</TLink>
         <TLink className="link link-quiet" to="/#work">Work</TLink>
         <TLink className="link link-quiet" to="/resume">Résumé</TLink>
@@ -25,6 +26,7 @@ const Footer = () => (
         <TLink className="link link-quiet" to="/#contact">Contact</TLink>
         <TLink className="link link-quiet" to="/#about">About</TLink>
         <span><MotionToggle /></span>
+        <span><ThemeToggle /></span>
       </div>
     </div>
     <div className="footer-legal">

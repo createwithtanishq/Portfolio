@@ -431,23 +431,28 @@ function Rig({ station, motion, compose }) {
 }
 
 /* Drops the pixel ratio on devices that can't hold a smooth frame rate. */
-function AdaptiveQuality() {
+/*
+  Measured quality, in tiers that each cost about half the one above: full resolution, then 1x, then give up
+  and let the page show the static drawing. Each tier is judged on 45 real frames after a short warm-up.
+*/
+function AdaptiveQuality({ onSlow }) {
   const setDpr = useThree((s) => s.setDpr);
-  const frames = useRef({ n: 0, t: 0, done: false });
+  const frames = useRef({ n: 0, t: 0, tier: 0, done: false });
   useFrame((_, dt) => {
     const f = frames.current;
     if (f.done) return;
     f.n += 1;
     if (f.n > 5) f.t += dt;
-    if (f.n === 50) {
-      f.done = true;
-      if (f.t / 45 > 0.034) setDpr(1);
-    }
+    if (f.n < 50) return;
+    const avg = f.t / 45;
+    if (f.tier === 0 && avg > 0.034) { setDpr(1); Object.assign(f, { n: 0, t: 0, tier: 1 }); return; }
+    if (f.tier === 1 && avg > 0.05) { f.done = true; onSlow?.(); return; }
+    f.done = true;
   });
   return null;
 }
 
-function Scene({ station, motion, colors, compose, shadows }) {
+function Scene({ station, motion, colors, compose, shadows, onSlow }) {
   const get = useThree((s) => s.get);
   const m = useMaterials(colors);
   const floor = useRef(null);
@@ -517,23 +522,27 @@ function Scene({ station, motion, colors, compose, shadows }) {
         );
       })}
       <Rig station={station} motion={motion} compose={compose} />
-      {motion && <AdaptiveQuality />}
+      {motion && <AdaptiveQuality onSlow={onSlow} />}
     </>
   );
 }
 
-export default function World({ station, motion, colors, compose = 'center', shadows = false, onReady }) {
+export default function World({ station, motion, colors, compose = 'center', shadows = false, onReady, onSlow }) {
   return (
     <Canvas
-      shadows={shadows ? 'soft' : false}
+      shadows={shadows ? 'percentage' : false}
       dpr={[1, 1.6]}
       frameloop={motion ? 'always' : 'demand'}
       camera={{ fov: 36, near: 0.1, far: 120, position: [0, 8, 10] }}
       gl={{ antialias: true, powerPreference: 'high-performance', alpha: false }}
-      onCreated={() => onReady?.()}
+      onCreated={({ gl }) => {
+        /* A lost WebGL context (driver reset, memory pressure) returns the frame to its drawing. */
+        gl.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); onSlow?.(); }, { once: true });
+        onReady?.();
+      }}
       style={{ position: 'absolute', inset: 0 }}
     >
-      <Scene station={station} motion={motion} colors={colors} compose={compose} shadows={shadows} />
+      <Scene station={station} motion={motion} colors={colors} compose={compose} shadows={shadows} onSlow={onSlow} />
     </Canvas>
   );
 }

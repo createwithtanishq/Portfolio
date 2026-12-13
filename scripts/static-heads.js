@@ -13,7 +13,11 @@ export const SITE = 'https://tanishqaryan.netlify.app';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-function headFor(html, { url, title, description, image, imageAlt, jsonld }) {
+/* Search results cut descriptions at about 160 characters; cut at a word instead of mid-word. Visible copy is untouched. */
+const clip = (s, n = 158) => (s.length <= n ? s : `${s.slice(0, s.lastIndexOf(' ', n - 1)).replace(/[,;:.\s]+$/, '')}…`);
+
+function headFor(html, { url, title, description: full, image, imageAlt, jsonld }) {
+  const description = clip(full);
   let out = html
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(description)}$2`)
@@ -49,6 +53,9 @@ export default function staticHeads() {
         const withBody = async (doc, route) => {
           const body = await render(route);
           if (!body.trim()) throw new Error(`Prerender produced no markup for ${route}`);
+          /* Security gate: prerendered markup must never carry inline script; the CSP allows scripts from this site only. */
+          if (/<script\b/i.test(body)) throw new Error(`Prerender of ${route} contains an inline <script>; refusing to ship it`);
+          if (/<div hidden id="S:/.test(body)) throw new Error(`Prerender of ${route} left a suspended boundary; content would be hidden without JavaScript`);
           return doc.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
         };
         const pages = [];
@@ -75,17 +82,38 @@ export default function staticHeads() {
         }
         for (const w of WORK) {
           const og = fs.existsSync(path.join(outDir, 'og', `project-${w.id}.jpg`)) ? `${SITE}/og/project-${w.id}.jpg` : undefined;
-          pages.push({ route: `/project/${w.id}`, title: `${w.title} · Tanishq Aryan`, description: w.description ?? `Case study: ${w.title}.`, image: og, imageAlt: w.hero?.alt });
-          if (w.meta?.product) pages.push({ route: `/demo/${w.meta.product}`, title: `${w.meta.short} prototype · Tanishq Aryan`, description: `A clickable prototype: ${w.description}`, image: og, imageAlt: w.hero?.alt });
+          pages.push({ route: `/project/${w.id}`, title: `${w.title} · Tanishq Aryan`, description: w.description ?? `Case study: ${w.title}.`, image: og, imageAlt: w.hero?.alt, product: w.meta?.product });
+          if (w.meta?.product) pages.push({ route: `/demo/${w.meta.product}`, title: `${w.meta.short} prototype · Tanishq Aryan`, description: `A clickable prototype: ${w.description.charAt(0).toLowerCase()}${w.description.slice(1)}`, image: og, imageAlt: w.hero?.alt, product: w.meta.product });
         }
         pages.push({ route: '/resume', title: 'Résumé · Tanishq Aryan', description: 'Esports and creator operations: tournaments, live events and brand campaigns. MA Games Design, Merit.' });
+
+        /* A prototype's styles live in its lazy chunk, which only JavaScript loads. Link them in the page itself so a
+           prototype page is styled without JavaScript too (Vite's loader skips a stylesheet that is already linked). */
+        const assets = fs.readdirSync(path.join(outDir, 'assets'));
+        const cssFor = (prefix) => {
+          const f = assets.find((a) => a.startsWith(`${prefix}-`) && a.endsWith('.css'));
+          if (!f) throw new Error(`No built stylesheet found for ${prefix}; the prototype page would be unstyled without JavaScript`);
+          return `/assets/${f}`;
+        };
+        const productCss = { relay: 'Relay', resolve: 'Resolve', carepath: 'CarePath' };
+        const withStyles = (doc, product) => {
+          if (!product) return doc;
+          const links = [cssFor('Stage'), cssFor(productCss[product])].map((href) => `<link rel="stylesheet" crossorigin href="${href}">`).join('\n    ');
+          return doc.replace('</head>', `    ${links}\n  </head>`);
+        };
 
         for (const p of pages) {
           /* services.html rather than services/index.html: Netlify serves /services from it without adding a trailing-slash redirect. */
           const file = path.join(outDir, `${p.route}.html`);
           fs.mkdirSync(path.dirname(file), { recursive: true });
-          fs.writeFileSync(file, await withBody(headFor(html, { ...p, url: `${SITE}${p.route}` }), p.route));
+          fs.writeFileSync(file, await withBody(withStyles(headFor(html, { ...p, url: `${SITE}${p.route}` }), p.product), p.route));
         }
+
+        /* The host serves 404.html, with a 404 status, for any address that has no file. Not indexed, no canonical. */
+        const notFound = headFor(html, { url: `${SITE}/404`, title: 'Page not found · Tanishq Aryan', description: 'There is no page at this address.' })
+          .replace(/\s*<link rel="canonical" href="[^"]*"\s*\/?>/, '')
+          .replace('</head>', '    <meta name="robots" content="noindex">\n  </head>');
+        fs.writeFileSync(path.join(outDir, '404.html'), await withBody(notFound, '/this-page-does-not-exist'));
 
         fs.writeFileSync(path.join(outDir, 'index.html'), await withBody(html, '/'));
         const urls = ['/', ...pages.map((p) => p.route)];
