@@ -201,12 +201,17 @@ function Fixtures({ fixtures, palette, progress, still }) {
 
 function Camera({ progress, still }) {
   const look = useMemo(() => new THREE.Vector3(), []);
-  useFrame(({ camera, clock }) => {
+  useFrame(({ camera, clock, size }) => {
     const p = still ? 1 : progress.current;
     const a = smooth(0, 0.55, p);
     const b = smooth(0.55, 1, p);
     const sway = still ? 0 : Math.sin(clock.elapsedTime * 0.25) * 0.12;
-    camera.position.set(Math.sin(p * Math.PI) * 0.7 + sway, lerp(lerp(2.4, 1.6, a), 4.3, b), lerp(lerp(8.4, 6.5, a), 6.9, b));
+    // A portrait screen sees a narrow slice of the stage: widen the lens and step back so the whole set fits.
+    const tall = Math.min(1, Math.max(0, (1.1 - size.width / size.height) / 0.6));
+    const fov = lerp(36, 60, tall);
+    if (Math.abs(camera.fov - fov) > 0.1) { camera.fov = fov; camera.updateProjectionMatrix(); }
+    const back = lerp(1, 1.45, tall);
+    camera.position.set(Math.sin(p * Math.PI) * 0.7 * (1 - tall) + sway, lerp(lerp(2.4, 1.6, a), 4.3, b) * lerp(1, 1.25, tall), lerp(lerp(8.4, 6.5, a), 6.9, b) * back);
     look.set(0, lerp(lerp(2.0, 0.7, a), 0.15, b), 0);
     camera.lookAt(look);
   });

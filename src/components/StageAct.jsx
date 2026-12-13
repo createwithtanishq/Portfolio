@@ -59,6 +59,7 @@ export default function StageAct({ id, station, short }) {
   const show3D = mode !== 'still' && near;
 
   return (
+    <>
     <section
       ref={wrap}
       className={`stage-act${reduced ? ' is-still' : ''}`}
@@ -101,7 +102,8 @@ export default function StageAct({ id, station, short }) {
           {acts.map((a, i) => <span key={a.label} data-on={i <= act ? '' : undefined} />)}
         </div>
       </div>
-      {stage.note && <p className="stage-note">{stage.note}</p>}
     </section>
+    {stage.note && <p className="stage-note" style={{ '--st-floor': palette.floor }}>{stage.note}</p>}
+    </>
   );
 }
