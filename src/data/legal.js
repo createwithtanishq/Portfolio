@@ -45,7 +45,7 @@ export const privacy = {
       h: 'No cookies, no tracking',
       p: [
         'This site sets no cookies and runs no analytics, advertising or social-media code.',
-        'If you press “Dark theme” or “Reduce motion”, that choice is saved in your own browser so it is remembered next time. It never leaves your device, and clearing your browser’s site data removes it.',
+        'If you press “Dark theme” or “Reduce motion”, that choice is saved in your own browser so it is remembered next time. The home page also remembers where you scrolled to, for this visit only, so the back button returns you there. None of this leaves your device, and clearing your browser’s site data removes it.',
         'Like any web host, Netlify, which serves this site, processes technical data such as IP addresses to deliver pages and keep the service secure.',
       ],
     },

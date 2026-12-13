@@ -9,6 +9,7 @@ import LineUp from './LineUp';
 import Evidence from './Evidence';
 import About from './About';
 import Contact from './Contact';
+import StageAct from './StageAct';
 
 const KEY = 'home-scroll';
 
@@ -41,6 +42,7 @@ const Home = () => {
   return (
     <main>
       <Hero />
+      <StageAct id="home" station="final" short="The practice" />
       <ProofBand />
       <Work />
       <LineUp />

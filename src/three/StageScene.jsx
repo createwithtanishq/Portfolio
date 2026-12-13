@@ -199,7 +199,7 @@ function Fixtures({ fixtures, palette, progress, still }) {
   ));
 }
 
-function Camera({ progress, still }) {
+function Camera({ progress, still, frame = 1 }) {
   const look = useMemo(() => new THREE.Vector3(), []);
   useFrame(({ camera, clock, size }) => {
     const p = still ? 1 : progress.current;
@@ -210,7 +210,7 @@ function Camera({ progress, still }) {
     const tall = Math.min(1, Math.max(0, (1.1 - size.width / size.height) / 0.6));
     const fov = lerp(36, 60, tall);
     if (Math.abs(camera.fov - fov) > 0.1) { camera.fov = fov; camera.updateProjectionMatrix(); }
-    const back = lerp(1, 1.45, tall);
+    const back = lerp(1, 1.45 * frame, tall); // wide sets step further back on a phone
     camera.position.set(Math.sin(p * Math.PI) * 0.7 * (1 - tall) + sway, lerp(lerp(2.4, 1.6, a), 4.3, b) * lerp(1, 1.25, tall), lerp(lerp(8.4, 6.5, a), 6.9, b) * back);
     look.set(0, lerp(lerp(2.0, 0.7, a), 0.15, b), 0);
     camera.lookAt(look);
@@ -249,7 +249,7 @@ export default function StageScene({ id, stage, progress, still, onReady, onLost
       </mesh>
       <Fixtures fixtures={data.fixtures} palette={palette} progress={progress} still={still} />
       <Pieces data={data} colors={palette.chips} token={stage.token} progress={progress} still={still} />
-      <Camera progress={progress} still={still} />
+      <Camera progress={progress} still={still} frame={stage.frame} />
     </Canvas>
   );
 }

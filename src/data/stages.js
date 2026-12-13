@@ -7,6 +7,8 @@
   token: 'chip' (a glossy counter) or 'box' (a parcel, a card, an appointment)
 */
 
+import { BEARS, COLUMNS, DRAWING_ORDER } from './practice.js';
+
 // 107 students in 29 teams: 20 teams of four and 9 of three add up to 107. The real split was not published.
 const hackaburyTeams = [...Array(20).fill(4), ...Array(9).fill(3)];
 
@@ -123,6 +125,19 @@ export const stages = {
     ],
     note: 'Cards are sorted by outcome; the counts are for the picture, not from data.',
   },
+};
+
+/* Home: the noise of many projects settling into Drawing 01 — one counter for each discipline a case study rests on. */
+stages.home = {
+  seed: 2026,
+  frame: 1.3,
+  palette: { curtain: '#173a32', sheen: '#a7bead', spot: '#f6ead6', floor: '#08130f', chips: ['#b65c3c', '#a7bead', '#e8e2d5', '#518a73', '#d9a441'] },
+  token: 'chip',
+  layout: { type: 'drawing', cols: COLUMNS.length, rows: DRAWING_ORDER.map((id) => BEARS[id].map((b) => COLUMNS.findIndex((c) => c.id === b))) },
+  acts: [
+    { label: '01 · Noise', line: 'Events, creators, products.', sub: 'Every project starts as a pile of moving parts.' },
+    { label: '02 · Structure', line: 'Systems that work.', sub: `${DRAWING_ORDER.length} case studies, built on ${COLUMNS.length} disciplines.` },
+  ],
 };
 
 export const stageFor = (id) => stages[id] ?? null;

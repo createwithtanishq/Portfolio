@@ -145,10 +145,28 @@ function lanes({ lanes: counts }, token, rand) {
   return { tokens, fixtures };
 }
 
-const LAYOUTS = { stacks, row, pillars, bracket, grid, lanes };
+function drawing({ rows, cols = 5 }, token, rand) {
+  const tokens = [];
+  const fixtures = [];
+  const xOf = (c) => (c - (cols - 1) / 2) * 1.6;
+  const zOf = (r) => -2.0 + (r * 3.6) / Math.max(1, rows.length - 1);
+  for (let c = 0; c < cols; c++) fixtures.push({ size: [0.05, 0.006, 3.9], pos: [xOf(c), 0.003, -0.2], tone: 'plate' });
+  rows.forEach((bears, r) => {
+    const z = zOf(r);
+    bears.forEach((c, k) => {
+      tokens.push({ ...scatter(rand), end: [xOf(c), CHIP.h / 2, z], rotEnd: [0, 0, 0], color: c, order: (r + k / bears.length) / rows.length });
+    });
+    const lo = Math.min(...bears);
+    const hi = Math.max(...bears);
+    fixtures.push({ size: [Math.max(0.36, xOf(hi) - xOf(lo) + 0.36), 0.04, 0.07], pos: [(xOf(lo) + xOf(hi)) / 2, CHIP.h + 0.03, z], tone: 'accent' });
+  });
+  return { tokens, fixtures };
+}
+
+const LAYOUTS = { stacks, row, pillars, bracket, grid, lanes, drawing };
 
 export function buildStage(stage, seed) {
   const make = LAYOUTS[stage.layout.type];
   if (!make) throw new Error(`Unknown stage layout: ${stage.layout.type}`);
-  return make(stage.layout, stage.token, rng(seed));
+  return make(stage.layout, stage.token, rng(stage.seed ?? seed));
 }
