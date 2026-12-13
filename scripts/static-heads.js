@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createServer } from 'vite';
+import react from '@vitejs/plugin-react';
 
 export const SITE = 'https://tanishqaryan.netlify.app';
 
@@ -37,12 +38,19 @@ export default function staticHeads() {
     apply: 'build',
     configResolved(c) { outDir = path.resolve(c.root, c.build.outDir); },
     async closeBundle() {
-      const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error', configFile: false });
+      const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error', configFile: false, plugins: [react()] });
       try {
         const { services } = await vite.ssrLoadModule('/src/data/services.js');
         const { samples } = await vite.ssrLoadModule('/src/data/samples.js');
         const { WORK } = await vite.ssrLoadModule('/src/data/work.js');
         const html = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+        /* Prerender each route's content into its file, so pages read and link without JavaScript. */
+        const { render } = await vite.ssrLoadModule('/src/entry-server.jsx');
+        const withBody = async (doc, route) => {
+          const body = await render(route);
+          if (!body.trim()) throw new Error(`Prerender produced no markup for ${route}`);
+          return doc.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+        };
         const pages = [];
 
         pages.push({
@@ -76,9 +84,10 @@ export default function staticHeads() {
           /* services.html rather than services/index.html: Netlify serves /services from it without adding a trailing-slash redirect. */
           const file = path.join(outDir, `${p.route}.html`);
           fs.mkdirSync(path.dirname(file), { recursive: true });
-          fs.writeFileSync(file, headFor(html, { ...p, url: `${SITE}${p.route}` }));
+          fs.writeFileSync(file, await withBody(headFor(html, { ...p, url: `${SITE}${p.route}` }), p.route));
         }
 
+        fs.writeFileSync(path.join(outDir, 'index.html'), await withBody(html, '/'));
         const urls = ['/', ...pages.map((p) => p.route)];
         fs.writeFileSync(path.join(outDir, 'sitemap.xml'),
           `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);

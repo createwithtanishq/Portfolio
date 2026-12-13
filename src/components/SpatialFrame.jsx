@@ -13,6 +13,7 @@ const mix = (a, b, t) => {
 
 /* The world takes its three colours from the page tokens. */
 const readColors = () => {
+  if (typeof document === 'undefined') return { bg: '#0d0c0b', ink: '#ece7df', accent: '#c8a46a', floor: '#0d0c0b', dim: '#0d0c0b' };
   const s = getComputedStyle(document.documentElement);
   const onyx = s.getPropertyValue('--onyx').trim() || '#0d0c0b';
   const ivory = s.getPropertyValue('--ivory').trim() || '#ece7df';
@@ -39,7 +40,7 @@ export default function SpatialFrame({ station, className = '', compose = 'cente
   const [ready, setReady] = useState(false);
   const [colors] = useState(readColors);
   const canRender = can3D();
-  const [shadows] = useState(() => window.matchMedia('(pointer: fine) and (min-width: 900px)').matches);
+  const [shadows] = useState(() => typeof window !== 'undefined' && window.matchMedia('(pointer: fine) and (min-width: 900px)').matches);
 
   useEffect(() => {
     const el = ref.current;

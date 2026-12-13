@@ -5,9 +5,10 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import { portfolioData } from '../data/portfolioData.js';
+import { fileURLToPath } from 'node:url';
+import { caseBodies } from '../data/caseBodies.js';
 
-const root = path.resolve(__dirname, '../..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 
 function headerBlock(file, pattern) {
@@ -64,7 +65,7 @@ describe('page shell (index.html)', () => {
 });
 
 describe('case-study HTML rendered with dangerouslySetInnerHTML', () => {
-  const bodies = portfolioData.work.map((w) => [w.id, w.fullContent || '']);
+  const bodies = Object.entries(caseBodies);
   it.each(bodies)('case study %s contains no executable or embedding markup', (_id, body) => {
     expect(body).not.toMatch(/<script|<iframe|<object|<embed|<form|srcdoc=/i);
     expect(body).not.toMatch(/\son[a-z]+\s*=/i);

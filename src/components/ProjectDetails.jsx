@@ -1,6 +1,7 @@
 import React, { useLayoutEffect, useMemo, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import { WORK as ordered } from '../data/work';
+import { caseBodies } from '../data/caseBodies';
 import SpatialFrame from './SpatialFrame';
 import ProductPrototype from '../product/Prototype';
 import TLink from './TLink';
@@ -12,7 +13,7 @@ const ProjectDetails = () => {
   const bodyRef = useRef(null);
   const index = ordered.findIndex((item) => item.id === Number.parseInt(id, 10));
   const project = ordered[index];
-  const content = project?.fullContent;
+  const content = project ? caseBodies[project.id] : undefined;
   /* A stable object, so a re-render (such as a #section link) never rewrites the write-up's DOM. */
   const html = useMemo(() => ({ __html: content }), [content]);
 
@@ -69,7 +70,7 @@ const ProjectDetails = () => {
         {meta.product ? <ProductPrototype product={meta.product} /> : <SpatialFrame station={meta.station} className="case-world" />}
 
         <div className="page-x">
-          {project.fullContent ? (
+          {content ? (
             <div className="case-read">
               <div ref={bodyRef} className="case-body project-content" dangerouslySetInnerHTML={html} />
               <OnThisPage bodyRef={bodyRef} page={project.id} />

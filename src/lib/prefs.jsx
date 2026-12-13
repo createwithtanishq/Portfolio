@@ -18,6 +18,7 @@ const osReduces = () =>
     : false;
 
 const lensFromUrl = () => {
+  if (typeof window === 'undefined') return 'all';
   const q = new URLSearchParams(window.location.search).get('for');
   return lenses.some((l) => l.id === q) ? q : 'all';
 };

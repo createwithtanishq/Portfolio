@@ -1,14 +1,10 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { PrefsProvider } from './lib/prefs';
 import Navbar from './components/Navbar';
 import Home from './components/Home';
-import ProjectDetails from './components/ProjectDetails';
-import Resume from './components/Resume';
-import ServicesPage from './components/ServicesPage';
-import SamplePage from './components/SamplePage';
-import Demo from './components/Demo';
 import Footer from './components/Footer';
+import { Demo, ProjectDetails, Resume, SamplePage, ServicesPage } from './routes';
 
 /*
   Reveals each [data-reveal] element once as it enters. A safety sweep after scrolling stops also
@@ -55,15 +51,17 @@ function Shell() {
       </a>
       <Navbar />
       <div id="main">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/project/:id" element={<ProjectDetails />} />
-          <Route path="/resume" element={<Resume />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/services/samples/:id" element={<SamplePage />} />
-          <Route path="/demo/:product" element={<Demo />} />
-          <Route path="*" element={<ProjectDetails />} />
-        </Routes>
+        <Suspense fallback={<div className="min-h-svh" aria-busy="true" />}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/project/:id" element={<ProjectDetails />} />
+            <Route path="/resume" element={<Resume />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/services/samples/:id" element={<SamplePage />} />
+            <Route path="/demo/:product" element={<Demo />} />
+            <Route path="*" element={<ProjectDetails />} />
+          </Routes>
+        </Suspense>
       </div>
       <Footer />
     </div>
