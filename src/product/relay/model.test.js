@@ -36,11 +36,14 @@ describe('ownership and actions', () => {
     expect(item(r, 'RL-4081').status).toBe('rescheduled');
     expect(customerView(item(r, 'RL-4081'))).toBe('New delivery window: Wed 2 Dec, 10:00–12:00');
   });
-  it('undoes the last action exactly', () => {
+  it('undoes the last action by restoring what it changed and recording the undo', () => {
     const s = mine(initialState());
     const r = reduce(s, { type: 'act', id: 'RL-4081', kind: 'close', reason: 'Delivered' });
     expect(item(r, 'RL-4081').status).toBe('resolved');
-    expect(item(reduce(r, { type: 'undo' }), 'RL-4081')).toEqual(item(s, 'RL-4081'));
+    const u = item(reduce(r, { type: 'undo' }), 'RL-4081');
+    const before = item(s, 'RL-4081');
+    expect({ status: u.status, owner: u.owner, due: u.due }).toEqual({ status: before.status, owner: before.owner, due: before.due });
+    expect(u.log.at(-1).text).toBe('Undid: Closed: Delivered');
   });
   it('resolved exceptions are read-only', () => {
     const r = reduce(mine(initialState()), { type: 'act', id: 'RL-4081', kind: 'close', reason: 'Delivered' });

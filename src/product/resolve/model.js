@@ -44,6 +44,8 @@ export const FINAL = ['resolved', 'closed'];
 export const allowed = (status, action, by) => TRANSITIONS.some((t) => t.from === status && t.action === action && t.by === by);
 
 export const AGENTS = { you: 'You', priya: 'Priya S.', arun: 'Arun K.' };
+/* The only decisions an agent can record, and the case status each one leads to. */
+export const OUTCOMES = { refund: 'resolve', noError: 'close' };
 
 export const inr = (paise) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(paise / 100);
 export const txById = (id) => TRANSACTIONS.find((t) => t.id === id);
@@ -82,7 +84,11 @@ export function draftErrors(draft) {
   const tx = txById(draft.txId);
   if (!tx) e.tx = 'Choose the payment you want to report';
   if (!draft.reason) e.reason = 'Choose what is wrong with this payment';
-  if (draft.reason === 'twice' && !draft.otherTx) e.otherTx = 'Select the other payment that matches this one';
+  if (draft.reason === 'twice') {
+    const other = txById(draft.otherTx);
+    const matches = other && tx && other.id !== tx.id && other.merchant === tx.merchant && other.amount === tx.amount;
+    if (!matches) e.otherTx = 'Select the other payment that matches this one';
+  }
   if (draft.reason === 'amount') {
     const m = validateAmount(draft.expected, tx?.amount ?? 0);
     if (m) e.expected = m;
@@ -158,6 +164,7 @@ export function reduce(state, a) {
     }
     case 'assign':
       if (!c || FINAL.includes(c.status) || c.owner === a.owner) return state;
+      if (a.owner != null && !Object.hasOwn(AGENTS, a.owner)) return state;
       return update(c.id, (x) => ({ ...x, owner: a.owner, log: [...x.log, { at, by: 'agent', who: 'You', text: `Assigned to ${AGENTS[a.owner] ?? 'nobody'}`, visible: false }] }));
     case 'start':
       if (!c || !allowed(c.status, 'start', 'agent') || (c.owner && c.owner !== 'you')) return state;
@@ -179,8 +186,10 @@ export function reduce(state, a) {
       return update(c.id, (x) => ({ ...x, status: 'review', evidence: a.file ? 'Received' : 'Explained instead', file: a.file?.name, log: [...x.log, { at, by: 'customer', text, visible: true }] }));
     }
     case 'decide': {
-      const action = a.outcome === 'refund' ? 'resolve' : 'close';
+      if (!Object.hasOwn(OUTCOMES, a.outcome)) return state;
+      const action = OUTCOMES[a.outcome];
       if (!c || !allowed(c.status, action, 'agent') || c.owner !== 'you' || !a.message?.trim()) return state;
+      if (a.outcome === 'refund') { const r = refundFor(c); if (!(r > 0 && r <= c.tx.amount)) return state; }
       return update(c.id, (x) => ({
         ...x, status: action === 'resolve' ? 'resolved' : 'closed', outcome: a.outcome,
         log: [...x.log, { at, by: 'agent', who: 'You', text: a.message.trim(), visible: true, kind: 'decision' }, ...(a.note?.trim() ? [{ at, by: 'agent', who: 'You', text: a.note.trim(), visible: false }] : [])],

@@ -44,9 +44,20 @@ export const freeSlots = (state) => SLOTS.filter((s) => isFree(state, s));
 /* The nearest free times after a slot that has just been taken, for a gentle recovery. */
 export const nearestFree = (state, slot, n = 3) => { const i = SLOTS.indexOf(slot); return [...SLOTS.slice(i + 1), ...SLOTS.slice(0, i).reverse()].filter((s) => isFree(state, s)).slice(0, n); };
 
+/* Day of the month for a slot or a "Fri 15 Jan" style date, so slots can be checked against the book-by date. */
+export const dayOf = (label) => Number(String(label).split(' ')[1]);
+export const slotDay = (slot) => dayOf(DAYS.find((d) => d.id === String(slot).split('-')[0])?.label);
+export const withinDeadline = (r, slot) => slotDay(slot) <= dayOf(r.bookBy);
+/* Needs must come from the published list, each once. Anything else is refused rather than stored. */
+export const validNeeds = (needs) => Array.isArray(needs) && needs.every((n) => NEEDS.includes(n)) && new Set(needs).size === needs.length;
+/* Free a reservation only if this referral holds it, so one referral can never release another's time. */
+const release = (bookings, slot, refId) => { if (slot && bookings[slot] === refId) delete bookings[slot]; };
+
 export function reduce(state, a) {
   const r = state.referrals.find((x) => x.id === a.refId);
   if (!r) return state;
+  /* A patient can act only on their own referral; a coordinator can act on any. */
+  if (a.by === 'patient' && !r.mine) return state;
   const at = clock(state.tick);
   const next = (patch, bookings, text) => ({
     ...state, tick: state.tick + 3, bookings: bookings ?? state.bookings,
@@ -55,15 +66,18 @@ export function reduce(state, a) {
   });
   switch (a.type) {
     case 'book': {
-      if (!allowed(r.status, 'book', a.by) || !isFree(state, a.slot)) return state;
-      const bookings = { ...state.bookings, [a.slot]: r.id };
-      if (r.slot) delete bookings[r.slot];
+      if (!allowed(r.status, 'book', a.by) || !isFree(state, a.slot) || !withinDeadline(r, a.slot)) return state;
+      if (a.needs !== undefined && !validNeeds(a.needs)) return state;
+      const bookings = { ...state.bookings };
+      release(bookings, r.slot, r.id);
+      bookings[a.slot] = r.id;
       const text = r.status === 'booked' ? `${r.id} moved from ${slotLabel(r.slot)} to ${slotLabel(a.slot)}` : `${r.id} booked for ${slotLabel(a.slot)}`;
       return next({ status: 'booked', slot: a.slot, needs: a.needs ?? r.needs }, bookings, text);
     }
     case 'cancel': {
       if (!allowed(r.status, 'cancel', a.by)) return state;
-      const bookings = { ...state.bookings }; delete bookings[r.slot];
+      if (!r.slot || state.bookings[r.slot] !== r.id) return state;
+      const bookings = { ...state.bookings }; release(bookings, r.slot, r.id);
       return next({ status: 'cancelled', slot: null }, bookings, `${r.id} cancelled ${slotLabel(r.slot)}`);
     }
     case 'callback':

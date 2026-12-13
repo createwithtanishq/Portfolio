@@ -14,7 +14,10 @@ export const STATUS = {
   rescheduled: { label: 'Rescheduled', tone: 'info' }, escalated: { label: 'Escalated', tone: 'danger' }, resolved: { label: 'Resolved', tone: 'ok' },
 };
 const T = (day, hhmm) => { const [h, m] = hhmm.split(':').map(Number); return (day - 1) * 1440 + h * 60 + m; };
-export const at = (min) => `${min >= 1440 ? 'Wed 2 Dec' : 'Tue 1 Dec'}, ${String(Math.floor((min % 1440) / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
+const DAY_LABELS = ['Tue 1 Dec', 'Wed 2 Dec', 'Thu 3 Dec', 'Fri 4 Dec'];
+export const at = (min) => `${DAY_LABELS[Math.floor(min / 1440)] ?? `Day ${Math.floor(min / 1440) + 1}`}, ${String(Math.floor((min % 1440) / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
+/* When each delivery window ends: a rescheduled exception is due when its new window closes. */
+export const WINDOW_ENDS = { 'Wed 2 Dec, 10:00–12:00': T(2, '12:00'), 'Wed 2 Dec, 14:00–16:00': T(2, '16:00'), 'Thu 3 Dec, 10:00–12:00': T(3, '12:00') };
 export const span = (mins) => { const a = Math.abs(mins); const h = Math.floor(a / 60); const m = a % 60; return `${h ? `${h}h ` : ''}${m}m`.trim(); };
 
 /* The severity rule, shown to the dispatcher next to every result so nothing is a black box. */
@@ -33,7 +36,8 @@ export const counts = (list, now = NOW) => ({
   unassigned: list.filter((e) => isOpen(e) && !e.owner).length,
 });
 
-const ev = (hhmm, text) => ({ at: T(1, hhmm), text });
+/* Every carrier event has an id, so a duplicate delivery of the same event is recognised and ignored. */
+const ev = (hhmm, text, day = 1) => ({ id: `${day}-${hhmm}-${text.toLowerCase().replace(/[^a-z]+/g, '-').slice(0, 24)}`, at: T(day, hhmm), text });
 export const initialState = () => ({
   tick: 0,
   undo: null,
@@ -59,36 +63,62 @@ export function customerView(e) {
   return e.type === 'Failed delivery' ? "We missed you. We'll be in touch to arrange a new time." : "Your parcel is delayed. We're working on it and will update you here.";
 }
 
+/* The fields an action may change. Undo restores only these, so events received since are kept. */
+const UNDOABLE = ['status', 'owner', 'window', 'closeReason', 'due'];
+const pick = (x) => Object.fromEntries(UNDOABLE.map((k) => [k, x[k]]));
+
+/*
+  Merge one carrier event into an exception. Idempotent: an event id already on record is ignored.
+  An event is flagged late when something that happened after it had already been received.
+*/
+export function receiveEvent(e, event) {
+  if (!event?.id || !Number.isFinite(event.at) || !event.text) return e;
+  if (e.events.some((x) => x.id === event.id)) return e;
+  const late = e.events.some((x) => x.at > event.at);
+  return { ...e, events: [...e.events, { ...event, late }] };
+}
+
 export function reduce(state, a) {
   const e = state.items.find((x) => x.id === a.id);
   const stamp = NOW + state.tick;
-  const write = (patch, text, keepUndo = true) => ({
+  const write = (patch, text) => ({
     ...state, tick: state.tick + 1,
-    undo: keepUndo ? { id: e.id, before: e } : null,
+    undo: { id: e.id, before: pick(e), text },
     items: state.items.map((x) => (x.id === e.id ? { ...x, ...patch, log: [...x.log, { at: stamp, who: 'You', text }] } : x)),
   });
   switch (a.type) {
     case 'assign': {
       if (!e || !isOpen(e) || e.owner === a.owner) return state;
-      const status = !a.owner ? 'new' : e.status === 'new' ? 'assigned' : e.status;
-      return write({ owner: a.owner, status }, a.owner ? `Assigned to ${OWNERS[a.owner]}` : 'Unassigned');
+      if (a.owner != null && !Object.hasOwn(OWNERS, a.owner)) return state;
+      /* Unassigning returns an untouched exception to New; work in progress keeps its status. */
+      const status = !a.owner ? (e.status === 'assigned' ? 'new' : e.status) : e.status === 'new' ? 'assigned' : e.status;
+      return write({ owner: a.owner ?? null, status }, a.owner ? `Assigned to ${OWNERS[a.owner]}` : 'Unassigned');
     }
     case 'act': {
       if (!e || !isOpen(e) || e.owner !== 'you') return state;
       if (a.kind === 'update') return write({ status: 'investigating' }, 'Asked the carrier for an update');
-      if (a.kind === 'reschedule' && WINDOWS.includes(a.window)) return write({ status: 'rescheduled', window: a.window }, `Rescheduled to ${a.window}; customer told`);
+      if (a.kind === 'reschedule' && Object.hasOwn(WINDOW_ENDS, a.window)) return write({ status: 'rescheduled', window: a.window, due: WINDOW_ENDS[a.window] }, `Rescheduled to ${a.window}; customer told`);
       if (a.kind === 'escalate' && a.note?.trim()) return write({ status: 'escalated' }, `Escalated to the supervisor: ${a.note.trim()}`);
       if (a.kind === 'close' && CLOSE_REASONS.includes(a.reason)) return write({ status: 'resolved', closeReason: a.reason }, `Closed: ${a.reason}`);
       return state;
     }
     case 'undo': {
+      /* A compensating change: put back the fields the last action changed and record that it was undone. */
       if (!state.undo) return state;
-      return { ...state, undo: null, items: state.items.map((x) => (x.id === state.undo.id ? state.undo.before : x)) };
+      const { id, before, text } = state.undo;
+      return {
+        ...state, tick: state.tick + 1, undo: null,
+        items: state.items.map((x) => (x.id === id ? { ...x, ...before, log: [...x.log, { at: stamp, who: 'You', text: `Undid: ${text}` }] } : x)),
+      };
     }
-    case 'late-event': {
-      if (!e || e.events.some((x) => x.late)) return state;
-      return { ...state, items: state.items.map((x) => (x.id === e.id ? { ...x, events: [...x.events, { at: T(1, '07:40'), text: 'Scanned at Eastgate hub (arrived late)', late: true }] } : x)) };
+    case 'receive': {
+      if (!e) return state;
+      const next = receiveEvent(e, a.event);
+      return next === e ? state : { ...state, items: state.items.map((x) => (x.id === e.id ? next : x)) };
     }
+    case 'late-event':
+      /* The demo's "a scan arrives late" button: the same event every time, so pressing twice changes nothing. */
+      return reduce(state, { type: 'receive', id: a.id, event: { ...ev('07:40', 'Scanned at Eastgate hub (arrived late)') } });
     default:
       return state;
   }
