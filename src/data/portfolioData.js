@@ -64,9 +64,16 @@ export const portfolioData = {
       "id": 10,
       "displayOrder": 2.5,
       "title": "T-MCU Nexus",
-      "description": "A live, unofficial Marvel fan archive I designed, built and run. You unlock the timeline by passing recall checks, post theories, vote in weekly polls and see where to stream each title.",
-      "impact": "Live since September 2026: 15 pages, 53 titles in the timeline and a public theory codex, with every database table locked down by row-level security.",
-      "category": "Web Product"
+      "description": "An unofficial Marvel watch companion I designed, built and run. It plans your catch-up before a premiere, keeps track of what you've watched, plays official trailers and links straight to the service streaming each title in India.",
+      "impact": "Live and public. Rebuilt in December 2026: 61 titles with official trailers, TMDB ratings and characters, in four languages, with 120 browser checks on every change.",
+      "category": "Web Product",
+      "contribution": "I chose the problem, set the scope and the rules (licensed sources only, no studio posters, no sign-up needed) and built and run it with AI coding tools.",
+      "hero": {
+        "src": "/work/tmcu-hero.webp",
+        "alt": "The road to Avengers: Doomsday on T-MCU Nexus: a countdown, the fast-track route with a progress meter, and drawn covers for each film",
+        "width": 1600,
+        "height": 1000
+      }
     },
     {
       "id": 13,

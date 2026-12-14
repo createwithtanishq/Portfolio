@@ -837,48 +837,81 @@ export const caseBodies = {
       `,
   10: `
         <div class="space-y-14">
+          <section class="cs-glance" aria-label="At a glance">
+            <div><h3>Problem</h3><p>Before a new Marvel film, fans ask the same things: what do I need to watch, in what order, how long will it take and where can I stream it?</p></div>
+            <div><h3>What I made</h3><p>A watch companion that plans the catch-up, keeps track of what you've seen, plays official trailers and links straight to the service streaming each title in India.</p></div>
+            <div><h3>Key decisions</h3><p>Licensed sources only. Covers drawn in code instead of studio posters. Progress saved on the device, so there is nothing to sign up for. Four languages.</p></div>
+            <div><h3>Result</h3><p>Live and public, with 87 unit tests and 120 browser checks, accessibility scans included, run on every change. It hasn't been promoted yet, so there are no user numbers to report.</p></div>
+          </section>
+
           <section class="space-y-5">
             <h2 class="project-heading">Overview</h2>
-            <p>T-MCU Nexus is a fan archive for the Marvel Cinematic Universe. I wanted one place where fans could follow the watch order, test what they remember and share theories, so I built it as a working product rather than a mock-up. It has been live and public since September 2026.</p>
-            <p><a href="https://tmcu-nexus.vercel.app" target="_blank" rel="noopener noreferrer">Visit the live site</a></p>
+            <p>T-MCU Nexus is my unofficial fan product for the Marvel Cinematic Universe. The first version, live since September 2026, is a fan archive with a timeline you unlock by passing recall checks and a codex where fans post theories. In December 2026 I rebuilt it as a watch companion for the run-up to Avengers: Doomsday.</p>
+            <dl class="cs-facts">
+              <div><dt>Context</dt><dd>Fans catching up before a premiere</dd></div>
+              <div><dt>Platforms</dt><dd>Web, designed for phones first</dd></div>
+              <div><dt>Languages</dt><dd>English, Hindi, Tamil and Telugu</dd></div>
+              <div><dt>Built with</dt><dd>Next.js, Supabase and Vercel, with data from TMDB</dd></div>
+            </dl>
+            <p><a href="https://tmcu-companion.vercel.app" target="_blank" rel="noopener noreferrer">Visit the watch companion</a> · <a href="https://tmcu-nexus.vercel.app" target="_blank" rel="noopener noreferrer">Visit the first version</a></p>
           </section>
 
           <section class="space-y-5">
             <h2 class="project-heading">Scale</h2>
             <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
-              <div class="border-2 border-[#0D0D0D] px-5 py-4"><span class="block font-heading font-black text-3xl leading-none">15</span><span class="font-mono text-[11px] uppercase tracking-widest text-[#0D0D0D]/55">pages</span></div>
-              <div class="border-2 border-[#0D0D0D] px-5 py-4"><span class="block font-heading font-black text-3xl leading-none">53</span><span class="font-mono text-[11px] uppercase tracking-widest text-[#0D0D0D]/55">titles in the timeline</span></div>
-              <div class="border-2 border-[#0D0D0D] px-5 py-4 bg-[#F0E040]"><span class="block font-heading font-black text-3xl leading-none">20</span><span class="font-mono text-[11px] uppercase tracking-widest text-[#0D0D0D]/55">tables behind row-level security</span></div>
+              <div class="border-2 border-[#0D0D0D] px-5 py-4"><span class="block font-heading font-black text-3xl leading-none">61</span><span class="font-mono text-[11px] uppercase tracking-widest text-[#0D0D0D]/55">films, series and specials</span></div>
+              <div class="border-2 border-[#0D0D0D] px-5 py-4"><span class="block font-heading font-black text-3xl leading-none">4</span><span class="font-mono text-[11px] uppercase tracking-widest text-[#0D0D0D]/55">languages</span></div>
+              <div class="border-2 border-[#0D0D0D] px-5 py-4 bg-[#F0E040]"><span class="block font-heading font-black text-3xl leading-none">120</span><span class="font-mono text-[11px] uppercase tracking-widest text-[#0D0D0D]/55">browser checks per change</span></div>
             </div>
           </section>
 
           <section class="space-y-5">
-            <h2 class="project-heading">What It Does</h2>
+            <h2 class="project-heading">The road to Doomsday</h2>
+            <figure class="cs-figure cs-wide"><img src="/work/tmcu-hero.webp" alt="The road to Avengers: Doomsday: a countdown, a choice of four lengths and two orders, a progress meter and drawn covers for each stop" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Real screen from the live site.</figcaption></figure>
             <ul>
-              <li>A sequential timeline: each entry unlocks once you pass a short recall check on it.</li>
-              <li>A theory codex where anyone can post, upvote and report theories, each marked spoiler-safe or full spoilers.</li>
-              <li>Weekly polls, a live leaderboard and a countdown to the next big release.</li>
-              <li>A where-to-watch panel on every title. It detects the visitor's country, lists every episode of a series and links only to official services.</li>
-              <li>Character, variant, team and roster pages, a quiz, a battle page, a multiverse codex and a comics archive.</li>
+              <li>Four lengths, from the essentials to everything, in release or story order, as a list or as cards you swipe through.</li>
+              <li>Tick off what you've seen. It works out the daily pace you need to finish before the premiere and makes a road card to share.</li>
+              <li>Every stop shows its TMDB rating, its main characters, the official trailer in a player, and a link straight to the service streaming it in India.</li>
             </ul>
           </section>
 
           <section class="space-y-5">
+            <h2 class="project-heading">Doomsday week</h2>
+            <figure class="cs-figure cs-wide"><img src="/work/tmcu-screens.webp" alt="Four phone screens: the home page with its countdown, the road as cards, the Doctor Doom file and a quiz result" width="2048" height="1080" loading="lazy" decoding="async"><figcaption>Real screens on a phone: home, the road as cards, the Doctor Doom file and a quiz result.</figcaption></figure>
+            <ul>
+              <li>A Doctor Doom file: six spoiler-free facts, each with its sources.</li>
+              <li>"Which Avenger are you?", a quiz with a result card drawn in code to share.</li>
+              <li>A countdown banner across the site and a shelf of drawn covers on the home page.</li>
+            </ul>
+          </section>
+
+          <section class="space-y-5">
+            <h2 class="project-heading">Decisions and trade-offs</h2>
+            <div class="cs-cards">
+              <div class="cs-card"><h3>Licensed sources only</h3><p>Trailers are the studios' own videos, and where-to-watch links open the streaming service itself. No unlicensed stream hosts.</p><p class="cs-trade">Trade-off: you can't watch the films on the site.</p></div>
+              <div class="cs-card"><h3>Drawn covers, not posters</h3><p>Studio posters and stills are copyrighted, so every title gets a cover drawn in code from its phase colour, issue number and a motif.</p><p class="cs-trade">Trade-off: less instantly recognisable than a poster.</p></div>
+              <div class="cs-card"><h3>Nothing to sign up for</h3><p>Progress is saved on the device, so anyone can start in one tap.</p><p class="cs-trade">Trade-off: progress doesn't follow you to another device yet.</p></div>
+              <div class="cs-card"><h3>Data saved, not fetched</h3><p>TMDB data is saved with the code and refreshed by a script, so pages stay fast and the site needs no key to run.</p><p class="cs-trade">Trade-off: it's only as fresh as the last refresh.</p></div>
+            </div>
+          </section>
+
+          <section class="space-y-5">
             <h2 class="project-heading">My Role</h2>
-            <p>I was the product owner, designer and builder. I set the scope, designed each feature and its rules, and shipped it with AI coding tools on Next.js, Supabase and Vercel. I also run it: content, polls and keeping the free-tier database awake.</p>
+            <p>I was the product owner, designer and builder. I set the scope, designed each feature and its rules, and shipped it with AI coding tools. Every change passes linting, type checks, unit tests and browser tests at phone, tablet and desktop widths before it goes live. I also run it: content, data refreshes and keeping the free-tier database awake.</p>
           </section>
 
           <section class="space-y-5">
             <h2 class="project-heading">Keeping It Safe</h2>
-            <p>Anyone can post without an account, so the rules live in the database rather than the browser. Each vote is stored against the voter, so it counts once. Posting is rate-limited, with a site-wide cap that stops floods, and the server sets every counter, date and status, so a tampered request can't fake upvotes or pin a post to the top.</p>
+            <p>Every page is served with a strict content security policy that changes on each request, and the database tables are locked down by row-level security. In the first version anyone can post without an account, so the rules live in the database rather than the browser: each vote counts once, posting is rate-limited, and the server sets every counter, date and status, so a tampered request can't fake upvotes or pin a post to the top.</p>
           </section>
 
           <section class="space-y-5">
             <h2 class="project-heading">What's Missing</h2>
             <ul>
-              <li>No custom domain yet.</li>
-              <li>It hasn't been promoted, so the codex is still quiet.</li>
-              <li>It runs on free tiers, so a scheduled check keeps the database from sleeping.</li>
+              <li>No custom domain or sign-in yet.</li>
+              <li>Where-to-watch links open the service's site, not the title's own page there.</li>
+              <li>The Hindi, Tamil and Telugu text still needs a check by native speakers.</li>
+              <li>It hasn't been promoted, so there are no user numbers yet.</li>
             </ul>
           </section>
         </div>
